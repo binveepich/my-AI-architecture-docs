@@ -7,7 +7,7 @@ This document defines **allowed, conditional, and strictly forbidden formats** f
 ## 1. Recommended Format Stacks
 
 1. **Minimal Git-Native Stack (Default)**:
-   - Documentation: **Markdown (`.md`)** structured with **arc42** (12 sections; Section 07 holds conceptual topology only) + **MADR 4.0.0** (Architecture Decision Records).
+   - Documentation: **Markdown (`.md`)** placed in the software-shaped tree from [`01-architecture-and-structure.md`](./01-architecture-and-structure.md). Use **arc42** as a content checklist for `ARCHITECTURE.md` (conceptual topology only, never one folder per section) and **MADR 4.0.0** fields for decision records, named by topic instead of number.
    - Diagrams: **Mermaid (`.mmd` or fenced blocks)** with `securityLevel: 'strict'` (or `'stricter'`).
    - Contracts & Data: **OpenAPI 3.2.1** (REST), **AsyncAPI 3.0** (events), and **DBML (`.dbml`)** (data model).
 2. **Large-Scale Multi-Protocol Stack**:
@@ -29,4 +29,4 @@ This document defines **allowed, conditional, and strictly forbidden formats** f
 | `.yaml` / `.json` (OpenAPI 3.2.1, AsyncAPI 3.0, Avro, JSON Schema) | **Allowed** | Static interface/data contracts only; no test scripts or deployment manifests. |
 | `.proto`, `.smithy`, `.tsp`, `.dbml` | **Conditional** | Keep pure model files only; **exclude** `package.json`, `node_modules/`, `smithy-build.json`, `tspconfig.yaml` with JS/server emitters, and **forbid** executable `.sql` migrations. |
 | `.org` (Babel), `.typ` (Typst), `.mdx` (JSX) | **Forbidden** | All support direct code or script execution inside documentation files. |
-| Source code, scripts, binaries & operational runbooks | **Strictly Forbidden** | Never store `src/`, `Dockerfile`, `Makefile`, `*.py`, `*.js`, `*.ts`, `*.go`, `*.sh`, `*.ps1`, `*.sql`, IaC, operational CI/CD workflows, deployment runbooks, startup commands, `.env`, or credentials. |
+| Source code, scripts, binaries & operational runbooks | **Strictly Forbidden** | Never store source files, `Dockerfile`, `Makefile`, `*.py`, `*.js`, `*.ts`, `*.go`, `*.sh`, `*.ps1`, `*.sql`, IaC, operational CI/CD workflows, deployment runbooks, startup commands, `.env`, or credentials. Folders named after real modules (`core/`, `api/`, even `src/`) are allowed when they contain only permitted specification formats. |
