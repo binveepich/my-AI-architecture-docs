@@ -1,18 +1,28 @@
-# 02. Quy trình Xuất Bản Đặc Tả Thuần (`PURE-ARCHITECTURE`)
+# 02. Pure-Specification Publishing Workflow (`PURE-ARCHITECTURE`)
 
 ```mermaid
 flowchart LR
-    A["1. Phát triển & Test nội bộ (DEV)"] --> B["2. Trích xuất Đặc tả thuần"]
-    B --> C["3. Kiểm tra 3-KHÔNG (0 Code, 0 Secret, 0 Runbook)"]
+    A["1. Internal Dev & Testing (DEV)"] --> B["2. Extract Pure Specs"]
+    B --> C["3. 3-NO Gate (0 Code, 0 Secrets, 0 Runbooks)"]
     C --> D["4. GitHub Issue"]
-    D --> E["5. Nhánh ARCH-DOCS + PR + Merge"]
+    D --> E["5. ARCH-DOCS Branch + PR + Merge"]
 ```
 
-1. **Phát triển & Test nội bộ (`<DEV_DIR>`)**: mọi mã nguồn, cấu hình thật và kiểm thử chạy hoàn toàn ở local/private.
-2. **Trích xuất Đặc tả thuần**: chuyển đổi kiến trúc, state machine, invariants, hợp đồng API/Event và mô hình DBML mới nhất sang `<ARCH_DOCS_DIR>` theo đúng chuẩn trong [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md).
-3. **Kiểm tra 3-KHÔNG**:
-   - **0 file code** (không `.py`, `.js`, `.ts`, `.go`, `.sh`, `.ps1`, `.sql`, `Dockerfile`, ...).
-   - **0 secret** (không token, key, ID thật, IP nội bộ, domain thật).
-   - **0 hướng dẫn vận hành** (không lệnh chạy hệ thống, không URL/endpoint thật).
-4. **GitHub Issue**: tạo Issue mô tả thay đổi kiến trúc/hợp đồng cần cập nhật.
-5. **Nhánh `ARCH-DOCS` + PR + Merge**: mở nhánh mới (`docs/...`, `spec/...`), mở PR (`Closes #<issue>`), rà soát diff đảm bảo sạch 100% trước khi merge vào `main`.
+1. **Internal Development & Testing (`<DEV_DIR>`)**: All source code, real configs, and tests remain strictly local/private.
+2. **Extract Pure Specifications**: Translate updated architecture, state machines, invariants, API/event contracts, and DBML models into `<ARCH_DOCS_DIR>` following [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md).
+3. **3-NO Gate**:
+   - **0 code files** (no `.py`, `.js`, `.ts`, `.go`, `.sh`, `.ps1`, `.sql`, `Dockerfile`, etc.).
+   - **0 secrets** (no tokens, keys, real IDs, internal IPs, or real domains).
+   - **0 operational runbooks** (no launch commands or live endpoints).
+4. **GitHub Issue**: Open an Issue describing the architecture or contract update.
+5. **`ARCH-DOCS` Branch + PR + Merge**: Work on a dedicated branch (`docs/...`, `spec/...`), open a PR (`Closes #<issue>`), review the diff against the 3-NO criteria, and merge into `main`.
+
+---
+
+## Mandatory PR Review Criteria (`3-NO`)
+
+Reviewers (human or AI) may approve/merge a PR only after confirming all three items across the entire `Files changed` diff:
+
+1. **0 code files / programming data**: No source files, scripts, build configs, `Dockerfile`, `Makefile`, `.sql` migrations, or binaries.
+2. **0 hidden execution surfaces**: No Mermaid `loose`/`click`, Structurizr `!script`, PlantUML `!function`/`!procedure`/Python blocks, `org-babel`, `Typst`, `MDX`, or remote includes.
+3. **0 operational runbooks & 0 secrets**: No launch/deploy commands, live URLs/endpoints, tokens, keys, IDs, or internal IPs.

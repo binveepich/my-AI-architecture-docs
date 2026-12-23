@@ -1,23 +1,23 @@
 ---
-name: Task / Bug (DEV -> CLEAN)
-about: Standard 3-part issue template following the 7-step Zero-Secret workflow
-title: "[fix/feat] "
+name: Task / Spec / Bug (Two-Track)
+about: Standard 3-part Issue template for both Track 1 (OPEN-SOURCE) and Track 2 (PURE-ARCHITECTURE)
+title: "[docs/fix/feat] "
 labels: []
 assignees: []
 ---
 
-## Mô tả
-- Hiện tượng lỗi hoặc nhu cầu tính năng:
-- Nguyên nhân gốc rễ (nếu là lỗi):
-- Phạm vi ảnh hưởng (module/file liên quan):
+## Description
+- **Applicable track**: `[ ] Track 1: OPEN-SOURCE (DEV -> CLEAN)` | `[ ] Track 2: PURE-ARCHITECTURE (DEV -> ARCH-DOCS)`
+- Observed bug, feature need, or architecture specification change:
+- Root cause / design context:
+- Affected scope (docs / modules / contracts):
 
-## Kết quả mong muốn
-- Hành vi đúng cần đạt được sau khi sửa/thêm:
+## Expected Outcome
+- Desired behavior or finalized specification after completion:
 
-## Checklist kiểm thử
-- [ ] Đã sửa và chạy test trên `<DEV_DIR>`
-- [ ] Đã quét secret bằng `python tools/export_clean.py scan` (`0 hits`)
-- [ ] Đã export sang nhánh riêng của `<CLEAN_DIR>` (không commit thẳng `main`)
-- [ ] Đã chạy lại test trên `<CLEAN_DIR>`
-- [ ] Đã quét PR diff bằng `python tools/export_clean.py scan-pr <PR>` (`0 hits`)
-- [ ] Đã cập nhật `03-audit-log-and-roadmap.md` (nếu là thay đổi lớn)
+## Verification Checklist
+- [ ] **Shared**: Zero-Secret compliance (no tokens, keys, real IDs, internal IPs, or real domains)
+- [ ] **Shared**: Delivered via dedicated branch + Pull Request (no direct push to `main`)
+- [ ] **If Track 1 (`OPEN-SOURCE`)**: Implemented and tested in `<DEV_DIR>`, secret-scanned (`0 hits`), exported cleanly to a `<CLEAN_DIR>` branch, and re-tested
+- [ ] **If Track 2 (`PURE-ARCHITECTURE`)**: Passes the **3-NO** gate (`0` code/script/binary files, `0` secrets, `0` operational runbooks/launch commands)
+- [ ] Updated the corresponding `03-audit-log-and-roadmap.md` (if significant)

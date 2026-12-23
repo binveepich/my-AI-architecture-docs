@@ -1,7 +1,7 @@
 # CLAUDE.md — Mandatory Two-Track Rules
 
-Tệp này được Claude Code tự động nạp khi mở dự án.
+This file is automatically loaded by Claude Code when opening the repository.
 
-Tuân thủ [`AGENTS.md`](./AGENTS.md) và chọn đúng thư mục theo mục tiêu dự án:
-- **Vế 1 (`OPEN-SOURCE`)**: [`01-open-source-flow/SKILL.md`](./01-open-source-flow/SKILL.md)
-- **Vế 2 (`PURE-ARCHITECTURE`)**: [`02-pure-architecture-flow/SKILL.md`](./02-pure-architecture-flow/SKILL.md) + [`02-pure-architecture-flow/00-allowed-formats-and-guardrails.md`](./02-pure-architecture-flow/00-allowed-formats-and-guardrails.md)
+Follow [`AGENTS.md`](./AGENTS.md) and load the track matching the project goal:
+- **Track 1 (`OPEN-SOURCE`)**: [`01-open-source-flow/SKILL.md`](./01-open-source-flow/SKILL.md)
+- **Track 2 (`PURE-ARCHITECTURE`)**: [`02-pure-architecture-flow/SKILL.md`](./02-pure-architecture-flow/SKILL.md) + [`02-pure-architecture-flow/00-allowed-formats-and-guardrails.md`](./02-pure-architecture-flow/00-allowed-formats-and-guardrails.md)

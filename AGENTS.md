@@ -1,13 +1,13 @@
 # AGENTS.md — Mandatory Two-Track Rules
 
-Tệp này được tự động nạp vào ngữ cảnh của Antigravity, Codex, Cursor, Windsurf ở **mọi phiên làm việc mới**.
+This file is automatically loaded into Antigravity, Codex, Cursor, and Windsurf at the start of **every new session**.
 
-## Chọn đúng Vế trước khi thao tác
-- **Vế 1 (`OPEN-SOURCE`)**: đọc [`01-open-source-flow/SKILL.md`](./01-open-source-flow/SKILL.md) và bộ `01-`, `02-`, `03-` bên trong `01-open-source-flow/`.
-- **Vế 2 (`PURE-ARCHITECTURE`)**: đọc [`02-pure-architecture-flow/SKILL.md`](./02-pure-architecture-flow/SKILL.md), [`02-pure-architecture-flow/00-allowed-formats-and-guardrails.md`](./02-pure-architecture-flow/00-allowed-formats-and-guardrails.md) và bộ `01-`, `02-`, `03-` bên trong `02-pure-architecture-flow/`.
+## Select the Correct Track Before Acting
+- **Track 1 (`OPEN-SOURCE`)**: read [`01-open-source-flow/SKILL.md`](./01-open-source-flow/SKILL.md) and the `01-`, `02-`, `03-` documents inside `01-open-source-flow/`.
+- **Track 2 (`PURE-ARCHITECTURE`)**: read [`02-pure-architecture-flow/SKILL.md`](./02-pure-architecture-flow/SKILL.md), [`02-pure-architecture-flow/00-allowed-formats-and-guardrails.md`](./02-pure-architecture-flow/00-allowed-formats-and-guardrails.md), and the `01-`, `02-`, `03-` documents inside `02-pure-architecture-flow/`.
 
-## Quy tắc cứng
-1. **Zero-Secret**: tuyệt đối không đọc/in/commit token, key, mật khẩu, ID thật, IP nội bộ hay domain thật.
-2. **Zero-Executable-Code (khi ở Vế 2 hoặc trong chính repo `my-AI-architecture-docs`)**: không tạo/đẩy bất kỳ file code, script, binary hay hướng dẫn vận hành chạy hệ thống nào.
-3. **Không push thẳng `main`**: mọi thay đổi công khai đi qua nhánh riêng + GitHub Issue + Pull Request.
-4. **Ngôn ngữ**: code/commit tiếng Anh; trao đổi/Issue/PR/docs tiếng Việt (hoặc ngôn ngữ người dùng đang dùng).
+## Hard Rules
+1. **Zero-Secret**: Never read, print, or commit tokens, API keys, passwords, real IDs, internal IPs, or real domains.
+2. **Zero-Executable-Code (Track 2 and this repository itself)**: Do not create or push any source code file, script, binary, or operational runbook.
+3. **No Direct Push to `main`**: All public changes go through a dedicated branch, a GitHub Issue, and a Pull Request.
+4. **English Only**: All repository documents, templates, specifications, commits, Issues, and PRs are written in English.
