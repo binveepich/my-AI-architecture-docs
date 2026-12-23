@@ -7,6 +7,7 @@
 - [ ] **Zero-Secret**: `0` tokens, API keys, webhooks, passwords, real IDs, internal IPs, or real domains
 - [ ] **If Track 1 (`OPEN-SOURCE`)**: Secret scan passed on modified/added files and PR diff (`0 hits`)
 - [ ] **If Track 2 (`PURE-ARCHITECTURE`)**: `0` code files, `0` hidden execution surfaces (no `!script`, no dynamic PlantUML preprocessor, no `org-babel`/`Typst`/`MDX`, no `package.json`/emitters), `0` operational launch instructions
+- [ ] **If Track 2 (`PURE-ARCHITECTURE`)**: Tree mirrors the real software modules, with no numbered folders or files, and every module is reachable from the root `README.md`
 - Changed files:
   - `path/to/file`
 

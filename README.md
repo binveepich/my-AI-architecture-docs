@@ -5,7 +5,7 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 | Folder | Track | Purpose |
 |---|---|---|
 | [`01-open-source-flow/`](./01-open-source-flow/) | **Track 1: `OPEN-SOURCE` (`DEV → CLEAN`)** | Develop and test locally in `DEV`, scan for secrets (`0 hits`), and publish **clean runnable source code** to GitHub (public or private) via Issues, Pull Requests, and `.zip` releases. |
-| [`02-pure-architecture-flow/`](./02-pure-architecture-flow/) | **Track 2: `PURE-ARCHITECTURE` (`DEV → ARCH-DOCS`)** | Keep all source code private inside `DEV`; publish **only pure architecture specifications (0 code files, 0 binaries, 0 operational runbooks)** to GitHub so experts/AI can understand or re-implement the design, or buyers can license the full source code directly from the author. |
+| [`02-pure-architecture-flow/`](./02-pure-architecture-flow/) | **Track 2: `PURE-ARCHITECTURE` (`DEV → ARCH-DOCS`)** | Keep all source code private inside `DEV`; publish **only pure architecture specifications (0 code files, 0 binaries, 0 operational runbooks)** to GitHub in a tree that mirrors the real software, so experts/AI can understand or re-implement the design, or buyers can license the full source code directly from the author. |
 
 ## Shared Root Files
 - [`AGENTS.md`](./AGENTS.md) — Auto-loaded rules for Antigravity, Codex, Cursor, and Windsurf.

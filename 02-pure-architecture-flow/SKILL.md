@@ -11,8 +11,13 @@ Use this track for projects that **keep all commercial source code private** ins
 
 ## Bootstrap Procedure (New Project Initialization)
 1. Inspect `<DEV_DIR>` read-only for architecture and logic (never read or print real secret values from `.env` or `config/`).
-2. Select a pure-specification format stack from [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md) (default: **Markdown + Mermaid `strict` + OpenAPI/AsyncAPI + DBML**, structured with **arc42 + MADR 4.0.0 + ISO/IEC/IEEE 42010 & 29148**).
-3. Generate the architecture documentation inside `<ARCH_DOCS_DIR>` using the 7-folder standard layout (`01-requirements/` → `07-glossary/`).
+2. Select a pure-specification format stack from [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md) (default: **Markdown + Mermaid `strict` + OpenAPI/AsyncAPI + DBML**, with **arc42, MADR 4.0.0, and ISO/IEC/IEEE 42010 & 29148** as content checklists, not as folder names).
+3. Generate the architecture documentation inside `<ARCH_DOCS_DIR>` by **mirroring the real module tree of `<DEV_DIR>`**, following [`01-architecture-and-structure.md`](./01-architecture-and-structure.md):
+   - Map the modules, entrypoints, and dependencies of the software first, then create the tree from that map.
+   - Replace each significant source unit with `<unit>.spec.md` in the same location, with its diagrams and contracts beside it.
+   - Write the root `README.md`, `ARCHITECTURE.md`, `REBUILD.md`, and one `README.md` per module.
+   - Never number folders or files, and never copy the example tree as a fixed template.
+   - Keep the numbered `00-` to `03-` files of this track in the private workspace; they guide the author and are not published into `<ARCH_DOCS_DIR>`.
 4. Enforce the **3-NO** boundary:
    - **0 code files** of any programming language (`.py`, `.js`, `.ts`, `.go`, `.rs`, `.sh`, `.ps1`, `.sql` migrations, `Dockerfile`, `Makefile`, etc.).
    - **0 hidden execution surfaces** (no Structurizr `!script`, no PlantUML `!function`/`!procedure`/Python preprocessor, no `org-babel`, no `Typst`, no `MDX`, no Mermaid `loose`, no `package.json`/JS emitters).
@@ -24,5 +29,6 @@ Use this track for projects that **keep all commercial source code private** ins
 3. Before opening or merging any PR on `<ARCH_DOCS_DIR>`, verify:
    - `SECRET_SCAN_HITS: 0`
    - `CODE_FILE_HITS: 0` (no code, script, or binary files)
-   - `OPERATIONAL_RUNBOOK_HITS: 0` (arc42 Section 07 contains conceptual topology only — no deploy/run commands).
+   - `OPERATIONAL_RUNBOOK_HITS: 0` (conceptual topology only — no deploy/run commands).
+   - `NUMBERED_PATH_HITS: 0` and the Readability Check in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) passes.
 4. Keep all documentation, Issues, PRs, and commits in **English**.
