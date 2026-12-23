@@ -1,14 +1,22 @@
 # my-AI-architecture-docs — Two-Track AI Engineering Blueprint
 
-Kho tài liệu kiến trúc & quy trình chuẩn (thuần tài liệu, **0 file code**) dùng để copy-paste vào bất kỳ dự án nào. Hệ thống được tách rõ thành **hai thư mục chủ đích**:
+A **pure-documentation** architecture and workflow blueprint (**zero executable code files**) designed to be copied into any software project. It is intentionally split into **two dedicated tracks**:
 
-| Thư mục | Vế vận hành | Mục đích |
+| Folder | Track | Purpose |
 |---|---|---|
-| [`01-open-source-flow/`](./01-open-source-flow/) | **Vế 1: `OPEN-SOURCE` (`DEV → CLEAN`)** | Phát triển trên `DEV` local, quét secret `0 hits`, đẩy **mã nguồn sạch chạy được** lên GitHub (public/private) qua Issue/PR & Release `.zip`. |
-| [`02-pure-architecture-flow/`](./02-pure-architecture-flow/) | **Vế 2: `PURE-ARCHITECTURE` (`DEV → ARCH-DOCS`)** | Giữ kín toàn bộ source code ở `DEV`/private; chỉ xuất bản **tài liệu đặc tả thuần (0 file code, 0 binary, 0 hướng dẫn chạy hệ thống)** lên GitHub công khai để chuyên gia/AI tự reverse-build hoặc khách hàng mua trực tiếp source code. |
+| [`01-open-source-flow/`](./01-open-source-flow/) | **Track 1: `OPEN-SOURCE` (`DEV → CLEAN`)** | Develop and test locally in `DEV`, scan for secrets (`0 hits`), and publish **clean runnable source code** to GitHub (public or private) via Issues, Pull Requests, and `.zip` releases. |
+| [`02-pure-architecture-flow/`](./02-pure-architecture-flow/) | **Track 2: `PURE-ARCHITECTURE` (`DEV → ARCH-DOCS`)** | Keep all source code private inside `DEV`; publish **only pure architecture specifications (0 code files, 0 binaries, 0 operational runbooks)** to GitHub so experts/AI can understand or re-implement the design, or buyers can license the full source code directly from the author. |
 
-## Tệp dùng chung ở gốc
-- [`AGENTS.md`](./AGENTS.md) — Quy tắc tự động nạp cho Antigravity, Codex, Cursor, Windsurf.
-- [`CLAUDE.md`](./CLAUDE.md) — Quy tắc tự động nạp cho Claude Code.
-- [`.github/`](./.github/) — Mẫu Issue & Pull Request chuẩn.
-- [`.gitignore`](./.gitignore) — Chặn secret, cấu hình thật và file runtime.
+## Shared Root Files
+- [`AGENTS.md`](./AGENTS.md) — Auto-loaded rules for Antigravity, Codex, Cursor, and Windsurf.
+- [`CLAUDE.md`](./CLAUDE.md) — Auto-loaded rules for Claude Code.
+- [`.github/`](./.github/) — Standardized Issue and Pull Request templates.
+- [`.gitignore`](./.gitignore) — Excludes secrets, real configurations, and local runtime artifacts.
+
+## Non-Negotiable Constraints
+1. **Zero-Secret**: Never read, print, or commit tokens, API keys, webhooks, passwords, private keys, real IDs, internal IPs, or real domains.
+2. **Zero-Executable-Code**: This repository itself — and any public repo following Track 2 — contains **no runnable source code, scripts, binaries, or system-launch instructions**.
+3. **English-Only System Docs**: All files, templates, commits, and architecture specifications in this repository are maintained in English.
+
+## License Note
+Currently licensed under [Apache License 2.0](./LICENSE) — see the repository's copyright and licensing guidance before redistributing or deploying commercial Track 2 documentation.

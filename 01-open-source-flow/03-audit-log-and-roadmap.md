@@ -1,15 +1,15 @@
-# 03. Nhật ký Audit & Backlog (`OPEN-SOURCE`) — `<PROJECT_NAME>`
+# 03. Audit Log & Backlog (`OPEN-SOURCE`) — `<PROJECT_NAME>`
 
-> Cập nhật lần cuối: `<DD/MM/YYYY>` | Tuân thủ **Zero-Secret**.
+> Last updated: `<YYYY-MM-DD>` | Strict **Zero-Secret** compliance.
 
-## 1. Hạng mục đã hoàn thành
-- `<Hạng mục>` (`Issue #N / PR #M`): `<tóm tắt kết quả đã kiểm chứng>`.
+## 1. Completed Milestones
+- `<Item>` (`Issue #N / PR #M`): `<summary of verified outcome>`.
 
-## 2. Nhật ký Release
-| Tag | Ngày | Bậc tăng | Nội dung | SHA-256 | Secret Scan |
+## 2. Release Log
+| Tag | Date | Bump | Scope | SHA-256 | Secret Scan |
 |---|---|---|---|---|---|
-| `b<N>` | `<DD/MM/YYYY>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `0 hits` |
+| `b<N>` | `<YYYY-MM-DD>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `0 hits` |
 
 ## 3. Open Backlog
-1. `<Đầu việc 1>`
-2. `<Đầu việc 2>`
+1. `<Task 1>`
+2. `<Task 2>`

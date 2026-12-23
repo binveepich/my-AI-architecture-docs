@@ -1,15 +1,15 @@
-# 03. Nhật ký Audit Kiến Trúc & Backlog (`PURE-ARCHITECTURE`) — `<PROJECT_NAME>`
+# 03. Architecture Audit Log & Backlog (`PURE-ARCHITECTURE`) — `<PROJECT_NAME>`
 
-> Cập nhật lần cuối: `<DD/MM/YYYY>` | Tuân thủ **Zero-Executable-Code** & **Zero-Secret**.
+> Last updated: `<YYYY-MM-DD>` | Strict **Zero-Executable-Code** & **Zero-Secret** compliance.
 
-## 1. Các mốc kiến trúc đã công bố
-- `<Mốc / ADR #N>`: `<tóm tắt quyết định kiến trúc, state machine hoặc hợp đồng đã chuẩn hóa>`.
+## 1. Published Architecture Milestones
+- `<Milestone / ADR #N>`: `<summary of architecture decision, state machine, or standardized contract>`.
 
-## 2. Nhật ký kiểm tra ranh giới (`3-KHÔNG`)
-| Đợt cập nhật | PR / Issue | Code Files | Secret Hits | Operational Runbook |
+## 2. Boundary Audit Log (`3-NO` Gate)
+| Update Date | PR / Issue | Code Files | Secret Hits | Operational Runbooks |
 |---|---|---|---|---|
-| `<DD/MM/YYYY>` | `PR #M / Issue #N` | `0` | `0` | `0` |
+| `<YYYY-MM-DD>` | `PR #M / Issue #N` | `0` | `0` | `0` |
 
-## 3. Open Backlog (Đặc tả cần bổ sung)
-1. `<Đặc tả / Sơ đồ / Hợp đồng còn thiếu>`
-2. `<Quyết định kiến trúc MADR cần ghi nhận>`
+## 3. Open Backlog (Pending Specifications)
+1. `<Missing specification / diagram / contract>`
+2. `<Pending MADR architecture decision record>`

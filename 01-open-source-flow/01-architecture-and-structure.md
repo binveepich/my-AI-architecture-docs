@@ -1,30 +1,30 @@
-# 01. Kiến trúc & Cấu trúc Dự án (`OPEN-SOURCE`) — `<PROJECT_NAME>`
+# 01. Architecture & Project Structure (`OPEN-SOURCE`) — `<PROJECT_NAME>`
 
-- **Tên dự án**: `<PROJECT_NAME>`
-- **Chế độ**: `OPEN-SOURCE` (`DEV → CLEAN`)
-- **Loại repository GitHub (`CLEAN`)**: `<public | private>`
-- **Công nghệ chính**: `<LANGUAGE / FRAMEWORK / RUNTIME>`
+- **Project Name**: `<PROJECT_NAME>`
+- **Track Mode**: `OPEN-SOURCE` (`DEV → CLEAN`)
+- **GitHub Repository Visibility (`CLEAN`)**: `<public | private>`
+- **Primary Stack**: `<LANGUAGE / FRAMEWORK / RUNTIME>`
 
-## Bản đồ thư mục Workspace (`<PROJECT_NAME>-AIO/`)
+## Workspace Topology (`<PROJECT_NAME>-AIO/`)
 
 ```text
 <PROJECT_NAME>-AIO/
 ├── AGENTS.md / CLAUDE.md
-├── docs/                       <- 01-, 02-, 03- của 01-open-source-flow/
-├── <DEV_DIR>/                  <- Bản DEV chính (code mới nhất, config thật, test)
-├── <CLEAN_DIR>/                <- Bản CLEAN sạch nối GitHub (chỉ *.example)
-└── releases/                   <- Gói phát hành .zip & release notes .md
+├── docs/                       <- 01-, 02-, 03- from 01-open-source-flow/
+├── <DEV_DIR>/                  <- Primary DEV copy (latest code, real configs, tests)
+├── <CLEAN_DIR>/                <- Sanitized CLEAN mirror linked to GitHub (*.example only)
+└── releases/                   <- Packaged release .zip archives & release notes .md
 ```
 
-## Cấu trúc mã nguồn `<DEV_DIR>/`
-- `<ENTRYPOINT_FILES>`: điểm vào ứng dụng
-- `core/`: lõi điều phối & domain logic
-- `modules/` / `services/`: dịch vụ phụ trợ & tích hợp
-- `config/`: cấu hình thật (chỉ ở `DEV`) và `*.example` (ở cả `DEV` & `CLEAN`)
-- `tests/`: kiểm thử đơn vị và tích hợp (chỉ dùng dữ liệu giả lập trung tính)
+## Source Layout Inside `<DEV_DIR>/`
+- `<ENTRYPOINT_FILES>`: application entrypoints
+- `core/`: orchestration core and domain logic
+- `modules/` / `services/`: auxiliary services and external integrations
+- `config/`: real configs (`DEV` only) and `*.example` templates (both `DEV` and `CLEAN`)
+- `tests/`: unit and integration tests (neutral synthetic fixtures only)
 
-## Cấu hình & Biến môi trường (Chỉ nêu tên khóa)
-| Tên file | Nhóm khóa chính | Đưa lên CLEAN? |
+## Configuration & Environment Variables (Key Names Only)
+| File | Key Groups | Include in `CLEAN`? |
 |---|---|---|
-| `<config/app.json>` | `<group.key>` | Không (chỉ giữ `.example`) |
-| `<.env>` | `<ENV_KEYS>` | Tuyệt đối không (chỉ giữ `.env.example`) |
+| `<config/app.json>` | `<group.key>` | No (keep `.example` only) |
+| `<.env>` | `<ENV_KEYS>` | Never (keep `.env.example` only) |
