@@ -18,5 +18,9 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 2. **Zero-Executable-Code**: This repository itself — and any public repo following Track 2 — contains **no runnable source code, scripts, binaries, or system-launch instructions**.
 3. **English-Only System Docs**: All files, templates, commits, and architecture specifications in this repository are maintained in English.
 
-## License Note
-Currently licensed under [Apache License 2.0](./LICENSE) — see the repository's copyright and licensing guidance before redistributing or deploying commercial Track 2 documentation.
+## License
+This repository is licensed under [**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**](./LICENSE).
+
+- **Free for non-commercial use**: You may read, use, copy, and adapt this blueprint for personal, educational, and non-commercial projects with attribution.
+- **No commercial use or reselling**: Selling, monetizing, or redistributing this material (or modified versions of it) for profit is **strictly prohibited** without a separate written commercial license from the copyright holder.
+- **ShareAlike**: Any shared adaptation must remain under **CC BY-NC-SA 4.0**.
