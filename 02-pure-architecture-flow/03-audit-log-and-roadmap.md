@@ -11,9 +11,9 @@
 | `<YYYY-MM-DD>` | `PR #M / Issue #N` | `0` | `0` | `0` |
 
 ## 3. Review Log
-| Date | Issue / PR | Gate | Reviewed (Issue Draft / Commit) | Checker | Reviewer |
-|---|---|---|---|---|---|
-| `<YYYY-MM-DD>` | `<Issue #N / PR #M>` | `<1 / 2>` | `<title / SHA>` | `<name: PASS / FAIL>` | `<name: APPROVED / CHANGES REQUESTED / WAIVED BY USER>` |
+| Date | Issue / PR | Reviewed Commit | Reviewer | Verdict |
+|---|---|---|---|---|
+| `<YYYY-MM-DD>` | `<Issue #N / PR #M>` | `<SHA>` | `<name / session>` | `<APPROVED / CHANGES REQUESTED / WAIVED BY USER>` |
 
 ## 4. Open Backlog (Pending Specifications)
 1. `<Missing specification / diagram / contract>`

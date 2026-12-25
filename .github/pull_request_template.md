@@ -15,14 +15,15 @@
 ## Verification
 - `<DEV_DIR>` / `<CLEAN_DIR>` / `<ARCH_DOCS_DIR>`: `<verification result>`
 
-## Independent Review (Gate 2)
-- **Worker**: `<name>`
-- **Checker**: `<name>`: `<PASS>`
-- **Reviewer**: `<name>`: `<APPROVED | WAIVED BY USER>`
-- **Approved commit**: `<SHA>`
+## Independent Review
+- **Worker**: `<name / session>`
+- **Reviewer**: `<name / session>`
+- **Verdict**: `<APPROVED | WAIVED BY USER>`
+- **Reviewed commit**: `<SHA>`
+- **Second review (optional)**: `<not requested | name: verdict>`
 - **Findings resolved**: `<none | summary>`
-- [ ] The Checker and Reviewer are not the Worker
-- [ ] The PR head is the approved commit; any later commit was reviewed again before it was pushed
+- [ ] The Reviewer is not the Worker and started without the Worker's conversation
+- [ ] The PR head is the reviewed commit; any later commit was reviewed again before it was pushed
 
 ## Closing Issue
 Closes #<issue_number>

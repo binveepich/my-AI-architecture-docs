@@ -18,7 +18,7 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 2. **Zero-Secret**: Never read, print, or commit tokens, API keys, webhooks, passwords, private keys, real IDs, internal IPs, or real domains.
 3. **Zero-Executable-Code**: This repository itself — and any public repo following Track 2 — contains **no runnable source code, scripts, binaries, or system-launch instructions**.
 4. **English-Only System Docs**: All files, templates, commits, and architecture specifications in this repository are maintained in English.
-5. **Independent Review Before GitHub**: In both tracks, a Checker and Reviewer other than the Worker must approve the work before an Issue is created (Gate 1) and before a branch is pushed or a PR is opened (Gate 2). See [`AGENTS.md`](./AGENTS.md#independent-review-both-tracks).
+5. **Issue First, Review Before PR**: In both tracks, ideas are posted as Issues right away after a secret check. A Reviewer other than the Worker must approve the commit before a branch is pushed or a PR is opened, and only the user approves a merge. See [`AGENTS.md`](./AGENTS.md#issue-review-and-merge-both-tracks).
 
 ## License
 This repository is licensed under [**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**](./LICENSE).

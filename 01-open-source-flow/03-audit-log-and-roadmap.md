@@ -11,9 +11,9 @@
 | `b<N>` | `<YYYY-MM-DD>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `0 hits` |
 
 ## 3. Review Log
-| Date | Issue / PR | Gate | Reviewed (Issue Draft / Commit) | Checker | Reviewer |
-|---|---|---|---|---|---|
-| `<YYYY-MM-DD>` | `<Issue #N / PR #M>` | `<1 / 2>` | `<title / SHA>` | `<name: PASS / FAIL>` | `<name: APPROVED / CHANGES REQUESTED / WAIVED BY USER>` |
+| Date | Issue / PR | Reviewed Commit | Reviewer | Verdict |
+|---|---|---|---|---|
+| `<YYYY-MM-DD>` | `<Issue #N / PR #M>` | `<SHA>` | `<name / session>` | `<APPROVED / CHANGES REQUESTED / WAIVED BY USER>` |
 
 ## 4. Open Backlog
 1. `<Task 1>`
