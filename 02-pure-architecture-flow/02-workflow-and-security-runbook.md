@@ -1,48 +1,90 @@
-# 02. Pure-Specification Publishing Workflow (`PURE-ARCHITECTURE`)
+# 02. Two-Stage Workflow (`PURE-ARCHITECTURE`)
 
 ```mermaid
-flowchart LR
-    A["1. GitHub Issue"] --> B["2. Internal Dev & Testing (DEV)"]
-    B --> C["3. Extract Pure Specs"]
-    C --> D["4. 3-NO Gate (0 Code, 0 Secrets, 0 Runbooks)"]
-    D --> E["5. ARCH-DOCS Branch + Local Commit"]
-    E --> R{"Independent Review"}
-    R -->|Changes requested| C
-    R -->|Approved| P["5. Push + PR"]
-    P --> F["6. User Approval & Merge"]
+flowchart TB
+    subgraph S1["Stage 1: DEV to CLEAN"]
+        A["Step 1: Issue in CLEAN"] --> B["Step 2: DEV + Test"]
+        B --> C["Step 3: Secret Scan (0 hits)"]
+        C --> D["Step 4: CLEAN Branch + Test + Local Commit"]
+        D --> R1{"Independent Review"}
+        R1 -->|Changes requested| B
+        R1 -->|Approved| E["Push + PR"]
+        E --> F["Step 5: User Approval & Merge"]
+        F --> G["Step 6: Release b(N)"]
+    end
+    G --> H{"Step 7: Release stable and picked by the user?"}
+    H -->|Not yet| A
+    H -->|Yes| I
+    subgraph S2["Stage 2: CLEAN to ARCH"]
+        I["Step 8: Issue in ARCH"] --> J["Step 9: Write Specs from the Release"]
+        J --> K["Step 10: 3-NO Gate"]
+        K --> L["Step 11: ARCH Branch + Local Commit"]
+        L --> R2{"Independent Review"}
+        R2 -->|Changes requested| J
+        R2 -->|Approved| M["Push + PR"]
+        M --> N["Step 12: User Approval & Merge"]
+    end
 ```
 
-Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, and temporary files never leave it. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
+Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and temporary files never leave it. Issues, reviews, and merges in **both** repositories follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The diagram shows the default local review route.
 
-1. **GitHub Issue**: Open an Issue as soon as the user asks to record an idea or an architecture or contract change. Describe only what may be public, and confirm `0` secret hits before posting; no review is needed.
-2. **Internal Development & Testing (`<DEV_DIR>`)**: All source code, real configs, and tests remain strictly local/private.
-3. **Extract Pure Specifications**: Translate updated architecture, state machines, invariants, API/event contracts, and DBML models into `<ARCH_DOCS_DIR>`, at the same path as the module they describe. Follow the layout in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) and the formats in [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md).
-4. **3-NO Gate**:
-   - **0 code files** (no `.py`, `.js`, `.ts`, `.go`, `.sh`, `.ps1`, `.sql`, `Dockerfile`, etc.).
-   - **0 secrets** (no tokens, keys, real IDs, internal IPs, or real domains).
-   - **0 operational runbooks** (no launch commands or live endpoints).
-5. **`ARCH-DOCS` Branch + Review + PR**: Work on a dedicated branch (`docs/...`, `spec/...`), commit locally, re-run the 3-NO gate on the full branch diff, and have it reviewed against the criteria below. Only after `APPROVED`, push and open a PR (`Closes #<issue>`).
-6. **User Approval & Merge**: Confirm that `Files changed` still passes the 3-NO criteria and that the PR head is the approved commit, then merge into `main` only when the user approves.
+## Stage 1: `DEV → CLEAN`
+
+1. **Issue in the `CLEAN` repository**: post it as soon as the user asks to record an idea, bug, or request, after confirming `0` secret hits.
+2. **DEV + Test**: make and test the change inside `<DEV_DIR>`.
+3. **Secret Scan (`0 hits`)**: scan every modified or added file and replace real domains and IDs with neutral placeholders. A private repository is not a reason to skip this.
+4. **CLEAN Branch + Test + Review + PR**: branch off `main`, export the clean files, run the full test suite, and commit locally. Scan the full branch diff and every commit to be pushed, and have the diff reviewed against the `CLEAN` criteria below. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
+5. **User Approval & Merge**: confirm `0` secret hits and that the PR head is the approved commit, then merge only when the user approves.
+6. **Release `b<N>`**: bump `+1/+2/+3` by scope and complexity, archive clean `HEAD` from `CLEAN` into `.zip`, scan inside it (`0 hits`), record its SHA-256, and tag the release.
+
+Syncing a host is optional and runs only on explicit request. If the host path is outside `<WORKSPACE_ROOT>`, confirm that exact path first, and never overwrite its `config/` or `data/`.
+
+## Handoff: Pick a Stable Release
+
+7. **The user picks the release.** Stage 2 starts only when a `CLEAN` release is published, has no known blocking bug, and the user says it is stable enough to describe. Not every release needs an `ARCH` update; several may be covered by one. The Coordinator may suggest a release but never starts Stage 2 alone.
+
+`ARCH` is written from the tagged release, not from `<DEV_DIR>` or unreleased commits. This keeps unfinished ideas, real configs, and private notes out of it.
+
+## Stage 2: `CLEAN → ARCH`
+
+8. **Issue in the `ARCH` repository**: name the release to describe and, for an update, summarize what changed since the release `ARCH` describes now. People who can read `ARCH` may not have access to `CLEAN`, so do not paste its code or link to it.
+9. **Write the specifications**: compare the picked release with the one already described, then update the matching specification files, the folder `README.md` files, and any text that crosses folders. Remove the specifications of deleted units, and update the release named in the root `README.md`. Follow [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) and the formats in [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md).
+10. **3-NO Gate**: `0` code files, `0` hidden execution surfaces, and `0` operational runbooks or secrets, as defined in the `ARCH` criteria below.
+11. **ARCH Branch + Review + PR**: work on a dedicated branch (`docs/...`, `spec/...`), commit locally, re-run the 3-NO gate on the full branch diff and on every commit to be pushed, and have the diff reviewed against the `ARCH` criteria below. Removing `CLEAN` code or a confidential name in a later commit is not enough, because readers can open the earlier one: rebuild the unpushed branch from `main` without it. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
+12. **User Approval & Merge**: confirm that `Files changed` still passes the 3-NO gate and that the PR head is the approved commit, then merge only when the user approves. Record the described release in [`03-audit-log-and-roadmap.md`](./03-audit-log-and-roadmap.md).
+
+If writing the specification reveals a bug in the software, open an Issue in `CLEAN` and fix it through Stage 1. Never describe behavior the release does not have.
 
 ---
 
-## Mandatory Review Criteria
+## Review Criteria for `CLEAN`
 
-The Reviewer returns `APPROVED` only if every applicable item in both lists holds.
+The Reviewer may read the `CLEAN` repository but never `<DEV_DIR>`. `APPROVED` requires every applicable item.
 
-### `3-NO` and Structure
+1. **Tests**: evidence shows the full suite was run and passed; skipped or missing tests are stated.
+2. **Zero-Secret**: `0` hits in the full branch diff and in every commit to be pushed, including names, fixtures, and `*.example` files.
+3. **Scope**: the changes match the Issue, with no unrelated files.
+4. **Clean export**: no real configs, `data/`, or `DEV`-only files are in the diff.
+5. **Correctness**: the change solves the root cause described in the Issue, including edge cases and failure paths.
+6. **Safety**: no new security weakness, data loss, or undocumented breaking change.
+7. **Quality**: the code is readable, no more complex than needed, and covered by meaningful tests.
+8. **Clarity**: the Issue, PR, and documentation describe what actually changed.
 
-All three items must hold across the full branch diff. The Worker confirms them again on `Files changed` before merging:
+## Review Criteria for `ARCH`
 
-1. **0 code files / programming data**: No source files, scripts, build configs, `Dockerfile`, `Makefile`, `.sql` migrations, or binaries.
-2. **0 hidden execution surfaces**: No Mermaid `loose`/`click`, Structurizr `!script`, PlantUML `!function`/`!procedure`/Python blocks, `org-babel`, `Typst`, `MDX`, or remote includes.
-3. **0 operational runbooks & 0 secrets**: No launch/deploy commands, live URLs/endpoints, tokens, keys, IDs, or internal IPs.
+The Reviewer reads the `ARCH` diff first, as a newcomer would, and only then may compare it with the picked `CLEAN` release. It never reads `<DEV_DIR>`. `APPROVED` requires every applicable item.
 
-The Reviewer also confirms that there are no numbered folders or files and that the Readability Check in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) passes. The Worker, who can see `<DEV_DIR>`, states in the review material that the tree still mirrors the real software and lists any intentional omissions in general terms, never naming a module whose name or existence is confidential.
+**`3-NO` gate**, across the full branch diff and every commit to be pushed, including its message:
 
-### Design Quality
+1. **0 code files / programming data**: no source files, scripts, build configs, `Dockerfile`, `Makefile`, `.sql` migrations, or binaries, and no `CLEAN` code pasted into a document.
+2. **0 hidden execution surfaces**: no Mermaid `loose`/`click`, Structurizr `!script`, PlantUML `!function`/`!procedure`/Python blocks, `org-babel`, `Typst`, `MDX`, or remote includes.
+3. **0 operational runbooks & 0 secrets**: no launch/deploy commands, live URLs/endpoints, tokens, keys, IDs, or internal IPs.
 
-1. **Correctness**: flows, states, contracts, and data models are consistent with each other, including failure cases.
-2. **Completeness**: a reader could re-implement the changed units without asking the author; intentional gaps are stated.
-3. **Confidentiality**: nothing reveals a module, detail, or name that the author marked as private.
-4. **Clarity**: the Issue, PR, and specifications describe what actually changed, in plain language.
+**Content**:
+
+1. **Faithful**: the tree and described behavior match the picked release, which the root `README.md` names. If the Reviewer was not given `CLEAN`, the Coordinator states this comparison in the review material.
+2. **Understandable**: the Readability Check in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#readability-check) passes. Text that only lists folders or files, or could describe any software, is a blocking finding.
+3. **Complete enough to rebuild**: a reader could rebuild the changed units without asking the author; intentional gaps are stated.
+4. **Consistent**: flows, states, contracts, and data models agree with each other, including failure cases.
+5. **Confidential**: nothing in the diff, the commits to be pushed, or their messages reveals a module, detail, or name that the author marked as private. The Coordinator lists intentional omissions in general terms only.
+6. **No added number prefixes**: folders and files have no numbering that `CLEAN` does not have.

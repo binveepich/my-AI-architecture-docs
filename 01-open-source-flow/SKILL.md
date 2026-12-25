@@ -11,7 +11,7 @@ Use this track for projects that **publish clean, runnable source code** to GitH
 1. Confirm `<WORKSPACE_ROOT>`: the single folder that holds `<DEV_DIR>`, `<CLEAN_DIR>`, `releases/`, and everything else. Create all of them inside it, never beside it (Single Workspace Root rule in `AGENTS.md`).
 2. Inspect `<DEV_DIR>` read-only (never read or print secret values from `.env` or non-example `config/*` files).
 3. Populate `01-architecture-and-structure.md`, `02-workflow-and-security-runbook.md`, and `03-audit-log-and-roadmap.md` for the actual project.
-4. Place `AGENTS.md` and `CLAUDE.md` at the workspace root and copy `.github/` into the root of `<CLEAN_DIR>`.
+4. Place `AGENTS.md`, `CLAUDE.md`, and `WORK-CASES.md` at the workspace root, fill in the project settings in `WORK-CASES.md`, and copy `.github/` into the root of `<CLEAN_DIR>`.
 5. Verify `0` secret hits before pushing anything to `<CLEAN_DIR>`.
 
 ## Mandatory 7-Step Contract
@@ -20,7 +20,7 @@ Roles, review rules, and the review result format are defined in [`AGENTS.md`](.
 1. **GitHub Issue**: When the user asks to record an idea, bug, or request, write a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`), confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`), and post it right away. No review is needed at this step.
 2. **DEV + Test**: Implement changes and run tests inside `<DEV_DIR>`.
 3. **Secret Scan (`0 hits`)**: Scan every modified/added file; block tokens, keys, real IDs, internal IPs, and real domains.
-4. **CLEAN Branch + Test + Review + PR**: Branch off `main` (`fix/...`, `feat/...`), copy sanitized files from `DEV` (apply placeholder `TRANSFORMS`), re-run full tests, and commit locally using Conventional Commits. Scan the full branch diff (`0 hits`) and submit it to the independent Reviewer. Only after `APPROVED`, push and open a PR (`Closes #<issue>`). **Never push directly to `main`.**
+4. **CLEAN Branch + Test + Review + PR**: Branch off `main` (`fix/...`, `feat/...`), copy sanitized files from `DEV` (apply placeholder `TRANSFORMS`), re-run full tests, and commit locally using Conventional Commits. Scan the full branch diff and every commit to be pushed, including its message (`0 hits`), and submit it to the independent Reviewer. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). **Never push directly to `main`.**
 5. **User Approval & Merge**: Verify `0` secret hits on the full PR diff and that the PR head is the approved commit, then merge only when the user approves; sync `main` and delete the temporary branch afterward.
 6. **Release `b<N>`**: Bump build number (`+1/+2/+3`) by complexity/scope, export a clean `.zip` from `CLEAN` `HEAD`, scan inside the `.zip` (`0 hits`), compute SHA-256, and publish a GitHub Release when requested.
 7. **Host Sync (Optional)**: Execute only when explicitly requested; if the host path is outside `<WORKSPACE_ROOT>`, confirm that exact path first; copy exact source files from `DEV` (never overwrite `config/` or `data/`) and restart gracefully.

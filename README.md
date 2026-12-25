@@ -5,20 +5,27 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 | Folder | Track | Purpose |
 |---|---|---|
 | [`01-open-source-flow/`](./01-open-source-flow/) | **Track 1: `OPEN-SOURCE` (`DEV → CLEAN`)** | Develop and test locally in `DEV`, scan for secrets (`0 hits`), and publish **clean runnable source code** to GitHub (public or private) via Issues, Pull Requests, and `.zip` releases. |
-| [`02-pure-architecture-flow/`](./02-pure-architecture-flow/) | **Track 2: `PURE-ARCHITECTURE` (`DEV → ARCH-DOCS`)** | Keep all source code private inside `DEV`; publish **only pure architecture specifications (0 code files, 0 binaries, 0 operational runbooks)** to GitHub in a tree that mirrors the real software, so experts/AI can understand or re-implement the design, or buyers can license the full source code directly from the author. |
+| [`02-pure-architecture-flow/`](./02-pure-architecture-flow/) | **Track 2: `PURE-ARCHITECTURE` (`DEV → CLEAN → ARCH`)** | Keep the runnable code in a **private `CLEAN` repository**. Once a release is stable, describe it in a separate **`ARCH` repository (private by default; 0 code files, 0 binaries, 0 operational runbooks)** that mirrors the `CLEAN` tree and explains how each part works, so chosen readers can understand the system or build their own version, by hand or with AI. |
+
+## How to Use It
+Copy `AGENTS.md`, `CLAUDE.md`, `WORK-CASES.md`, `.github/`, and the folder of the track you need into the project's workspace root, the folder that will hold `DEV` and `CLEAN`. Do not copy this repository's `README.md` or `LICENSE` over your own. Then follow the Bootstrap Procedure in the track's `SKILL.md` and fill in section 1 of [`WORK-CASES.md`](./WORK-CASES.md). Adjust it as the project grows; the AI reads it instead of asking again.
+
+The [Issues](https://github.com/binveepich/my-AI-architecture-docs/issues?q=is%3Aissue) tell the other half of the story: how these rules came about, and what changed our minds along the way.
 
 ## Shared Root Files
-- [`AGENTS.md`](./AGENTS.md) — Auto-loaded rules for Antigravity, Codex, Cursor, and Windsurf.
-- [`CLAUDE.md`](./CLAUDE.md) — Auto-loaded rules for Claude Code.
+- [`AGENTS.md`](./AGENTS.md) — Hard rules for every AI, whichever product it is.
+- [`WORK-CASES.md`](./WORK-CASES.md) — Project settings, project shapes, and what to do in common situations.
+- [`CLAUDE.md`](./CLAUDE.md) — Points Claude Code to the same rules.
 - [`.github/`](./.github/) — Standardized Issue and Pull Request templates.
 - [`.gitignore`](./.gitignore) — Excludes secrets, real configurations, and local runtime artifacts.
 
 ## Non-Negotiable Constraints
 1. **Single Workspace Root**: Each project lives in exactly one folder. Subfolders are free to branch inside it; nothing is created, changed, or deleted outside it without explicit approval. See [`AGENTS.md`](./AGENTS.md#single-workspace-root-both-tracks).
 2. **Zero-Secret**: Never read, print, or commit tokens, API keys, webhooks, passwords, private keys, real IDs, internal IPs, or real domains.
-3. **Zero-Executable-Code**: This repository itself — and any public repo following Track 2 — contains **no runnable source code, scripts, binaries, or system-launch instructions**.
+3. **Zero-Executable-Code**: This repository itself — and the `ARCH` repository of any project following Track 2 — contains **no runnable source code, scripts, binaries, or system-launch instructions**.
 4. **English-Only System Docs**: All files, templates, commits, and architecture specifications in this repository are maintained in English.
-5. **Issue First, Review Before PR**: In both tracks, ideas are posted as Issues right away after a secret check. A Reviewer other than the Worker must approve the commit before a branch is pushed or a PR is opened, and only the user approves a merge. See [`AGENTS.md`](./AGENTS.md#issue-review-and-merge-both-tracks).
+5. **Issue First, Review Before PR**: In both tracks, ideas are posted as Issues right away after a secret check. A Reviewer other than the Coordinator must approve the commit before a branch is pushed or a PR is opened, or before the merge when the user chooses to review on GitHub. Any AI may hold either role, and only the user approves a merge. See [`AGENTS.md`](./AGENTS.md#issue-review-and-merge-both-tracks).
+6. **Private by Default in Track 2**: `CLEAN` and `ARCH` are separate repositories with separate access. Only the user decides who may open each one and whether `ARCH` ever becomes public. See [Visibility and Access](./02-pure-architecture-flow/01-architecture-and-structure.md#visibility-and-access).
 
 ## License
 This repository is licensed under [**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**](./LICENSE).
