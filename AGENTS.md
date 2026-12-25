@@ -55,4 +55,4 @@ Findings: <none | [blocking or minor] location, problem, expected fix>
 4. **Redirect tool output inward**: when a tool writes elsewhere by default, point it to a subfolder such as `_tmp/`.
 5. **Stop and ask when it is impossible**: if a step truly requires an outside path (a global install, a Host Sync target), state the exact path and reason, then wait for explicit approval. Approval covers that one action only.
 6. **Do not guess the root**: if it is unclear, ask. If project folders already exist outside it, report them; do not move or delete them without approval.
-7. **Never publish the root itself**: only the `CLEAN` or `ARCH-DOCS` subfolder is linked to GitHub, because the root also holds private source and real configs.
+7. **Never publish the root itself**: only the `CLEAN` or `ARCH-DOCS` subfolder is linked to GitHub, because the root also holds private source and real configs. The only exception is a documentation-only repository that holds no private source or real configs, such as the original blueprint repository. A project that follows Track 1 or Track 2 never qualifies, even if it copied this file.
