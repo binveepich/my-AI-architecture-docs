@@ -10,6 +10,11 @@
 |---|---|---|---|---|
 | `<YYYY-MM-DD>` | `PR #M / Issue #N` | `0` | `0` | `0` |
 
-## 3. Open Backlog (Pending Specifications)
+## 3. Review Log
+| Date | Issue / PR | Gate | Reviewed (Issue Draft / Commit) | Checker | Reviewer |
+|---|---|---|---|---|---|
+| `<YYYY-MM-DD>` | `<Issue #N / PR #M>` | `<1 / 2>` | `<title / SHA>` | `<name: PASS / FAIL>` | `<name: APPROVED / CHANGES REQUESTED / WAIVED BY USER>` |
+
+## 4. Open Backlog (Pending Specifications)
 1. `<Missing specification / diagram / contract>`
 2. `<Pending MADR architecture decision record>`

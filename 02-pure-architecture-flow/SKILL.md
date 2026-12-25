@@ -1,6 +1,6 @@
 ---
 name: pure-architecture-zero-code-flow
-description: Track 2 (PURE-ARCHITECTURE) Zero-Executable-Code DEV -> ARCH-DOCS workflow skill. Publishes only declarative specs, diagrams, contracts, and architecture docs (0 code files, 0 binaries, 0 runnable links).
+description: Track 2 (PURE-ARCHITECTURE) Zero-Executable-Code DEV -> ARCH-DOCS workflow skill with independent review before GitHub. Publishes only declarative specs, diagrams, contracts, and architecture docs (0 code files, 0 binaries, 0 runnable links).
 ---
 
 # Skill: Track 2 — `PURE-ARCHITECTURE` (`DEV → ARCH-DOCS`)
@@ -27,9 +27,13 @@ Use this track for projects that **keep all commercial source code private** ins
 ## Mandatory Operating Contract
 1. All actual source code development and testing stays **strictly internal** inside `<DEV_DIR>`.
 2. Whenever significant architecture, state machine, or API/DB contract changes occur in `DEV`, extract only the declarative specification into `<ARCH_DOCS_DIR>` via a dedicated branch, Issue, and PR.
-3. Before opening or merging any PR on `<ARCH_DOCS_DIR>`, verify:
+3. Pass both independent review gates defined in [`AGENTS.md`](../AGENTS.md#independent-review-both-tracks):
+   - **Gate 1**: the Issue draft is approved before the Issue is created.
+   - **Gate 2**: the full diff of the local commit is approved before the branch is pushed or the PR is opened.
+   - Review packages contain only specifications, never private source from `<DEV_DIR>`.
+4. Before submitting Gate 2, and again before merging any PR on `<ARCH_DOCS_DIR>`, verify:
    - `SECRET_SCAN_HITS: 0`
    - `CODE_FILE_HITS: 0` (no code, script, or binary files)
    - `OPERATIONAL_RUNBOOK_HITS: 0` (conceptual topology only — no deploy/run commands).
    - `NUMBERED_PATH_HITS: 0` and the Readability Check in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) passes.
-4. Keep all documentation, Issues, PRs, and commits in **English**.
+5. Keep all documentation, Issues, PRs, and commits in **English**.

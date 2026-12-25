@@ -12,6 +12,40 @@ This file is automatically loaded into Antigravity, Codex, Cursor, and Windsurf 
 3. **Zero-Executable-Code (Track 2 and this repository itself)**: Do not create or push any source code file, script, binary, or operational runbook.
 4. **No Direct Push to `main`**: All public changes go through a dedicated branch, a GitHub Issue, and a Pull Request.
 5. **English Only**: All repository documents, templates, specifications, commits, Issues, and PRs are written in English.
+6. **Independent Review Before GitHub**: Pass Gate 1 before creating an Issue and Gate 2 before pushing a branch or opening a PR. The Worker never approves its own work. See [Independent Review](#independent-review-both-tracks).
+
+## Independent Review (Both Tracks)
+Work is reviewed **before** it reaches GitHub, by someone other than its author.
+
+| Role | Default | Responsibility |
+|---|---|---|
+| **Worker** | Claude | Makes the change, tests it, scans for secrets, drafts the Issue and PR, and fixes findings. |
+| **Checker** | ChatGPT (chat or Codex) | Verifies facts against the checklist: test evidence, secret scan, scope, track rules, and links. Result: `PASS` or `FAIL`. |
+| **Reviewer** | ChatGPT (chat or Codex) | Judges whether the solution is correct, complete, and clear. Verdict: `APPROVED` or `CHANGES REQUESTED`. |
+
+The user may reassign roles, but the Worker never checks or reviews its own work. ChatGPT may hold both review roles, reporting each result separately.
+
+| Gate | When | What is reviewed | Unlocks |
+|---|---|---|---|
+| **Gate 1** | Before creating the Issue | Issue draft, change summary, and test or validation evidence | Creating the Issue |
+| **Gate 2** | After the local commit, before the first push | Full branch diff against `main`, PR draft, and test or validation evidence | Pushing the branch and opening the PR |
+
+1. **No approval, no GitHub**: a gate opens only with `PASS` **and** `APPROVED`. Until then, do not create the Issue, push, or open the PR.
+2. **Approval covers only what was reviewed**: Gate 1 covers the exact Issue draft; Gate 2 covers one commit SHA. Any later commit, including a fix after the PR is open, needs a new Gate 2 approval before it is pushed. Recording the review result itself in the Issue or PR text needs no new review. Merge only when the PR head is the approved commit.
+3. **Scan before sharing**: the review package leaves the machine, so it must pass the secret scan (`0 hits`) first. Never include real configs or secrets. In Track 2, never include private source from `<DEV_DIR>`; give the reviewer only `<ARCH_DOCS_DIR>` content.
+4. **Hand-off**: the Worker prepares the package in `<WORKSPACE_ROOT>/_tmp/review/` and stops. The user passes it to ChatGPT, or opens only `<CLEAN_DIR>` or `<ARCH_DOCS_DIR>` in Codex. The Checker and Reviewer report findings and do not edit files.
+5. **Fix and repeat**: the Worker resolves every blocking finding, then submits the gate again.
+6. **Never invent a verdict**: if no review result has been received, report the gate as pending and wait. Only the user may waive a gate, explicitly and for that one change; record it as `WAIVED BY USER`, never as `APPROVED`.
+
+Review result format:
+
+```text
+Gate: <1 | 2>
+Reviewed: <Issue draft title | commit SHA>
+Checker (<name>): <PASS | FAIL>
+Reviewer (<name>): <APPROVED | CHANGES REQUESTED>
+Findings: <none | [blocking or minor] location, problem, expected fix>
+```
 
 ## Single Workspace Root (Both Tracks)
 `<WORKSPACE_ROOT>` is the one folder the user opened or named for the project. It may branch into as many subfolders as the project needs (`DEV`, `CLEAN` or `ARCH-DOCS`, docs, releases, backups, temporary files).

@@ -12,8 +12,17 @@
 - Changed files:
   - `path/to/file`
 
-## Verification / Review
+## Verification
 - `<DEV_DIR>` / `<CLEAN_DIR>` / `<ARCH_DOCS_DIR>`: `<verification result>`
+
+## Independent Review (Gate 2)
+- **Worker**: `<name>`
+- **Checker**: `<name>`: `<PASS>`
+- **Reviewer**: `<name>`: `<APPROVED | WAIVED BY USER>`
+- **Approved commit**: `<SHA>`
+- **Findings resolved**: `<none | summary>`
+- [ ] The Checker and Reviewer are not the Worker
+- [ ] The PR head is the approved commit; any later commit was reviewed again before it was pushed
 
 ## Closing Issue
 Closes #<issue_number>
