@@ -17,7 +17,7 @@ Use this track for projects that **publish clean, runnable source code** to GitH
 ## Mandatory 7-Step Contract
 Roles, review rules, and the review result format are defined in [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The review is mandatory.
 
-1. **GitHub Issue**: When the user asks to record an idea, bug, or request, write a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`), confirm `0` secret hits, and post it right away. No review is needed at this step.
+1. **GitHub Issue**: When the user asks to record an idea, bug, or request, write a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`), confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`), and post it right away. No review is needed at this step.
 2. **DEV + Test**: Implement changes and run tests inside `<DEV_DIR>`.
 3. **Secret Scan (`0 hits`)**: Scan every modified/added file; block tokens, keys, real IDs, internal IPs, and real domains.
 4. **CLEAN Branch + Test + Review + PR**: Branch off `main` (`fix/...`, `feat/...`), copy sanitized files from `DEV` (apply placeholder `TRANSFORMS`), re-run full tests, and commit locally using Conventional Commits. Scan the full branch diff (`0 hits`) and submit it to the independent Reviewer. Only after `APPROVED`, push and open a PR (`Closes #<issue>`). **Never push directly to `main`.**

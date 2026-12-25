@@ -15,7 +15,7 @@ flowchart LR
 
 Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and temporary files never leave it. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
 
-1. **GitHub Issue**: Create a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`) as soon as the user asks to record an idea, bug, or request. Confirm `0` secret hits before posting; no review is needed.
+1. **GitHub Issue**: Create a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`) as soon as the user asks to record an idea, bug, or request. Confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`) before posting; no review is needed.
 2. **DEV + Test**: Apply all code changes and unit tests inside `<DEV_DIR>/`. Use clear, consistent naming and Conventional Commits.
 3. **Secret Scan (`0 hits`)**: Scan every modified/added file and apply `TRANSFORMS` (replace real domains/IDs with neutral placeholders).
 4. **CLEAN Branch + Test + Review + PR**: Branch off `main`, export clean files from `DEV`, run the full test suite, and commit locally. Scan the full branch diff (`0 hits`) and have it reviewed against the criteria below. Only after `APPROVED`, push and open a PR (`Closes #<issue>`). Never push directly to `main`.

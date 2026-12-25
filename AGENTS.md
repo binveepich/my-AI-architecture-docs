@@ -35,7 +35,7 @@ The user may reassign the Worker and Reviewer roles, but the Worker never review
 7. **Approval covers one commit**: any later commit, including a fix after the PR is open, needs a new approval before it is pushed. Recording the review result in the Issue or PR text does not.
 8. **The user decides the merge**: merge only when the PR head is the approved commit and the user approves that merge. Then confirm that the Issue is closed.
 9. **Suggest a second review for high-risk changes**: security, authentication, secret handling, data deletion or migration, and releases. Two Claude sessions can share the same blind spots. The Worker prepares the package in `<WORKSPACE_ROOT>/_tmp/review/`, confirms `0` secret hits, and the user passes it on.
-10. **Never invent a verdict**: without a review result, report the review as pending and wait. Only the user may waive a review, explicitly and for that one change; record it as `WAIVED BY USER`, never as `APPROVED`.
+10. **Never invent a verdict**: without a review result, report the review as pending and wait. Only the user may waive a review, explicitly and for that one change; record it as `WAIVED BY USER`, never as `APPROVED`. A waiver replaces the approval required in steps 6 to 8 for that commit; the user must still approve the merge.
 
 Review result format:
 

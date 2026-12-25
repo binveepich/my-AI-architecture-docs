@@ -38,7 +38,7 @@ All three items must hold across the full branch diff. The Worker confirms them 
 2. **0 hidden execution surfaces**: No Mermaid `loose`/`click`, Structurizr `!script`, PlantUML `!function`/`!procedure`/Python blocks, `org-babel`, `Typst`, `MDX`, or remote includes.
 3. **0 operational runbooks & 0 secrets**: No launch/deploy commands, live URLs/endpoints, tokens, keys, IDs, or internal IPs.
 
-The Reviewer also confirms that there are no numbered folders or files and that the Readability Check in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) passes. The Worker, who can see `<DEV_DIR>`, states in the review material that the tree still mirrors the real software and lists any intentional omissions.
+The Reviewer also confirms that there are no numbered folders or files and that the Readability Check in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) passes. The Worker, who can see `<DEV_DIR>`, states in the review material that the tree still mirrors the real software and lists any intentional omissions in general terms, never naming a module whose name or existence is confidential.
 
 ### Design Quality
 
