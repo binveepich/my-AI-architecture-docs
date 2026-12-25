@@ -4,6 +4,21 @@
 - **Track Mode**: `PURE-ARCHITECTURE` (`DEV → ARCH-DOCS`, Zero-Executable-Code)
 - **Public Purpose**: Publish a repository that is shaped like the real software, where every source unit is replaced by a readable specification. Anyone may read, download, and re-implement it, by hand or with AI, but nothing in it runs. **The source code remains private inside `<DEV_DIR>`**.
 
+## Private Workspace Topology (`<PROJECT_NAME>-AIO/`)
+
+`<PROJECT_NAME>-AIO/` is the `<WORKSPACE_ROOT>`. **Every folder of this project is inside it**; add subfolders as needed, but never create one beside it or at the drive root.
+
+```text
+<PROJECT_NAME>-AIO/
+├── AGENTS.md / CLAUDE.md
+├── docs/                       <- 00-, 01-, 02-, 03- from 02-pure-architecture-flow/ (private)
+├── <DEV_DIR>/                  <- Private source code, real configs, tests (never published)
+├── <ARCH_DOCS_DIR>/            <- Specification repository, the only folder linked to GitHub
+└── _tmp/                       <- Temporary files and scan output (never published)
+```
+
+The rest of this document describes the inside of `<ARCH_DOCS_DIR>`.
+
 ## Core Principle: Mirror the Software, Not the Document Type
 
 A reader opening `<ARCH_DOCS_DIR>` must see **how the software is built**, not a list of document categories.

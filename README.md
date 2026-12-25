@@ -14,9 +14,10 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 - [`.gitignore`](./.gitignore) — Excludes secrets, real configurations, and local runtime artifacts.
 
 ## Non-Negotiable Constraints
-1. **Zero-Secret**: Never read, print, or commit tokens, API keys, webhooks, passwords, private keys, real IDs, internal IPs, or real domains.
-2. **Zero-Executable-Code**: This repository itself — and any public repo following Track 2 — contains **no runnable source code, scripts, binaries, or system-launch instructions**.
-3. **English-Only System Docs**: All files, templates, commits, and architecture specifications in this repository are maintained in English.
+1. **Single Workspace Root**: Each project lives in exactly one folder. Subfolders are free to branch inside it; nothing is created, changed, or deleted outside it without explicit approval. See [`AGENTS.md`](./AGENTS.md#single-workspace-root-both-tracks).
+2. **Zero-Secret**: Never read, print, or commit tokens, API keys, webhooks, passwords, private keys, real IDs, internal IPs, or real domains.
+3. **Zero-Executable-Code**: This repository itself — and any public repo following Track 2 — contains **no runnable source code, scripts, binaries, or system-launch instructions**.
+4. **English-Only System Docs**: All files, templates, commits, and architecture specifications in this repository are maintained in English.
 
 ## License
 This repository is licensed under [**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**](./LICENSE).

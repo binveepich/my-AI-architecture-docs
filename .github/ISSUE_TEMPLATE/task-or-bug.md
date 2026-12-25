@@ -16,6 +16,7 @@ assignees: []
 - Desired behavior or finalized specification after completion:
 
 ## Verification Checklist
+- [ ] **Shared**: Nothing created, changed, or deleted outside `<WORKSPACE_ROOT>` without explicit approval
 - [ ] **Shared**: Zero-Secret compliance (no tokens, keys, real IDs, internal IPs, or real domains)
 - [ ] **Shared**: Delivered via dedicated branch + Pull Request (no direct push to `main`)
 - [ ] **If Track 1 (`OPEN-SOURCE`)**: Implemented and tested in `<DEV_DIR>`, secret-scanned (`0 hits`), exported cleanly to a `<CLEAN_DIR>` branch, and re-tested

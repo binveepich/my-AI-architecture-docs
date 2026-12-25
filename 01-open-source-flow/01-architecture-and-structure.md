@@ -7,13 +7,16 @@
 
 ## Workspace Topology (`<PROJECT_NAME>-AIO/`)
 
+`<PROJECT_NAME>-AIO/` is the `<WORKSPACE_ROOT>`. **Every folder of this project is inside it**; add subfolders as needed, but never create one beside it or at the drive root.
+
 ```text
 <PROJECT_NAME>-AIO/
 ├── AGENTS.md / CLAUDE.md
 ├── docs/                       <- 01-, 02-, 03- from 01-open-source-flow/
 ├── <DEV_DIR>/                  <- Primary DEV copy (latest code, real configs, tests)
 ├── <CLEAN_DIR>/                <- Sanitized CLEAN mirror linked to GitHub (*.example only)
-└── releases/                   <- Packaged release .zip archives & release notes .md
+├── releases/                   <- Packaged release .zip archives & release notes .md
+└── _tmp/                       <- Temporary files, scan output, extra worktrees (never published)
 ```
 
 ## Source Layout Inside `<DEV_DIR>/`

@@ -18,6 +18,7 @@ config/*.yml
 
 # Local runtime artifacts
 releases/
+_tmp/
 data/
 logs/
 Logs/
