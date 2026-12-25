@@ -8,6 +8,8 @@ flowchart LR
     D --> E["5. ARCH-DOCS Branch + PR + Merge"]
 ```
 
+Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, and temporary files never leave it.
+
 1. **Internal Development & Testing (`<DEV_DIR>`)**: All source code, real configs, and tests remain strictly local/private.
 2. **Extract Pure Specifications**: Translate updated architecture, state machines, invariants, API/event contracts, and DBML models into `<ARCH_DOCS_DIR>`, at the same path as the module they describe. Follow the layout in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) and the formats in [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md).
 3. **3-NO Gate**:
