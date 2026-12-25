@@ -10,6 +10,11 @@
 |---|---|---|---|---|---|
 | `b<N>` | `<YYYY-MM-DD>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `0 hits` |
 
-## 3. Open Backlog
+## 3. Review Log
+| Date | Issue / PR | Reviewed Commit | Reviewer | Verdict |
+|---|---|---|---|---|
+| `<YYYY-MM-DD>` | `<Issue #N / PR #M>` | `<SHA>` | `<name / session>` | `<APPROVED / CHANGES REQUESTED / WAIVED BY USER>` |
+
+## 4. Open Backlog
 1. `<Task 1>`
 2. `<Task 2>`

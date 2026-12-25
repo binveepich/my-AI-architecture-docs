@@ -12,6 +12,39 @@ This file is automatically loaded into Antigravity, Codex, Cursor, and Windsurf 
 3. **Zero-Executable-Code (Track 2 and this repository itself)**: Do not create or push any source code file, script, binary, or operational runbook.
 4. **No Direct Push to `main`**: All public changes go through a dedicated branch, a GitHub Issue, and a Pull Request.
 5. **English Only**: All repository documents, templates, specifications, commits, Issues, and PRs are written in English.
+6. **Issue First, Review Before PR**: Post an Issue as soon as the user asks for it, after a secret check. Never push a branch or open a PR until an independent Reviewer approves the commit, and never merge without the user's approval. See [Issue, Review, and Merge](#issue-review-and-merge-both-tracks).
+
+## Issue, Review, and Merge (Both Tracks)
+Ideas reach GitHub quickly as Issues. Changes reach GitHub only after someone other than their author has reviewed them.
+
+| Role | Default | Responsibility |
+|---|---|---|
+| **User** | Project owner | Raises ideas and bugs, and decides every merge. |
+| **Worker** | Claude | Posts the Issue, makes and tests the change, scans for secrets, fixes findings, and opens the PR. |
+| **Reviewer** | A different Claude session | Judges the change against the track criteria. Verdict: `APPROVED` or `CHANGES REQUESTED`. |
+| **Second Reviewer** (optional) | ChatGPT (chat or Codex) | Gives another view on high-risk changes when the user wants one. |
+
+The user may reassign the Worker and Reviewer roles, but the Worker never reviews its own work.
+
+1. **Issue immediately**: when the user asks to record an idea, bug, or request, write it as a 3-part Issue and post it without a review. If it is unclear whether the user wants it on GitHub, ask.
+2. **Check the Issue before posting**: it must have `0` secret hits. Do not post private details, private source from `<DEV_DIR>`, or an exploitable vulnerability in public; tell the user and wait instead.
+3. **Work locally**: make the change, test it, and commit it on a local branch. Do not push yet.
+4. **Review with fresh eyes**: the Reviewer is a new session or subagent that starts without the Worker's conversation. It receives only the Issue, the full branch diff against `main`, the PR draft, the test or validation evidence, and the review criteria in the track's `02-` document. It may read the repository being published, but it does not edit files. In Track 2 it never receives private source from `<DEV_DIR>`.
+5. **Fix and repeat**: the Worker resolves every blocking finding and requests a new review. After three rounds without approval, stop and ask the user.
+6. **Open the PR after approval**: only with `APPROVED`, push the branch and open the PR with the review result. If a second review was requested, both must approve.
+7. **Approval covers one commit**: any later commit, including a fix after the PR is open, needs a new approval before it is pushed. Recording the review result in the Issue or PR text does not.
+8. **The user decides the merge**: merge only when the PR head is the approved commit and the user approves that merge. Then confirm that the Issue is closed.
+9. **Suggest a second review for high-risk changes**: security, authentication, secret handling, data deletion or migration, and releases. Two Claude sessions can share the same blind spots. The Worker prepares the package in `<WORKSPACE_ROOT>/_tmp/review/`, confirms `0` secret hits, and the user passes it on.
+10. **Never invent a verdict**: without a review result, report the review as pending and wait. Only the user may waive a review, explicitly and for that one change; record it as `WAIVED BY USER`, never as `APPROVED`. A waiver replaces the approval required in steps 6 to 8 for that commit; the user must still approve the merge.
+
+Review result format:
+
+```text
+Reviewed: <commit SHA>
+Reviewer: <name / session>
+Verdict: <APPROVED | CHANGES REQUESTED>
+Findings: <none | [blocking or minor] location, problem, expected fix>
+```
 
 ## Single Workspace Root (Both Tracks)
 `<WORKSPACE_ROOT>` is the one folder the user opened or named for the project. It may branch into as many subfolders as the project needs (`DEV`, `CLEAN` or `ARCH-DOCS`, docs, releases, backups, temporary files).

@@ -1,6 +1,6 @@
 ---
 name: open-source-dev-clean-flow
-description: Track 1 (OPEN-SOURCE) Zero-Secret DEV -> CLEAN -> GitHub Issue/PR -> Release -> Host Sync workflow skill.
+description: Track 1 (OPEN-SOURCE) Zero-Secret GitHub Issue -> DEV -> CLEAN -> independent review -> PR -> user-approved merge -> Release -> Host Sync workflow skill.
 ---
 
 # Skill: Track 1 — `OPEN-SOURCE` (`DEV → CLEAN`)
@@ -15,10 +15,12 @@ Use this track for projects that **publish clean, runnable source code** to GitH
 5. Verify `0` secret hits before pushing anything to `<CLEAN_DIR>`.
 
 ## Mandatory 7-Step Contract
-1. **DEV + Test**: Implement changes and run tests inside `<DEV_DIR>`.
-2. **Secret Scan (`0 hits`)**: Scan every modified/added file; block tokens, keys, real IDs, internal IPs, and real domains.
-3. **GitHub Issue**: Create a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`).
-4. **CLEAN Branch + Test + PR**: Branch off `main` (`fix/...`, `feat/...`), copy sanitized files from `DEV` (apply placeholder `TRANSFORMS`), re-run full tests, commit using Conventional Commits, push, and open a PR (`Closes #<issue>`). **Never push directly to `main`.**
-5. **PR Diff Scan & Merge**: Verify `0` secret hits on the full PR diff before merging; sync `main` and delete the temporary branch afterward.
+Roles, review rules, and the review result format are defined in [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The review is mandatory.
+
+1. **GitHub Issue**: When the user asks to record an idea, bug, or request, write a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`), confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`), and post it right away. No review is needed at this step.
+2. **DEV + Test**: Implement changes and run tests inside `<DEV_DIR>`.
+3. **Secret Scan (`0 hits`)**: Scan every modified/added file; block tokens, keys, real IDs, internal IPs, and real domains.
+4. **CLEAN Branch + Test + Review + PR**: Branch off `main` (`fix/...`, `feat/...`), copy sanitized files from `DEV` (apply placeholder `TRANSFORMS`), re-run full tests, and commit locally using Conventional Commits. Scan the full branch diff (`0 hits`) and submit it to the independent Reviewer. Only after `APPROVED`, push and open a PR (`Closes #<issue>`). **Never push directly to `main`.**
+5. **User Approval & Merge**: Verify `0` secret hits on the full PR diff and that the PR head is the approved commit, then merge only when the user approves; sync `main` and delete the temporary branch afterward.
 6. **Release `b<N>`**: Bump build number (`+1/+2/+3`) by complexity/scope, export a clean `.zip` from `CLEAN` `HEAD`, scan inside the `.zip` (`0 hits`), compute SHA-256, and publish a GitHub Release when requested.
 7. **Host Sync (Optional)**: Execute only when explicitly requested; if the host path is outside `<WORKSPACE_ROOT>`, confirm that exact path first; copy exact source files from `DEV` (never overwrite `config/` or `data/`) and restart gracefully.
