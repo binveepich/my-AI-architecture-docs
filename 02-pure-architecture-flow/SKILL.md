@@ -16,8 +16,8 @@ Use this track for projects whose **source code is not open**, but whose design 
 2. Inspect `<DEV_DIR>` read-only (never read or print secret values from `.env` or non-example `config/*` files).
 3. Fill in the `00-` to `03-` documents of this track in the workspace `docs/` folder. They guide the author and are not published into `<ARCH_DIR>`.
 4. Place `AGENTS.md` and `CLAUDE.md` at the workspace root, and copy `.github/` into the root of `<CLEAN_DIR>` and `<ARCH_DIR>`.
-5. Ask the user before creating a repository or changing its visibility or access. Follow the Visibility and Access rules in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#visibility-and-access), and make sure Issues are enabled in both.
-6. Start with Stage 1. Leave `<ARCH_DIR>` empty until the user picks a stable `CLEAN` release.
+5. Ask the user before creating a repository or changing its visibility or access. Follow the Visibility and Access rules in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#visibility-and-access), and make sure Issues are enabled in both. A new repository needs a `main` branch before its first PR: with the user's approval, create it with one initial commit that holds only a placeholder `README.md`, `.github/`, and optionally a `LICENSE`.
+6. Start with Stage 1. Write no specifications in `<ARCH_DIR>` until the user picks a stable `CLEAN` release.
 
 ## Mandatory Operating Contract
 The full steps and review criteria are in [`02-workflow-and-security-runbook.md`](./02-workflow-and-security-runbook.md).
@@ -28,8 +28,8 @@ The full steps and review criteria are in [`02-workflow-and-security-runbook.md`
 4. **Keep the two audiences apart**: an `ARCH` reader may have no access to `CLEAN`. Never paste `CLEAN` code, private links, or confidential module names into the `ARCH` repository, its Issues, or its PRs.
 5. **Mirror, then explain**: `ARCH` keeps the tree of the `CLEAN` release. Each meaningful source file has a `<unit>.spec.md`, and each folder has a `README.md` explaining how it works inside and what it connects to. Read the matching code before writing about it, and follow "Write Like the Person Who Built It" in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#write-like-the-person-who-built-it).
 6. **Project-specific `ARCH` rules** are agreed with the user and recorded in `01-architecture-and-structure.md`. They cannot relax the safety, review, or access rules.
-7. Before requesting a `CLEAN` review, and again before merging, verify `SECRET_SCAN_HITS: 0` and that the full test suite passes.
-8. Before requesting an `ARCH` review, and again before merging, verify:
+7. Before requesting a `CLEAN` review, and again before merging, verify `SECRET_SCAN_HITS: 0` in the diff and in every commit to be pushed, and that the full test suite passes.
+8. Before requesting an `ARCH` review, and again before merging, verify in the diff and in every commit to be pushed:
    - `SECRET_SCAN_HITS: 0`
    - `CODE_FILE_HITS: 0` (no code, script, or binary files)
    - `HIDDEN_EXECUTION_HITS: 0` (see [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md))
