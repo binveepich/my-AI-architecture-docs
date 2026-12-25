@@ -1,13 +1,15 @@
 # 00. Allowed Formats & Zero-Executable-Code Guardrails
 
-This document defines **allowed, conditional, and strictly forbidden formats** for any `PURE-ARCHITECTURE` (`ARCH-DOCS`) repository so it contains **no executable code, no hidden scripting surfaces, and no system-operation runbooks**.
+This document defines **allowed, conditional, and strictly forbidden formats** for the `ARCH` repository of a `PURE-ARCHITECTURE` project so it contains **no executable code, no hidden scripting surfaces, and no system-operation runbooks**. It does not restrict the private `CLEAN` repository, which holds the runnable code.
 
 ---
 
 ## 1. Recommended Format Stacks
 
+These are tools, not a checklist. Use a format only where it explains something better than plain text, and do not add one to make the repository look complete.
+
 1. **Minimal Git-Native Stack (Default)**:
-   - Documentation: **Markdown (`.md`)** placed in the software-shaped tree from [`01-architecture-and-structure.md`](./01-architecture-and-structure.md). Use **arc42** as a content checklist for `ARCHITECTURE.md` (conceptual topology only, never one folder per section) and **MADR 4.0.0** fields for decision records, named by topic instead of number.
+   - Documentation: **Markdown (`.md`)** placed in the mirror tree from [`01-architecture-and-structure.md`](./01-architecture-and-structure.md). Use **arc42** as a content checklist for `ARCHITECTURE.md` (conceptual topology only, never one folder per section) and **MADR 4.0.0** fields for decision records, named by topic instead of number.
    - Diagrams: **Mermaid (`.mmd` or fenced blocks)** with `securityLevel: 'strict'` (or `'stricter'`).
    - Contracts & Data: **OpenAPI 3.2.1** (REST), **AsyncAPI 3.0** (events), and **DBML (`.dbml`)** (data model).
 2. **Large-Scale Multi-Protocol Stack**:

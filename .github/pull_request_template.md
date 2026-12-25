@@ -1,19 +1,20 @@
 ## Summary
-- **Applicable track**: `[ ] Track 1: OPEN-SOURCE` | `[ ] Track 2: PURE-ARCHITECTURE`
+- **Applicable track**: `[ ] Track 1: OPEN-SOURCE` | `[ ] Track 2: CLEAN` | `[ ] Track 2: ARCH`
 - Brief description of what changed and why.
 - Key design notes or boundary considerations for reviewers.
 
 ## Cleanliness & Security Boundary Check
 - [ ] **Single Workspace Root**: nothing created, changed, or deleted outside `<WORKSPACE_ROOT>` without explicit approval
 - [ ] **Zero-Secret**: `0` tokens, API keys, webhooks, passwords, real IDs, internal IPs, or real domains
-- [ ] **If Track 1 (`OPEN-SOURCE`)**: Secret scan passed on modified/added files and PR diff (`0 hits`)
-- [ ] **If Track 2 (`PURE-ARCHITECTURE`)**: `0` code files, `0` hidden execution surfaces (no `!script`, no dynamic PlantUML preprocessor, no `org-babel`/`Typst`/`MDX`, no `package.json`/emitters), `0` operational launch instructions
-- [ ] **If Track 2 (`PURE-ARCHITECTURE`)**: Tree mirrors the real software modules, with no numbered folders or files, and every module is reachable from the root `README.md`
+- [ ] **If Track 1 or Track 2 `CLEAN`**: Secret scan passed on modified/added files and PR diff (`0 hits`)
+- [ ] **If Track 2 `ARCH`**: Describes stable `CLEAN` release `<b<N>>`, picked by the user, with no `CLEAN` code or private links
+- [ ] **If Track 2 `ARCH`**: `0` code files, `0` hidden execution surfaces (no `!script`, no dynamic PlantUML preprocessor, no `org-babel`/`Typst`/`MDX`, no `package.json`/emitters), `0` operational launch instructions
+- [ ] **If Track 2 `ARCH`**: Tree mirrors that release with no added number prefixes, each folder `README.md` explains how the folder works, and the Readability Check passes
 - Changed files:
   - `path/to/file`
 
 ## Verification
-- `<DEV_DIR>` / `<CLEAN_DIR>` / `<ARCH_DOCS_DIR>`: `<verification result>`
+- `<DEV_DIR>` / `<CLEAN_DIR>` / `<ARCH_DIR>`: `<verification result>`
 
 ## Independent Review
 - **Worker**: `<name / session>`

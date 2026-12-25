@@ -1,20 +1,29 @@
-# 03. Architecture Audit Log & Backlog (`PURE-ARCHITECTURE`) — `<PROJECT_NAME>`
+# 03. Audit Log & Backlog (`PURE-ARCHITECTURE`) — `<PROJECT_NAME>`
 
-> Last updated: `<YYYY-MM-DD>` | Strict **Zero-Executable-Code** & **Zero-Secret** compliance.
+> Last updated: `<YYYY-MM-DD>` | Local project record. Strict **Zero-Secret** compliance; never published into `<ARCH_DIR>`.
 
-## 1. Published Architecture Milestones
-- `<Milestone / ADR #N>`: `<summary of architecture decision, state machine, or standardized contract>`.
+## 1. `CLEAN` Release Log
+| Tag | Date | Bump | Scope | SHA-256 | Secret Scan | Stable? |
+|---|---|---|---|---|---|---|
+| `b<N>` | `<YYYY-MM-DD>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `0 hits` | `<yes, confirmed by the user / not yet>` |
 
-## 2. Boundary Audit Log (`3-NO` Gate)
-| Update Date | PR / Issue | Code Files | Secret Hits | Operational Runbooks |
-|---|---|---|---|---|
-| `<YYYY-MM-DD>` | `PR #M / Issue #N` | `0` | `0` | `0` |
+## 2. `ARCH` Update Log (`3-NO` Gate)
+| Date | Describes Release | PR / Issue | Code Files | Hidden Execution Surfaces | Runbook / Secret Hits |
+|---|---|---|---|---|---|
+| `<YYYY-MM-DD>` | `b<N>` | `PR #M / Issue #N` | `0` | `0` | `0` |
 
 ## 3. Review Log
-| Date | Issue / PR | Reviewed Commit | Reviewer | Verdict |
-|---|---|---|---|---|
-| `<YYYY-MM-DD>` | `<Issue #N / PR #M>` | `<SHA>` | `<name / session>` | `<APPROVED / CHANGES REQUESTED / WAIVED BY USER>` |
+| Date | Repository | Issue / PR | Reviewed Commit | Reviewer | Verdict |
+|---|---|---|---|---|---|
+| `<YYYY-MM-DD>` | `<CLEAN / ARCH>` | `<Issue #N / PR #M>` | `<SHA>` | `<name / session>` | `<APPROVED / CHANGES REQUESTED / WAIVED BY USER>` |
 
-## 4. Open Backlog (Pending Specifications)
-1. `<Missing specification / diagram / contract>`
-2. `<Pending MADR architecture decision record>`
+## 4. Visibility and Access Log
+Record decisions made by the user. Use a role or neutral label, never a real name, email, or account ID.
+
+| Date | Repository | Decision | Role |
+|---|---|---|---|
+| `<YYYY-MM-DD>` | `<CLEAN / ARCH>` | `<granted / removed / made public>` | `<read / write / -->` |
+
+## 5. Open Backlog
+1. `<CLEAN: pending feature or fix>`
+2. `<ARCH: release waiting to be described, or unclear explanation to improve>`
