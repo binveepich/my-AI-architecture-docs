@@ -11,7 +11,7 @@
 
 ```text
 <PROJECT_NAME>-AIO/
-├── AGENTS.md / CLAUDE.md
+├── AGENTS.md / CLAUDE.md / WORK-CASES.md
 ├── docs/                       <- 01-, 02-, 03- from 01-open-source-flow/
 ├── <DEV_DIR>/                  <- Primary DEV copy (latest code, real configs, tests)
 ├── <CLEAN_DIR>/                <- Sanitized CLEAN mirror linked to GitHub (*.example only)

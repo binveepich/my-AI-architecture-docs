@@ -17,14 +17,15 @@
 - `<DEV_DIR>` / `<CLEAN_DIR>` / `<ARCH_DIR>`: `<verification result>`
 
 ## Independent Review
-- **Worker**: `<name / session>`
-- **Reviewer**: `<name / session>`
-- **Verdict**: `<APPROVED | WAIVED BY USER>`
+- **Coordinator**: `<AI / session>`
+- **Tester (optional)**: `<not requested | AI: result>`
+- **Reviewer**: `<AI or person / session>`
+- **Verdict**: `<PENDING (draft PR on the GitHub route) | APPROVED | WAIVED BY USER>`
 - **Reviewed commit**: `<SHA>`
 - **Second review (optional)**: `<not requested | name: verdict>`
 - **Findings resolved**: `<none | summary>`
-- [ ] The Reviewer is not the Worker and started without the Worker's conversation
-- [ ] The PR head is the reviewed commit; any later commit was reviewed again before it was pushed
+- [ ] The Reviewer is not the Coordinator and started without the Coordinator's conversation
+- [ ] The PR head is the reviewed commit; any later commit was reviewed again before it was pushed or, on the GitHub review route, before the merge
 
 ## Closing Issue
 Closes #<issue_number>

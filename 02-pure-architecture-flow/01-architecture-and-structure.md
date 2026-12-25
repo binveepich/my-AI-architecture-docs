@@ -12,7 +12,7 @@
 
 ```text
 <PROJECT_NAME>-AIO/
-├── AGENTS.md / CLAUDE.md
+├── AGENTS.md / CLAUDE.md / WORK-CASES.md
 ├── docs/                       <- 00-, 01-, 02-, 03- from 02-pure-architecture-flow/ (local)
 ├── <DEV_DIR>/                  <- Working copy: latest code, real configs, tests (never on GitHub)
 ├── <CLEAN_DIR>/                <- Sanitized runnable code, linked to the CLEAN repository

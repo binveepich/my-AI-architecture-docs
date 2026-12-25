@@ -7,9 +7,15 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 | [`01-open-source-flow/`](./01-open-source-flow/) | **Track 1: `OPEN-SOURCE` (`DEV → CLEAN`)** | Develop and test locally in `DEV`, scan for secrets (`0 hits`), and publish **clean runnable source code** to GitHub (public or private) via Issues, Pull Requests, and `.zip` releases. |
 | [`02-pure-architecture-flow/`](./02-pure-architecture-flow/) | **Track 2: `PURE-ARCHITECTURE` (`DEV → CLEAN → ARCH`)** | Keep the runnable code in a **private `CLEAN` repository**. Once a release is stable, describe it in a separate **`ARCH` repository (private by default; 0 code files, 0 binaries, 0 operational runbooks)** that mirrors the `CLEAN` tree and explains how each part works, so chosen readers can understand the system or build their own version, by hand or with AI. |
 
+## How to Use It
+Copy the root files, `.github/`, and the folder of the track you need into a project, then fill in section 1 of [`WORK-CASES.md`](./WORK-CASES.md). Adjust it as the project grows; the AI reads it instead of asking again.
+
+The [Issues](https://github.com/binveepich/my-AI-architecture-docs/issues?q=is%3Aissue) tell the other half of the story: how these rules came about, and what changed our minds along the way.
+
 ## Shared Root Files
-- [`AGENTS.md`](./AGENTS.md) — Auto-loaded rules for Antigravity, Codex, Cursor, and Windsurf.
-- [`CLAUDE.md`](./CLAUDE.md) — Auto-loaded rules for Claude Code.
+- [`AGENTS.md`](./AGENTS.md) — Hard rules for every AI, whichever product it is.
+- [`WORK-CASES.md`](./WORK-CASES.md) — Project settings, project shapes, and what to do in common situations.
+- [`CLAUDE.md`](./CLAUDE.md) — Points Claude Code to the same rules.
 - [`.github/`](./.github/) — Standardized Issue and Pull Request templates.
 - [`.gitignore`](./.gitignore) — Excludes secrets, real configurations, and local runtime artifacts.
 
@@ -18,7 +24,7 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 2. **Zero-Secret**: Never read, print, or commit tokens, API keys, webhooks, passwords, private keys, real IDs, internal IPs, or real domains.
 3. **Zero-Executable-Code**: This repository itself — and the `ARCH` repository of any project following Track 2 — contains **no runnable source code, scripts, binaries, or system-launch instructions**.
 4. **English-Only System Docs**: All files, templates, commits, and architecture specifications in this repository are maintained in English.
-5. **Issue First, Review Before PR**: In both tracks, ideas are posted as Issues right away after a secret check. A Reviewer other than the Worker must approve the commit before a branch is pushed or a PR is opened, and only the user approves a merge. See [`AGENTS.md`](./AGENTS.md#issue-review-and-merge-both-tracks).
+5. **Issue First, Review Before PR**: In both tracks, ideas are posted as Issues right away after a secret check. A Reviewer other than the Coordinator must approve the commit before a branch is pushed or a PR is opened, or before the merge when the user chooses to review on GitHub. Any AI may hold either role, and only the user approves a merge. See [`AGENTS.md`](./AGENTS.md#issue-review-and-merge-both-tracks).
 6. **Private by Default in Track 2**: `CLEAN` and `ARCH` are separate repositories with separate access. Only the user decides who may open each one and whether `ARCH` ever becomes public. See [Visibility and Access](./02-pure-architecture-flow/01-architecture-and-structure.md#visibility-and-access).
 
 ## License

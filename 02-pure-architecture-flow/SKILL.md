@@ -15,7 +15,7 @@ Use this track for projects whose **source code is not open**, but whose design 
 1. Confirm `<WORKSPACE_ROOT>`: the single folder that holds `<DEV_DIR>`, `<CLEAN_DIR>`, `<ARCH_DIR>`, `releases/`, and everything else. Create all of them inside it, never beside it (Single Workspace Root rule in `AGENTS.md`).
 2. Inspect `<DEV_DIR>` read-only (never read or print secret values from `.env` or non-example `config/*` files).
 3. Fill in the `00-` to `03-` documents of this track in the workspace `docs/` folder. They guide the author and are not published into `<ARCH_DIR>`.
-4. Place `AGENTS.md` and `CLAUDE.md` at the workspace root, and copy `.github/` into the root of `<CLEAN_DIR>` and `<ARCH_DIR>`.
+4. Place `AGENTS.md`, `CLAUDE.md`, and `WORK-CASES.md` at the workspace root, fill in the project settings in `WORK-CASES.md`, and copy `.github/` into the root of `<CLEAN_DIR>` and `<ARCH_DIR>`.
 5. Ask the user before creating a repository or changing its visibility or access. Follow the Visibility and Access rules in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#visibility-and-access), and make sure Issues are enabled in both. A new repository needs a `main` branch before its first PR: with the user's approval, create it with one initial commit that holds only a placeholder `README.md`, `.github/`, and optionally a `LICENSE`.
 6. Start with Stage 1. Write no specifications in `<ARCH_DIR>` until the user picks a stable `CLEAN` release.
 

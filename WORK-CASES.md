@@ -1,0 +1,59 @@
+# WORK-CASES.md — What to Do in Each Situation
+
+A base set of working habits, so the user does not have to explain them again in every project. Copy it with [`AGENTS.md`](./AGENTS.md) and adjust it to the project. `AGENTS.md` holds the hard rules; this file says how to apply them.
+
+## 1. Project Settings (Fill In Once)
+Ask for a missing value only when the current task needs it, then record the answer here. Never write secrets, real domains, IPs, or account IDs in this file.
+
+| Setting | Value |
+|---|---|
+| Project shape (section 2) | `<open source / private / private with ARCH / documentation only / based on another project>` |
+| Repositories and visibility | `<name: public or private>` |
+| Coordinator | `<the AI that opens this folder, unless the user says otherwise>` |
+| Tester / Reviewer | `<chosen by the user for each task>` |
+| Review route | `<local before the PR (default) / on GitHub in a draft PR>` |
+| Share discussions on GitHub | `<on / off (default); ask once per project>` |
+| How to run and test | `<command names or the document that explains them>` |
+| Language of the repository / of replies to the user | `<English / the language the user writes in>` |
+| Rules changed for this project | `<rule, agreed change, date>` |
+
+## 2. Which Shape Is This Project?
+
+| Shape | Flow | Rules to load |
+|---|---|---|
+| **Open source** | `DEV → CLEAN → release` | Track 1 |
+| **Private software** | `DEV → CLEAN → release`, with a private `CLEAN` repository | Track 2, Stage 1 only. Do not create `ARCH` or suggest it repeatedly. |
+| **Private software with a readable design** | `DEV → CLEAN → stable release → ARCH` | Track 2, both stages |
+| **Documentation only** | Local branch `→` review `→` PR | `AGENTS.md` only |
+| **Based on another project** | One of the shapes above | Also keep the original credits and license terms. Ask the user before sending anything to the original project, and follow its contribution rules. |
+
+If the shape is not clear from the files and settings, ask once.
+
+## 3. What the User Wants, and Where to Stop
+
+| Situation | What to do | Stop and wait for the user |
+|---|---|---|
+| **"Let's discuss", "what do you think"** | Read the real files first, then answer with a recommendation. If discussion sharing is on, add the new ideas and decisions to the matching Issue as they come up. | Before changing files, or posting when sharing is off |
+| **"Note this idea / bug"** | Post an Issue. | After the Issue; do not start the work |
+| **A new idea after the work is finished** | Do not wait for the next PR. Open a new Issue, link the finished one, and continue the conversation there. | Before starting the change, if the user is still thinking aloud |
+| **"Do this", "fix this"** | Issue, change, run, test, secret scan, local commit, review, PR. | At the merge |
+| **New project** | Pick the shape, fill in section 1, prepare the folders inside `<WORKSPACE_ROOT>`. | Before creating a repository or inviting anyone |
+| **Something is broken right now** | Find the cause. If going back to the last good release is quicker, propose that first. Make the smallest fix; leave improvements for another Issue. | Before touching a live host, or skipping a review |
+| **"Test this" or "review this"** | Act as the Tester or Reviewer, not the Coordinator. Change nothing and return a result. | After the result |
+| **A review comes back** | Check each finding against the files. Fix what is right, explain with evidence what is not, then ask for a new round. | After three rounds without approval |
+| **Continuing earlier work, or taking over from another AI** | Read section 1, `git status`, recent commits, open Issues and PRs, and the `03-` log. Say what is done and what is left, then continue. | If someone else's unfinished changes would be overwritten |
+| **Handing over to another AI** | Update the Issue or PR with what is done, what is left, what was tested, and what is uncertain. Nothing important may exist only in the chat. | Not needed |
+| **"Release"** | Release from the merged `CLEAN` `main`, following the track. | Before publishing, if the user has not asked for it |
+| **"Update the host"** | Back up, update, check that it runs, and be ready to go back. Keep the host's `config/` and `data/`. | Before the first change, with the exact path |
+| **"Update ARCH"** | Track 2, Stage 2, from the release the user picked. | At the merge |
+| **The original project has an update** | Compare it, explain what is useful and what conflicts, and take only the parts the user picks. | Before bringing anything in |
+
+If one request covers several situations, handle them in order. If none fits, choose the closest one that changes less, and say so.
+
+## 4. Habits That Always Apply
+1. **Look before asking.** Do not ask for something the files, settings, or GitHub already answer.
+2. **Ask one decision at a time**, with a recommendation.
+3. **Say what really happened**: what was tested, what was not, and what failed.
+4. **Reply in the user's language**, in plain words, even when the repository is in English.
+5. **Stay within the request.** Report other problems you notice instead of fixing them silently.
+6. **Remember corrections.** When the user corrects the same thing twice, propose adding it to section 1. Suggest it for the original blueprint if it would help every project.

@@ -41,7 +41,7 @@ Syncing a host is optional and runs only on explicit request. If the host path i
 
 ## Handoff: Pick a Stable Release
 
-7. **The user picks the release.** Stage 2 starts only when a `CLEAN` release is published, has no known blocking bug, and the user says it is stable enough to describe. Not every release needs an `ARCH` update; several may be covered by one. The Worker may suggest a release but never starts Stage 2 alone.
+7. **The user picks the release.** Stage 2 starts only when a `CLEAN` release is published, has no known blocking bug, and the user says it is stable enough to describe. Not every release needs an `ARCH` update; several may be covered by one. The Coordinator may suggest a release but never starts Stage 2 alone.
 
 `ARCH` is written from the tagged release, not from `<DEV_DIR>` or unreleased commits. This keeps unfinished ideas, real configs, and private notes out of it.
 
@@ -82,9 +82,9 @@ The Reviewer reads the `ARCH` diff first, as a newcomer would, and only then may
 
 **Content**:
 
-1. **Faithful**: the tree and described behavior match the picked release, which the root `README.md` names. If the Reviewer was not given `CLEAN`, the Worker states this comparison in the review material.
+1. **Faithful**: the tree and described behavior match the picked release, which the root `README.md` names. If the Reviewer was not given `CLEAN`, the Coordinator states this comparison in the review material.
 2. **Understandable**: the Readability Check in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#readability-check) passes. Text that only lists folders or files, or could describe any software, is a blocking finding.
 3. **Complete enough to rebuild**: a reader could rebuild the changed units without asking the author; intentional gaps are stated.
 4. **Consistent**: flows, states, contracts, and data models agree with each other, including failure cases.
-5. **Confidential**: nothing in the diff, the commits to be pushed, or their messages reveals a module, detail, or name that the author marked as private. The Worker lists intentional omissions in general terms only.
+5. **Confidential**: nothing in the diff, the commits to be pushed, or their messages reveals a module, detail, or name that the author marked as private. The Coordinator lists intentional omissions in general terms only.
 6. **No added number prefixes**: folders and files have no numbering that `CLEAN` does not have.

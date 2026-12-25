@@ -19,7 +19,7 @@ assignees: []
 ## Verification Checklist
 - [ ] **Shared**: Nothing created, changed, or deleted outside `<WORKSPACE_ROOT>` without explicit approval
 - [ ] **Shared**: Zero-Secret compliance (no tokens, keys, real IDs, internal IPs, or real domains)
-- [ ] **Shared**: An independent Reviewer approved the local commit before the branch was pushed or the PR was opened
+- [ ] **Shared**: An independent Reviewer approved the commit before the branch was pushed or the PR was opened, or before the merge on the GitHub review route
 - [ ] **Shared**: Delivered via dedicated branch + Pull Request (no direct push to `main`), merged only with the user's approval
 - [ ] **If Track 1 or Track 2 `CLEAN`**: Implemented and tested in `<DEV_DIR>`, secret-scanned (`0 hits`), exported cleanly to a `<CLEAN_DIR>` branch, and re-tested
 - [ ] **If Track 2 `ARCH`**: Written from the stable `CLEAN` release picked by the user, which the root `README.md` names
