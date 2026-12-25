@@ -12,6 +12,8 @@ Use this track for projects whose **source code is not open**, but whose design 
 - Someone who wants the tested implementation obtains access or a license directly from the author, within the terms of the project's license.
 
 ## Bootstrap Procedure (New Project Initialization)
+If the project shape in `WORK-CASES.md` has no `ARCH`, skip every `ARCH` item below and stop after Stage 1.
+
 1. Confirm `<WORKSPACE_ROOT>`: the single folder that holds `<DEV_DIR>`, `<CLEAN_DIR>`, `<ARCH_DIR>`, `releases/`, and everything else. Create all of them inside it, never beside it (Single Workspace Root rule in `AGENTS.md`).
 2. Inspect `<DEV_DIR>` read-only (never read or print secret values from `.env` or non-example `config/*` files).
 3. Fill in the `00-` to `03-` documents of this track in the workspace `docs/` folder. They guide the author and are not published into `<ARCH_DIR>`.
@@ -24,7 +26,7 @@ The full steps and review criteria are in [`02-workflow-and-security-runbook.md`
 
 1. **Order**: `DEV → CLEAN → stable release → ARCH`. Never write `ARCH` from `<DEV_DIR>` or from unreleased commits.
 2. **The user picks the release** that `ARCH` describes. Do not start an `ARCH` update without that decision.
-3. **Same discipline in both repositories**: Issue, local commit, independent review, PR, user-approved merge, as defined in [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
+3. **Same discipline in both repositories**: Issue, local commit, independent review, PR, user-approved merge (the default local review route), as defined in [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
 4. **Keep the two audiences apart**: an `ARCH` reader may have no access to `CLEAN`. Never paste `CLEAN` code, private links, or confidential module names into the `ARCH` repository, its Issues, or its PRs.
 5. **Mirror, then explain**: `ARCH` keeps the tree of the `CLEAN` release. Each meaningful source file has a `<unit>.spec.md`, and each folder has a `README.md` explaining how it works inside and what it connects to. Read the matching code before writing about it, and follow "Write Like the Person Who Built It" in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#write-like-the-person-who-built-it).
 6. **Project-specific `ARCH` rules** are agreed with the user and recorded in `01-architecture-and-structure.md`. They cannot relax the safety, review, or access rules.

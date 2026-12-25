@@ -11,11 +11,13 @@ Ask for a missing value only when the current task needs it, then record the ans
 | Repositories and visibility | `<name: public or private>` |
 | Coordinator | `<the AI that opens this folder, unless the user says otherwise>` |
 | Tester / Reviewer | `<chosen by the user for each task>` |
-| Review route | `<local before the PR (default) / on GitHub in a draft PR>` |
+| Review route, per repository | `<local before the PR (default) / on GitHub, with the Reviewer's account label>` |
 | Share discussions on GitHub | `<on / off (default); ask once per project>` |
 | How to run and test | `<command names or the document that explains them>` |
 | Language of the repository / of replies to the user | `<English / the language the user writes in>` |
 | Rules changed for this project | `<rule, agreed change, date>` |
+
+Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH`, the independent review, the user's control of access and merges, or the Single Workspace Root. A review waiver covers one change only and is never a setting.
 
 ## 2. Which Shape Is This Project?
 
@@ -24,7 +26,7 @@ Ask for a missing value only when the current task needs it, then record the ans
 | **Open source** | `DEV → CLEAN → release` | Track 1 |
 | **Private software** | `DEV → CLEAN → release`, with a private `CLEAN` repository | Track 2, Stage 1 only. Do not create `ARCH` or suggest it repeatedly. |
 | **Private software with a readable design** | `DEV → CLEAN → stable release → ARCH` | Track 2, both stages |
-| **Documentation only** | Local branch `→` review `→` PR | `AGENTS.md` only |
+| **Documentation only** | Issue `→` local branch `→` review `→` PR | `AGENTS.md`. The Reviewer checks that the change matches the Issue, is correct, clear, and consistent with the other documents, has working links, and contains no secrets. |
 | **Based on another project** | One of the shapes above | Also keep the original credits and license terms. Ask the user before sending anything to the original project, and follow its contribution rules. |
 
 If the shape is not clear from the files and settings, ask once.
@@ -35,14 +37,14 @@ If the shape is not clear from the files and settings, ask once.
 |---|---|---|
 | **"Let's discuss", "what do you think"** | Read the real files first, then answer with a recommendation. If discussion sharing is on, add the new ideas and decisions to the matching Issue as they come up. | Before changing files, or posting when sharing is off |
 | **"Note this idea / bug"** | Post an Issue. | After the Issue; do not start the work |
-| **A new idea after the work is finished** | Do not wait for the next PR. Open a new Issue, link the finished one, and continue the conversation there. | Before starting the change, if the user is still thinking aloud |
+| **A new idea after the work is finished** | Do not wait for the next PR. If discussion sharing is on, or the user asks to record it, open a new Issue, link the finished one, and continue there. Otherwise discuss it in the chat. | Before posting when sharing is off, and before starting the change if the user is still thinking aloud |
 | **"Do this", "fix this"** | Issue, change, run, test, secret scan, local commit, review, PR. | At the merge |
 | **New project** | Pick the shape, fill in section 1, prepare the folders inside `<WORKSPACE_ROOT>`. | Before creating a repository or inviting anyone |
 | **Something is broken right now** | Find the cause. If going back to the last good release is quicker, propose that first. Make the smallest fix; leave improvements for another Issue. | Before touching a live host, or skipping a review |
 | **"Test this" or "review this"** | Act as the Tester or Reviewer, not the Coordinator. Change nothing and return a result. | After the result |
 | **A review comes back** | Check each finding against the files. Fix what is right, explain with evidence what is not, then ask for a new round. | After three rounds without approval |
 | **Continuing earlier work, or taking over from another AI** | Read section 1, `git status`, recent commits, open Issues and PRs, and the `03-` log. Say what is done and what is left, then continue. | If someone else's unfinished changes would be overwritten |
-| **Handing over to another AI** | Update the Issue or PR with what is done, what is left, what was tested, and what is uncertain. Nothing important may exist only in the chat. | Not needed |
+| **Handing over to another AI** | Update the Issue or PR with what is done, what is left, what was tested, and what is uncertain. Nothing important may exist only in the chat: whatever must not be visible on GitHub goes in the local `03-` log instead. Never record secrets in either. | If it is unclear where a detail may be written |
 | **"Release"** | Release from the merged `CLEAN` `main`, following the track. | Before publishing, if the user has not asked for it |
 | **"Update the host"** | Back up, update, check that it runs, and be ready to go back. Keep the host's `config/` and `data/`. | Before the first change, with the exact path |
 | **"Update ARCH"** | Track 2, Stage 2, from the release the user picked. | At the merge |

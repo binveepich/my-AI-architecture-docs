@@ -20,7 +20,7 @@
 - **Coordinator**: `<AI / session>`
 - **Tester (optional)**: `<not requested | AI: result>`
 - **Reviewer**: `<AI or person / session>`
-- **Verdict**: `<PENDING (draft PR on the GitHub route) | APPROVED | WAIVED BY USER>`
+- **Verdict**: `<PENDING (GitHub review route only) | APPROVED | WAIVED BY USER>`
 - **Reviewed commit**: `<SHA>`
 - **Second review (optional)**: `<not requested | name: verdict>`
 - **Findings resolved**: `<none | summary>`

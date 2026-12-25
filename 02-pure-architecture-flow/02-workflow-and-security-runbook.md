@@ -26,14 +26,14 @@ flowchart TB
     end
 ```
 
-Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and temporary files never leave it. Issues, reviews, and merges in **both** repositories follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
+Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and temporary files never leave it. Issues, reviews, and merges in **both** repositories follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The diagram shows the default local review route.
 
 ## Stage 1: `DEV → CLEAN`
 
 1. **Issue in the `CLEAN` repository**: post it as soon as the user asks to record an idea, bug, or request, after confirming `0` secret hits.
 2. **DEV + Test**: make and test the change inside `<DEV_DIR>`.
 3. **Secret Scan (`0 hits`)**: scan every modified or added file and replace real domains and IDs with neutral placeholders. A private repository is not a reason to skip this.
-4. **CLEAN Branch + Test + Review + PR**: branch off `main`, export the clean files, run the full test suite, and commit locally. Scan the full branch diff and every commit to be pushed, and have the diff reviewed against the `CLEAN` criteria below. Only after `APPROVED`, push and open a PR (`Closes #<issue>`).
+4. **CLEAN Branch + Test + Review + PR**: branch off `main`, export the clean files, run the full test suite, and commit locally. Scan the full branch diff and every commit to be pushed, and have the diff reviewed against the `CLEAN` criteria below. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
 5. **User Approval & Merge**: confirm `0` secret hits and that the PR head is the approved commit, then merge only when the user approves.
 6. **Release `b<N>`**: bump `+1/+2/+3` by scope and complexity, archive clean `HEAD` from `CLEAN` into `.zip`, scan inside it (`0 hits`), record its SHA-256, and tag the release.
 
@@ -50,7 +50,7 @@ Syncing a host is optional and runs only on explicit request. If the host path i
 8. **Issue in the `ARCH` repository**: name the release to describe and, for an update, summarize what changed since the release `ARCH` describes now. People who can read `ARCH` may not have access to `CLEAN`, so do not paste its code or link to it.
 9. **Write the specifications**: compare the picked release with the one already described, then update the matching specification files, the folder `README.md` files, and any text that crosses folders. Remove the specifications of deleted units, and update the release named in the root `README.md`. Follow [`01-architecture-and-structure.md`](./01-architecture-and-structure.md) and the formats in [`00-allowed-formats-and-guardrails.md`](./00-allowed-formats-and-guardrails.md).
 10. **3-NO Gate**: `0` code files, `0` hidden execution surfaces, and `0` operational runbooks or secrets, as defined in the `ARCH` criteria below.
-11. **ARCH Branch + Review + PR**: work on a dedicated branch (`docs/...`, `spec/...`), commit locally, re-run the 3-NO gate on the full branch diff and on every commit to be pushed, and have the diff reviewed against the `ARCH` criteria below. Removing `CLEAN` code or a confidential name in a later commit is not enough, because readers can open the earlier one: rebuild the unpushed branch from `main` without it. Only after `APPROVED`, push and open a PR (`Closes #<issue>`).
+11. **ARCH Branch + Review + PR**: work on a dedicated branch (`docs/...`, `spec/...`), commit locally, re-run the 3-NO gate on the full branch diff and on every commit to be pushed, and have the diff reviewed against the `ARCH` criteria below. Removing `CLEAN` code or a confidential name in a later commit is not enough, because readers can open the earlier one: rebuild the unpushed branch from `main` without it. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
 12. **User Approval & Merge**: confirm that `Files changed` still passes the 3-NO gate and that the PR head is the approved commit, then merge only when the user approves. Record the described release in [`03-audit-log-and-roadmap.md`](./03-audit-log-and-roadmap.md).
 
 If writing the specification reveals a bug in the software, open an Issue in `CLEAN` and fix it through Stage 1. Never describe behavior the release does not have.

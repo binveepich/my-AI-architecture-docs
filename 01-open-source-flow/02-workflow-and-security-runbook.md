@@ -13,12 +13,12 @@ flowchart LR
     F --> G["7. Host Sync (on request)"]
 ```
 
-Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and temporary files never leave it. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks).
+Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and temporary files never leave it. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The diagram shows the default local review route.
 
 1. **GitHub Issue**: Create a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`) as soon as the user asks to record an idea, bug, or request. Confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`) before posting; no review is needed.
 2. **DEV + Test**: Apply all code changes and unit tests inside `<DEV_DIR>/`. Use clear, consistent naming and Conventional Commits.
 3. **Secret Scan (`0 hits`)**: Scan every modified/added file and apply `TRANSFORMS` (replace real domains/IDs with neutral placeholders).
-4. **CLEAN Branch + Test + Review + PR**: Branch off `main`, export clean files from `DEV`, run the full test suite, and commit locally. Scan the full branch diff (`0 hits`) and have it reviewed against the criteria below. Only after `APPROVED`, push and open a PR (`Closes #<issue>`). Never push directly to `main`.
+4. **CLEAN Branch + Test + Review + PR**: Branch off `main`, export clean files from `DEV`, run the full test suite, and commit locally. Scan the full branch diff and every commit to be pushed, including its message (`0 hits`), and have the diff reviewed against the criteria below. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). Never push directly to `main`.
 5. **User Approval & Merge**: Verify `0` secret hits on the PR diff and that the PR head is the approved commit, then merge only when the user approves; pull updated `main` and remove the merged branch.
 6. **Release Packaging (`b<N>`)**: Bump `+1/+2/+3` by scope and complexity; archive clean `HEAD` from `CLEAN` into `.zip`, scan inside the `.zip` (`0 hits`), and record SHA-256.
 7. **Host Sync (Optional)**: Run only upon explicit request; if the host path is outside `<WORKSPACE_ROOT>`, confirm that exact path first; copy source files from `<DEV_DIR>` without overwriting `config/` or `data/`, and restart gracefully.
@@ -31,7 +31,7 @@ The Reviewer returns `APPROVED` only if every applicable item holds.
 
 **Facts**
 1. **Tests**: evidence shows the full suite was run and passed; skipped or missing tests are stated.
-2. **Zero-Secret**: `0` hits in the full branch diff, including names, fixtures, and `*.example` files.
+2. **Zero-Secret**: `0` hits in the full branch diff and in every commit to be pushed, including names, fixtures, and `*.example` files.
 3. **Scope**: the changes match the Issue, with no unrelated files.
 4. **Clean export**: no real configs, `data/`, or `DEV`-only files are in the diff.
 

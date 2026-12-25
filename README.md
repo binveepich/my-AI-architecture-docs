@@ -8,7 +8,7 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 | [`02-pure-architecture-flow/`](./02-pure-architecture-flow/) | **Track 2: `PURE-ARCHITECTURE` (`DEV → CLEAN → ARCH`)** | Keep the runnable code in a **private `CLEAN` repository**. Once a release is stable, describe it in a separate **`ARCH` repository (private by default; 0 code files, 0 binaries, 0 operational runbooks)** that mirrors the `CLEAN` tree and explains how each part works, so chosen readers can understand the system or build their own version, by hand or with AI. |
 
 ## How to Use It
-Copy the root files, `.github/`, and the folder of the track you need into a project, then fill in section 1 of [`WORK-CASES.md`](./WORK-CASES.md). Adjust it as the project grows; the AI reads it instead of asking again.
+Copy `AGENTS.md`, `CLAUDE.md`, `WORK-CASES.md`, `.github/`, and the folder of the track you need into the project's workspace root, the folder that will hold `DEV` and `CLEAN`. Do not copy this repository's `README.md` or `LICENSE` over your own. Then follow the Bootstrap Procedure in the track's `SKILL.md` and fill in section 1 of [`WORK-CASES.md`](./WORK-CASES.md). Adjust it as the project grows; the AI reads it instead of asking again.
 
 The [Issues](https://github.com/binveepich/my-AI-architecture-docs/issues?q=is%3Aissue) tell the other half of the story: how these rules came about, and what changed our minds along the way.
 
