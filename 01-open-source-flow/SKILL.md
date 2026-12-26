@@ -11,7 +11,7 @@ Use this track for projects that **publish clean, runnable source code** to GitH
 1. Confirm `<WORKSPACE_ROOT>`: the single folder that holds `<DEV_DIR>`, `<CLEAN_DIR>`, `releases/`, and everything else. Create all of them inside it, never beside it (Single Workspace Root rule in `AGENTS.md`).
 2. Inspect `<DEV_DIR>` read-only (never read or print secret values from `.env` or non-example `config/*` files).
 3. Keep this folder at the workspace root under its own name, and populate its `01-architecture-and-structure.md`, `02-workflow-and-security-runbook.md`, and `03-audit-log-and-roadmap.md` for the actual project.
-4. Place `AGENTS.md`, `CLAUDE.md`, and `WORK-CASES.md` at the workspace root, delete the lines for any track that was not copied from the first two, fill in the project settings in `WORK-CASES.md`, and copy `.github/` into the root of `<CLEAN_DIR>`.
+4. Place `AGENTS.md`, `CLAUDE.md`, and `WORK-CASES.md` at the workspace root. In the track lists of `AGENTS.md` and `CLAUDE.md`, delete only the bullet of a track that was not copied, and keep every other rule. Then fill in the project settings in `WORK-CASES.md`, and copy `.github/` into the root of `<CLEAN_DIR>`.
 5. Verify `0` secret hits before pushing anything to `<CLEAN_DIR>`.
 
 ## Mandatory 7-Step Contract
