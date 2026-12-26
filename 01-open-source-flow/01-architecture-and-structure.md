@@ -12,7 +12,7 @@
 ```text
 <PROJECT_NAME>-AIO/
 ├── AGENTS.md / CLAUDE.md / WORK-CASES.md
-├── docs/                       <- 01-, 02-, 03- from 01-open-source-flow/
+├── 01-open-source-flow/        <- This track's rules and project documents (SKILL.md, 01- to 03-)
 ├── <DEV_DIR>/                  <- Primary DEV copy (latest code, real configs, tests)
 ├── <CLEAN_DIR>/                <- Sanitized CLEAN mirror linked to GitHub (*.example only)
 ├── releases/                   <- Packaged release .zip archives & release notes .md

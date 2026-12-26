@@ -9,7 +9,7 @@ flowchart LR
     R -->|Changes requested| B
     R -->|Approved| P["4. Push + PR"]
     P --> E["5. User Approval & Merge"]
-    E --> F["6. Pack Zip & Release b<N>"]
+    E --> F["6. Pack Zip & Release b(N)"]
     F --> G["7. Host Sync (on request)"]
 ```
 
