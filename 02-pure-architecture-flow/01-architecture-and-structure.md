@@ -13,7 +13,7 @@
 ```text
 <PROJECT_NAME>-AIO/
 ├── AGENTS.md / CLAUDE.md / WORK-CASES.md
-├── docs/                       <- 00-, 01-, 02-, 03- from 02-pure-architecture-flow/ (local)
+├── 02-pure-architecture-flow/  <- This track's rules and project documents (SKILL.md, 00- to 03-; local)
 ├── <DEV_DIR>/                  <- Working copy: latest code, real configs, tests (never on GitHub)
 ├── <CLEAN_DIR>/                <- Sanitized runnable code, linked to the CLEAN repository
 ├── <ARCH_DIR>/                 <- Specification mirror of a CLEAN release, linked to the ARCH repository

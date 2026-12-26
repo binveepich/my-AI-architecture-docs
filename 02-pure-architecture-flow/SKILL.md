@@ -16,8 +16,8 @@ If the project shape in `WORK-CASES.md` has no `ARCH`, skip every `ARCH` item be
 
 1. Confirm `<WORKSPACE_ROOT>`: the single folder that holds `<DEV_DIR>`, `<CLEAN_DIR>`, `<ARCH_DIR>`, `releases/`, and everything else. Create all of them inside it, never beside it (Single Workspace Root rule in `AGENTS.md`).
 2. Inspect `<DEV_DIR>` read-only (never read or print secret values from `.env` or non-example `config/*` files).
-3. Fill in the `00-` to `03-` documents of this track in the workspace `docs/` folder. They guide the author and are not published into `<ARCH_DIR>`.
-4. Place `AGENTS.md`, `CLAUDE.md`, and `WORK-CASES.md` at the workspace root, fill in the project settings in `WORK-CASES.md`, and copy `.github/` into the root of `<CLEAN_DIR>` and `<ARCH_DIR>`.
+3. Keep this folder at the workspace root under its own name, and fill in its `00-` to `03-` documents. They guide the author and are not published into `<ARCH_DIR>`.
+4. Place `AGENTS.md`, `CLAUDE.md`, and `WORK-CASES.md` at the workspace root. In the track lists of `AGENTS.md` and `CLAUDE.md`, delete only the bullet of a track that was not copied, and keep every other rule. Then fill in the project settings in `WORK-CASES.md`, and copy `.github/` into the root of `<CLEAN_DIR>` and `<ARCH_DIR>`.
 5. Ask the user before creating a repository or changing its visibility or access. Follow the Visibility and Access rules in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#visibility-and-access), and make sure Issues are enabled in both. A new repository needs a `main` branch before its first PR: with the user's approval, create it with one initial commit that holds only a placeholder `README.md`, `.github/`, and optionally a `LICENSE`.
 6. Start with Stage 1. Write no specifications in `<ARCH_DIR>` until the user picks a stable `CLEAN` release.
 
