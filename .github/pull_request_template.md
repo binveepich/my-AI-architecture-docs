@@ -6,7 +6,7 @@
 ## Cleanliness & Security Boundary Check
 - [ ] **Single Workspace Root**: nothing created, changed, or deleted outside `<WORKSPACE_ROOT>` without explicit approval
 - [ ] **Zero-Secret**: `0` tokens, API keys, webhooks, passwords, real IDs, internal IPs, or private domains (public links are allowed)
-- **Secret scan**: `<tool and version, or search command>` on `<files, diff, commits, messages>`: `<number>` hits
+- **Secret scan**: `<tool and version, or search command without private patterns>` on `<files, diff, commits, messages>`: `<number>` hits
 - [ ] **If Track 1 or Track 2 `CLEAN`**: Secret scan passed on modified/added files and PR diff (`0 hits`)
 - [ ] **If Track 2 `ARCH`**: Describes stable `CLEAN` release `<b<N>>`, picked by the user, with no `CLEAN` code or private links
 - [ ] **If Track 2 `ARCH`**: `0` code files, `0` hidden execution surfaces (no `!script`, no dynamic PlantUML preprocessor, no `org-babel`/`Typst`/`MDX`, no `package.json`/emitters), `0` operational launch instructions

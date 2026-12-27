@@ -12,7 +12,7 @@ Use this track for projects that **publish clean, runnable source code** to GitH
 2. Inspect `<DEV_DIR>` read-only (never read or print secret values from `.env` or non-example `config/*` files).
 3. Keep this folder at the workspace root under its own name, and populate its `01-architecture-and-structure.md`, `02-workflow-and-security-runbook.md`, and `03-audit-log-and-roadmap.md` for the actual project. They are local working documents and are not published into `<CLEAN_DIR>`.
 4. Place `AGENTS.md`, `CLAUDE.md`, and `WORK-CASES.md` at the workspace root. In the track lists of `AGENTS.md` and `CLAUDE.md`, delete only the bullet of a track that was not copied, and keep every other rule. Then fill in the project settings in `WORK-CASES.md`, and copy `.github/` into the root of `<CLEAN_DIR>`. Also copy this blueprint's `.gitignore` there, or add its missing lines to an existing one. Adjust any line that hides a file the project needs, without removing the lines that protect secrets and real configs.
-5. Ask the user before creating the repository or choosing its visibility. A new repository needs a `main` branch before its first PR: with the user's approval, create it with one initial commit that holds only a placeholder `README.md`, `.github/`, `.gitignore`, and optionally a `LICENSE`.
+5. Ask the user before creating the repository or choosing its visibility. A new repository needs a `main` branch before its first PR: after a secret scan and with the user's approval, create it with one initial commit that holds only a placeholder `README.md`, `.github/`, `.gitignore`, and optionally a `LICENSE`.
 6. Verify `0` secret hits before pushing anything from `<CLEAN_DIR>`.
 
 ## Mandatory 7-Step Contract

@@ -22,10 +22,10 @@ Read [`WORK-CASES.md`](./WORK-CASES.md) first: it holds the project settings, he
 ## Secret Scan (All Tracks)
 `0 hits` is a result, not a phrase to fill in. Write it only after a scan was really run.
 
-1. **Say how it was done**: the tool and its version, or the search command and its patterns; what it covered (files, diff, commits, messages, package); and the number of hits.
+1. **Say how it was done**: the tool and its version, or the search command and its patterns; what it covered (files, diff, commits, messages, package); and the number of hits. **Never write a pattern that is itself private**, such as the user's own domain, a host, an ID, a name, or a block-list entry, in a result, PR, Issue, commit, log, or setting. Describe it in general terms, such as "private block list, 12 entries".
 2. **Prefer a dedicated scanner** such as Gitleaks or TruffleHog when one is available. Installing one outside `<WORKSPACE_ROOT>` needs the user's approval. Otherwise run a pattern search, and say that no dedicated scanner was used.
 3. **Read the diff as well.** No tool recognizes every private name, domain, or ID.
-4. **Never print a secret that was found.** Turn on the tool's redaction, and report only the file and line, to the user.
+4. **Never print a secret that was found.** Turn on the tool's redaction, and report only the file and line, directly to the user or the Coordinator, never in an Issue, PR, or commit message.
 5. **Not run means not run.** If a scan failed or covered only a part, say so, and do not push until it is complete.
 
 ## Issue, Review, and Merge (All Tracks)

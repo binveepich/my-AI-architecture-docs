@@ -76,7 +76,7 @@ The Reviewer reads the `ARCH` diff first, as a newcomer would, and only then may
 
 **`3-NO` gate**, across the full branch diff and every commit to be pushed, including its message:
 
-1. **0 code files / programming data**: no source files, scripts, build configs, `Dockerfile`, `Makefile`, `.sql` migrations, or binaries, and no `CLEAN` code pasted into a document.
+1. **0 code files / programming data**: no source files, scripts, build configs, `Dockerfile`, `Makefile`, `.sql` migrations, images (including `.svg`), or other binaries, and no `CLEAN` code pasted into a document.
 2. **0 hidden execution surfaces**: no Mermaid `loose`/`click`, Structurizr `!script`, PlantUML `!function`/`!procedure`/Python blocks, `org-babel`, `Typst`, `MDX`, or remote includes.
 3. **0 operational runbooks & 0 secrets**: no launch/deploy commands, live service URLs/endpoints, tokens, keys, IDs, or internal IPs.
 

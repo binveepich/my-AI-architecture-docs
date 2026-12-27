@@ -14,7 +14,7 @@ Ask for a missing value only when the current task needs it, then record the ans
 | Review route, per repository | `<local before the PR (default) / on GitHub, with the Reviewer's account label>` |
 | Share discussions on GitHub | `<on / off (default); ask once per project>` |
 | How to run and test | `<command names or the document that explains them>` |
-| Secret scan tool | `<tool and version, or the search command>` |
+| Secret scan tool | `<tool and version, or the search command without private patterns>` |
 | Language of the repository / of replies to the user | `<English / the language the user writes in>` |
 | Rules changed for this project | `<rule, agreed change, date>` |
 
