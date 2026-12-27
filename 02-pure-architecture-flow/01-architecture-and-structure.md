@@ -52,7 +52,7 @@ Opening `<ARCH_DIR>` should feel like opening the real software. The folders are
 6. **No empty scaffolding**: if `CLEAN` does not have the folder, neither does `ARCH`, apart from the additions listed below.
 7. **Leave confidential parts out**: do not publish a module whose name or existence is private. Say in the root `README.md` that some parts are omitted, without naming them.
 
-`ARCH` adds only these files to the tree: the root `README.md`, `ARCHITECTURE.md`, `REBUILD.md`, the folder `README.md` files, diagrams and contracts beside their unit, `.github/` and an optional `LICENSE`, and optionally `docs/decisions/` and `docs/glossary.md`. Tests may be condensed into one `tests/acceptance.spec.md`.
+`ARCH` adds only these files to the tree: the root `README.md`, `ARCHITECTURE.md`, `REBUILD.md`, the folder `README.md` files, diagrams and contracts beside their unit, `.github/`, `.gitignore`, and an optional `LICENSE`, and optionally `docs/decisions/` and `docs/glossary.md`. Tests may be condensed into one `tests/acceptance.spec.md`.
 
 ## Example (Illustration Only — Never Copy the Names)
 
