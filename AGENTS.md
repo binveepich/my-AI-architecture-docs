@@ -75,7 +75,7 @@ A contributor outside the project opens a PR before anyone here has reviewed it.
 3. **Review it like any other change**: an independent Reviewer, the criteria of the track, and approval of one exact commit. A new commit needs a new approval. The Coordinator records the result on the PR.
 4. **Changes needed**: ask the contributor, or continue on a branch of your own that keeps their credit. Do not push to their branch unless the user agrees.
 5. **A leak is already public.** If the PR exposes a secret or private details, tell the user immediately and do not point to it in a comment.
-6. **After the user-approved merge, bring the change back** into `<DEV_DIR>` and test it there before the next export. Otherwise that export overwrites it. This does not apply to `ARCH`, which is never written from `<DEV_DIR>`: there, check the change against the described release instead.
+6. **After the user-approved merge, bring the change back** into `<DEV_DIR>` and test it there before the next export. Otherwise that export overwrites it. This step does not apply to a project without `<DEV_DIR>`, or to `ARCH`, which is never written from it; an `ARCH` change is checked against the described release during its review.
 
 ### Keep the Conversation on GitHub
 Files need a review and a PR. **Conversation does not.** The thinking behind a project should be readable while it happens, so visitors see why the project is the way it is and not only its finished documents.
