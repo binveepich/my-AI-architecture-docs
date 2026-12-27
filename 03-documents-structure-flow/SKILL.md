@@ -27,10 +27,11 @@ If it is not clear, ask the user once and record the answer in `WORK-CASES.md`. 
 ## Mandatory Operating Contract
 The full steps and review criteria are in [`02-workflow-and-security-runbook.md`](./02-workflow-and-security-runbook.md). Roles and the review process are in [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks).
 
-1. **Order**: Issue, backup, write in `DEV`, cross-check, safety scan, `CLEAN` branch, review, PR, user-approved merge.
+1. **Order**: Issue, backup, write in `DEV`, cross-check, safety scan, `CLEAN` branch, review, PR, user-approved merge (the default local review route: nothing is pushed before `APPROVED`).
 2. **Back up before a large change.** Rewriting, merging, moving, or deleting existing pages starts with a backup. Only the user may approve deleting one.
 3. **Never invent knowledge.** No made-up sources, quotes, dates, names, or page numbers. What an AI remembers is a lead to check, not a source.
 4. **Say what kind of statement it is**: what a source says, what people commonly believe or practice, or what the author thinks.
 5. **Keep other people's work in `DEV`.** `CLEAN` explains it in its own words and credits it.
 6. **Private material stays in `DEV` unless the user decides otherwise.** Never publish details of real people or their stories on your own; ask, then follow the user's decision. General knowledge is never blocked. See [Private Material Stays in `DEV` by Default](./01-architecture-and-structure.md#private-material-stays-in-dev-by-default).
-7. **Write for a reader**, following "Write So People Want to Read It" in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#write-so-people-want-to-read-it).
+7. **The review looks for leaks and broken structure first.** Style is a suggestion. A possible leak is reported privately, never in an Issue or PR. See [Mandatory Review Criteria](./02-workflow-and-security-runbook.md#mandatory-review-criteria).
+8. **Write for a reader**, following "Write So People Want to Read It" in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#write-so-people-want-to-read-it).

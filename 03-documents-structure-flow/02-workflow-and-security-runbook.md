@@ -28,7 +28,7 @@ Every step runs inside `<WORKSPACE_ROOT>`. Issues, reviews, and merges follow [`
    - drafts, backups, and paths from `DEV`.
 
    Record only the number of hits and where they are, never the private text. If the block list is missing or out of date while private material exists, update it and scan again. For a hit that the user has not decided on, ask as described in [Private Material Stays in `DEV` by Default](./01-architecture-and-structure.md#private-material-stays-in-dev-by-default).
-5. **`CLEAN` Branch + Review + PR**: branch off `main` (`docs/...`), copy only the finished pages, check links and images, and commit locally. Repeat the whole step 4 scan on every commit to be pushed, its message, the branch name, and the PR text, and have the diff reviewed against the criteria below. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). Recommend the local route for a project that holds private material, because the GitHub route publishes the branch before anyone has reviewed it. Never push directly to `main`.
+5. **`CLEAN` Branch + Review + PR**: branch off `main` (`docs/...`), copy only the finished pages, check links and images, and commit locally. Repeat the whole step 4 scan on every commit to be pushed, its message, the branch name, and the PR text, and have the diff reviewed against the criteria below. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). Use the GitHub route only when the user chose it and every page in the diff is certain to be publishable, because it uploads the branch before anyone has reviewed it. If in doubt, review locally. Never push directly to `main`.
 6. **User Approval & Merge**: confirm that the PR head is the approved commit, then merge only when the user approves. Update `main` and remove the merged branch.
 7. **Edition `b<N>` (Optional)**: when the user wants a fixed version to share or cite, bump `+1/+2/+3` by how much changed, tag it, package `CLEAN` `HEAD`, scan the package (`0 hits`), and record its SHA-256.
 
@@ -38,20 +38,36 @@ If a published page turns out to be wrong, open an Issue and correct it openly. 
 
 ## Mandatory Review Criteria
 
-The Reviewer returns `APPROVED` only if every applicable item holds.
+The review answers two questions: **does anything get out that should not**, and **is the structure good**? The Reviewer returns `APPROVED` only if every applicable blocking item holds. Suggestions never hold back approval.
 
-**Facts**
-1. **Sources**: important statements have a real source or are marked as common belief or practice or as the author's view. The Reviewer checks a sample and says which ones. A source it cannot open is reported as not checked, never as confirmed.
-2. **Zero-Secret and privacy**: `0` secrets and `0` private material without the user's approval in the diff, in every commit to be pushed, and in the PR text. The Coordinator's block-list result is included as a number only. The Reviewer also reads every changed page for anything that looks like a real person or a real person's story. If something looks private, it asks whether the user approved it, by location and without repeating the text. The finding blocks only until the Coordinator confirms the recorded decision.
-3. **Rights**: nothing is copied from published works, such as books, articles, scans, or images, beyond a short, credited quote, unless the license or author allows it. Personal material, such as letters and interviews, follows the user's recorded publishing decision instead.
-4. **Clean export**: no unapproved private material, drafts, backups, comparison notes, source files, or runnable code. Links and images work.
-5. **Scope**: the changes match the Issue, and anything removed is stated.
+**Blocking: nothing leaks**
+1. **Zero-Secret**: `0` passwords, tokens, private links, or other secrets in the diff, in every commit to be pushed and its message, in the branch name, and in the PR text. There is no "minor" secret.
+2. **Private material**: nothing about real people that the user has not approved, in any of the same places. The Coordinator's block-list result is included as a number only. The Reviewer also reads every changed page for anything that looks like a real person or a real person's story, and reports it as described in [Report a Possible Leak Privately](#report-a-possible-leak-privately). The finding blocks only until the Coordinator confirms the recorded decision.
+3. **Clean export**: no drafts, backups, comparison notes, source files, `DEV` paths, or runnable code.
 
-**Quality**
-1. **Honesty**: a reader can tell source, common belief, and personal view apart, and disagreements are visible.
-2. **Clarity**: someone from the intended audience can follow the page and knows where to go next.
-3. **Consistency**: terms, spelling, and claims agree with the other pages.
-4. **Care**: pages that touch health, law, money, or safety say what they cannot replace and do not push readers into risky decisions.
-5. **Voice**: it reads as if written by someone who knows and cares about the subject, not like a generated catalogue.
+**Blocking: the structure works**
+1. **Layout**: pages follow "Organize by Subject" in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#organize-by-subject), and a reader knows where to start and where to go next.
+2. **Links and images** work.
+3. **Consistency**: terms and claims do not contradict the other pages.
+4. **Scope**: the changes match the Issue, and anything removed is stated.
 
-**What a Reviewer may see from `DEV`**: normally nothing. In this track a Reviewer working locally may also open the exact files in `<DEV_DIR>/sources/` that the changed pages cite, if the user agrees and those files hold nothing private. `<DEV_DIR>/private/`, including the block list, is not shown to a Reviewer unless the user asks for it. Do not upload them for a remote Reviewer; give it the citation and the relevant notes instead.
+**Blocking: safe to publish**
+1. **Sources**: nothing is invented, and important statements have a real source or are marked as common belief or practice or as the author's view. The Reviewer checks a sample and says which ones. A source it cannot open is reported as not checked, never as confirmed.
+2. **Rights**: nothing is copied from published works, such as books, articles, scans, or images, beyond a short, credited quote, unless the license or author allows it. Personal material, such as letters and interviews, follows the user's recorded publishing decision instead.
+3. **Care**: pages that touch health, law, money, or safety say what they cannot replace and do not push readers into risky decisions.
+
+**Suggestions (reported as minor)**: wording, tone, length, formatting, and how pleasant the page is to read.
+
+## Report a Possible Leak Privately
+
+A public comment that says where the private text is leads readers straight to it.
+
+1. The Reviewer gives the location to the user or the Coordinator directly, without repeating the text, and never writes it in an Issue, a PR, or a commit message. A Reviewer that can write only on GitHub posts `CHANGES REQUESTED` with "one finding needs to be discussed privately" and nothing more; the user then asks it for the location outside GitHub.
+2. If the branch is already on GitHub, stop and tell the user immediately. A later commit does not hide the text.
+3. The review result posted on GitHub leaves out the location and the nature of such a finding, even after it is fixed.
+
+## What a Reviewer May See from `DEV`
+
+Normally nothing. In this track a Reviewer working locally may also open the exact files in `<DEV_DIR>/sources/` that the changed pages cite, if the user agrees and those files hold nothing private. `<DEV_DIR>/private/`, including the block list, is not shown to a Reviewer unless the user asks for it.
+
+Do not upload any of these files for a remote Reviewer. Give it the citation and, if needed, a short summary written for that purpose and checked like a page (step 4). Never paste raw notes from `DEV` into an Issue or PR.
