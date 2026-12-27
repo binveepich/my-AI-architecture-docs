@@ -16,13 +16,13 @@ The [Issues](https://github.com/binveepich/my-AI-architecture-docs/issues?q=is%3
 ## Shared Root Files
 - [`AGENTS.md`](./AGENTS.md) — Hard rules for every AI, whichever product it is.
 - [`WORK-CASES.md`](./WORK-CASES.md) — Project settings, project shapes, and what to do in common situations.
-- [`CLAUDE.md`](./CLAUDE.md) — Points Claude Code to the same rules.
+- [`CLAUDE.md`](./CLAUDE.md) — Loads the same rules into Claude Code.
 - [`.github/`](./.github/) — Standardized Issue and Pull Request templates.
 - [`.gitignore`](./.gitignore) — Excludes secrets, real configurations, and local runtime artifacts. Meant for `CLEAN`; adjust it for each project.
 
 ## Non-Negotiable Constraints
 1. **Single Workspace Root**: Each project lives in exactly one folder. Subfolders are free to branch inside it; nothing is created, changed, or deleted outside it without explicit approval. See [`AGENTS.md`](./AGENTS.md#single-workspace-root-all-tracks).
-2. **Zero-Secret**: Never read, print, or commit tokens, API keys, webhooks, passwords, private keys, real IDs, internal IPs, or real domains. Track 3 may cite public sources with their links.
+2. **Zero-Secret**: Never read, print, or commit tokens, API keys, webhooks, passwords, private keys, real IDs, internal IPs, or private domains. Public links, such as documentation and licenses, are fine. Every scan result says how the scan was done. See [`AGENTS.md`](./AGENTS.md#secret-scan-all-tracks).
 3. **Zero-Executable-Code**: This repository itself, the `ARCH` repository of any project following Track 2, and the `CLEAN` repository of any project following Track 3 contain **no runnable source code, scripts, binaries, or system-launch instructions**.
 4. **English-Only System Docs**: All files, templates, commits, and architecture specifications in this repository are maintained in English.
 5. **Issue First, Review Before PR**: In every track, ideas are posted as Issues right away after a secret check. A Reviewer other than the Coordinator must approve the commit before a branch is pushed or a PR is opened, or before the merge when the user chooses to review on GitHub or the PR comes from someone outside the project. Any AI may hold either role, and only the user approves a merge. See [`AGENTS.md`](./AGENTS.md#issue-review-and-merge-all-tracks).

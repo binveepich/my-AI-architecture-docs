@@ -5,7 +5,7 @@
 ## 1. `CLEAN` Release Log
 | Tag | Date | Bump | Scope | SHA-256 | Secret Scan | Stable? |
 |---|---|---|---|---|---|---|
-| `b<N>` | `<YYYY-MM-DD>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `0 hits` | `<yes, confirmed by the user / not yet>` |
+| `b<N>` | `<YYYY-MM-DD>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `<tool or command>: 0 hits` | `<yes, confirmed by the user / not yet>` |
 
 ## 2. `ARCH` Update Log (`3-NO` Gate)
 | Date | Describes Release | PR / Issue | Code Files | Hidden Execution Surfaces | Runbook / Secret Hits |

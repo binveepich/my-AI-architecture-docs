@@ -32,7 +32,7 @@ Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and tempor
 
 1. **Issue in the `CLEAN` repository**: post it as soon as the user asks to record an idea, bug, or request, after confirming `0` secret hits.
 2. **DEV + Test**: make and test the change inside `<DEV_DIR>`.
-3. **Secret Scan (`0 hits`)**: scan every modified or added file and replace real domains and IDs with neutral placeholders. A private repository is not a reason to skip this.
+3. **Secret Scan (`0 hits`)**: scan every modified or added file and replace private domains and real IDs with neutral placeholders. Report the result as [`AGENTS.md`](../AGENTS.md#secret-scan-all-tracks) requires. A private repository is not a reason to skip this.
 4. **CLEAN Branch + Test + Review + PR**: First make sure `<DEV_DIR>` already contains everything merged into the updated `main`, including [pull requests from other people](../AGENTS.md#pull-requests-from-other-people), so the export does not undo it. Then branch off `main`, export the clean files, run `git status --ignored` to make sure `.gitignore` hides no file the project needs, run the full test suite, and commit locally. Scan the full branch diff and every commit to be pushed, and have the diff reviewed against the `CLEAN` criteria below. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks).
 5. **User Approval & Merge**: confirm `0` secret hits and that the PR head is the approved commit, then merge only when the user approves.
 6. **Release `b<N>`**: bump `+1/+2/+3` by scope and complexity, archive clean `HEAD` from `CLEAN` into `.zip`, scan inside it (`0 hits`), record its SHA-256, and tag the release.
@@ -78,7 +78,7 @@ The Reviewer reads the `ARCH` diff first, as a newcomer would, and only then may
 
 1. **0 code files / programming data**: no source files, scripts, build configs, `Dockerfile`, `Makefile`, `.sql` migrations, or binaries, and no `CLEAN` code pasted into a document.
 2. **0 hidden execution surfaces**: no Mermaid `loose`/`click`, Structurizr `!script`, PlantUML `!function`/`!procedure`/Python blocks, `org-babel`, `Typst`, `MDX`, or remote includes.
-3. **0 operational runbooks & 0 secrets**: no launch/deploy commands, live URLs/endpoints, tokens, keys, IDs, or internal IPs.
+3. **0 operational runbooks & 0 secrets**: no launch/deploy commands, live service URLs/endpoints, tokens, keys, IDs, or internal IPs.
 
 **Content**:
 

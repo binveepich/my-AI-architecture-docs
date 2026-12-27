@@ -1,16 +1,18 @@
 ## Summary
-- **Applicable track**: `[ ] Track 1: OPEN-SOURCE` | `[ ] Track 2: CLEAN` | `[ ] Track 2: ARCH` | `[ ] Track 3: DOCUMENTS-STRUCTURE`
+- **Applicable track**: `[ ] Track 1: OPEN-SOURCE` | `[ ] Track 2: CLEAN` | `[ ] Track 2: ARCH` | `[ ] Track 3: DOCUMENTS-STRUCTURE` | `[ ] No track: documentation only`
 - Brief description of what changed and why.
 - Key design notes or boundary considerations for reviewers.
 
 ## Cleanliness & Security Boundary Check
 - [ ] **Single Workspace Root**: nothing created, changed, or deleted outside `<WORKSPACE_ROOT>` without explicit approval
-- [ ] **Zero-Secret**: `0` tokens, API keys, webhooks, passwords, real IDs, internal IPs, or real domains (public source links are allowed in Track 3)
+- [ ] **Zero-Secret**: `0` tokens, API keys, webhooks, passwords, real IDs, internal IPs, or private domains (public links are allowed)
+- **Secret scan**: `<tool and version, or search command>` on `<files, diff, commits, messages>`: `<number>` hits
 - [ ] **If Track 1 or Track 2 `CLEAN`**: Secret scan passed on modified/added files and PR diff (`0 hits`)
 - [ ] **If Track 2 `ARCH`**: Describes stable `CLEAN` release `<b<N>>`, picked by the user, with no `CLEAN` code or private links
 - [ ] **If Track 2 `ARCH`**: `0` code files, `0` hidden execution surfaces (no `!script`, no dynamic PlantUML preprocessor, no `org-babel`/`Typst`/`MDX`, no `package.json`/emitters), `0` operational launch instructions
 - [ ] **If Track 2 `ARCH`**: Tree mirrors that release with no added number prefixes, each folder `README.md` explains how the folder works, and the Readability Check passes
 - [ ] **If Track 3**: Important statements have a real source or are marked as common belief or the author's view; `0` private material about real people that the user has not approved (block-list scan and full read-through); `0` works copied without the right to publish them, drafts, backups, or code files
+- [ ] **If documentation only**: Correct, clear, consistent with the other documents, and all links work
 - Changed files:
   - `path/to/file`
 

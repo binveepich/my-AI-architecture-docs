@@ -8,7 +8,7 @@
 ## 2. Release Log
 | Tag | Date | Bump | Scope | SHA-256 | Secret Scan |
 |---|---|---|---|---|---|
-| `b<N>` | `<YYYY-MM-DD>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `0 hits` |
+| `b<N>` | `<YYYY-MM-DD>` | `+<k>` | `<PR/Issue>` | `<sha256>` | `<tool or command>: 0 hits` |
 
 ## 3. Review Log
 | Date | Issue / PR | Reviewed Commit | Reviewer | Verdict |

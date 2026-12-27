@@ -26,9 +26,10 @@ These are tools, not a checklist. Use a format only where it explains something 
 | `.md`, `.adoc` (no embedded HTML/JS), pure `.rst` | **Allowed** | Prose, tables, cross-references, and declarative metadata only. No system-launch or deployment command blocks. |
 | `.mmd` / Mermaid blocks | **Conditional** | Enforce `securityLevel: 'strict'` or `'stricter'`; forbid `'loose'` and JS `click` callbacks; keep diagrams under 50,000 characters. |
 | `.d2`, `.dot` | **Allowed** | Static modeling only; avoid remote image URLs when network isolation is required. |
-| `.puml` (PlantUML) | **Strictly Conditional** | Forbid `!function`, `!procedure`, `!if`/`!while`, embedded Python preprocessor blocks, `%load_json`, and authenticated `!include` URLs; render in `SANDBOX` mode only. |
+| `.puml` (PlantUML) | **Strictly Conditional** | Forbid `!function`, `!procedure`, `!if`/`!while`, embedded Python preprocessor blocks, `%load_json`, and every `!include` that loads a remote URL; render in `SANDBOX` mode only. |
 | `.dsl` (Structurizr) | **Strictly Conditional** | Forbid the `!script` keyword and any companion `.groovy`/`.kts`/`.rb`/`.js` files. |
 | `.yaml` / `.json` (OpenAPI 3.2.1, AsyncAPI 3.0, Avro, JSON Schema) | **Allowed** | Static interface/data contracts only; no test scripts or deployment manifests. |
 | `.proto`, `.smithy`, `.tsp`, `.dbml` | **Conditional** | Keep pure model files only; **exclude** `package.json`, `node_modules/`, `smithy-build.json`, `tspconfig.yaml` with JS/server emitters, and **forbid** executable `.sql` migrations. |
+| Images (`.png`, `.jpg`, `.svg`, and similar) | **Forbidden** | Draw with Mermaid or D2 instead. Image files are binaries that a diff cannot show, and an SVG can carry scripts. |
 | `.org` (Babel), `.typ` (Typst), `.mdx` (JSX) | **Forbidden** | All support direct code or script execution inside documentation files. |
 | Source code, scripts, binaries & operational runbooks | **Strictly Forbidden** | Never store source files, `Dockerfile`, `Makefile`, `*.py`, `*.js`, `*.ts`, `*.go`, `*.sh`, `*.ps1`, `*.sql`, IaC, operational CI/CD workflows, deployment runbooks, startup commands, `.env`, or credentials. Folders named after real modules (`core/`, `api/`, even `src/`) are allowed when they contain only permitted specification formats. |
