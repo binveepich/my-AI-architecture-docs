@@ -41,8 +41,11 @@ If a published page turns out to be wrong, open an Issue and correct it openly. 
 The review answers two questions: **does anything get out that should not**, and **is the structure good**? The Reviewer returns `APPROVED` only if every applicable blocking item holds. Suggestions never hold back approval.
 
 **Blocking: nothing leaks**
+
+For items 1 and 2, never write the location or nature of a finding in an Issue, a PR, or a commit message, even though the result format asks for a location. Follow [Report a Possible Leak Privately](#report-a-possible-leak-privately).
+
 1. **Zero-Secret**: `0` passwords, tokens, private links, or other secrets in the diff, in every commit to be pushed and its message, in the branch name, and in the PR text. There is no "minor" secret.
-2. **Private material**: nothing about real people that the user has not approved, in any of the same places. The Coordinator's block-list result is included as a number only. The Reviewer also reads every changed page for anything that looks like a real person or a real person's story, and reports it as described in [Report a Possible Leak Privately](#report-a-possible-leak-privately). The finding blocks only until the Coordinator confirms the recorded decision.
+2. **Private material**: nothing about real people that the user has not approved, in any of the same places. The Coordinator's block-list result is included as a number only. The Reviewer also reads every changed page for anything that looks like a real person or a real person's story. The finding blocks only until the Coordinator confirms the recorded decision.
 3. **Clean export**: no drafts, backups, comparison notes, source files, `DEV` paths, or runnable code.
 
 **Blocking: the structure works**
@@ -52,7 +55,7 @@ The review answers two questions: **does anything get out that should not**, and
 4. **Scope**: the changes match the Issue, and anything removed is stated.
 
 **Blocking: safe to publish**
-1. **Sources**: nothing is invented, and important statements have a real source or are marked as common belief or practice or as the author's view. The Reviewer checks a sample and says which ones. A source it cannot open is reported as not checked, never as confirmed.
+1. **Sources**: nothing is invented, and important statements have a real source or are marked as common belief or practice or as the author's view. Where sources disagree, the page says so. The Reviewer checks a sample and says which ones. A source it cannot open is reported as not checked, never as confirmed.
 2. **Rights**: nothing is copied from published works, such as books, articles, scans, or images, beyond a short, credited quote, unless the license or author allows it. Personal material, such as letters and interviews, follows the user's recorded publishing decision instead.
 3. **Care**: pages that touch health, law, money, or safety say what they cannot replace and do not push readers into risky decisions.
 
@@ -60,9 +63,9 @@ The review answers two questions: **does anything get out that should not**, and
 
 ## Report a Possible Leak Privately
 
-A public comment that says where the private text is leads readers straight to it.
+A public comment that says where a secret or private text is leads readers straight to it. This section covers passwords, tokens, private links, and private material about real people. On the GitHub route, the Coordinator copies it into the PR together with the review criteria, because the Reviewer may not have this file.
 
-1. The Reviewer gives the location to the user or the Coordinator directly, without repeating the text, and never writes it in an Issue, a PR, or a commit message. A Reviewer that can write only on GitHub posts `CHANGES REQUESTED` with "one finding needs to be discussed privately" and nothing more; the user then asks it for the location outside GitHub.
+1. The Reviewer gives the location to the user or the Coordinator directly, without repeating the text, and never writes it in an Issue, a PR, or a commit message. A Reviewer that can write only on GitHub posts `CHANGES REQUESTED` with "one finding needs to be discussed privately" and says nothing more about that finding; the user then asks it for the location outside GitHub. Other findings are reported as usual.
 2. If the branch is already on GitHub, stop and tell the user immediately. A later commit does not hide the text.
 3. The review result posted on GitHub leaves out the location and the nature of such a finding, even after it is fixed.
 
