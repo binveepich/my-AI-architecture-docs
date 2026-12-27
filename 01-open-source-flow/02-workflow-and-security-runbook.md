@@ -2,11 +2,11 @@
 
 ```mermaid
 flowchart LR
-    A["1. GitHub Issue"] --> B["2. DEV + Test"]
+    A["1. GitHub Issue + Agreed Plan"] --> B["2. DEV + Test"]
     B --> C["3. Secret Scan (0 hits)"]
     C --> D["4. CLEAN Work Branch + Test + Local Commit"]
     D --> V["4. Review Branch (holds the commit)"]
-    V --> R{"Independent Review"}
+    V --> R{"Review by Another AI or Person"}
     R -->|Changes requested| B
     R -->|Approved| P["4. Push + PR"]
     P --> E["5. User Approval & Merge"]
@@ -16,7 +16,7 @@ flowchart LR
 
 Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and temporary files never leave it. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The diagram shows the default local review route.
 
-1. **GitHub Issue**: Create a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`) as soon as the user asks to record an idea, bug, or request. Confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`) before posting; no review is needed.
+1. **GitHub Issue**: Create a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`) as soon as the user asks to record an idea, bug, or request. Confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`) before posting; no review is needed. Then [agree the plan](#agreed-plan-and-two-views) with the user and post it to the Issue.
 2. **DEV + Test**: Apply all code changes and unit tests inside `<DEV_DIR>/`. Use clear, consistent naming and Conventional Commits.
 3. **Secret Scan (`0 hits`)**: Scan every modified/added file and apply `TRANSFORMS` (replace real domains/IDs with neutral placeholders).
 4. **CLEAN Branch + Test + Review + PR**: Branch off `main`, export clean files from `DEV`, run the full test suite, and commit locally on the work branch (`fix/...` or `feat/...`). Scan the full branch diff and every commit to be pushed, including its message (`0 hits`). Put that commit on the [review branch](#review-branch) and have it reviewed against the criteria below. On the default local route, push the work branch and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). Never push directly to `main`.
@@ -39,9 +39,19 @@ Never push a review branch. Delete it after the merge.
 
 ---
 
+## Agreed Plan and Two Views
+
+1. **Agreed plan**: after the Issue is posted, discuss it with the user. When they confirm the plan, post it to the Issue, following the *Check the Issue before posting* rule in [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The Reviewer judges the change against the Issue and this plan.
+2. **The review**: another AI or a person reviews on its own judgment, writes the final result, and that result goes on the PR. What the user tells the Reviewer about their wishes counts too; the result states any new decision.
+3. **The Coordinator reviews too**: while the Reviewer works, the Coordinator re-reads the full diff and forms its own findings. When the user discusses the review with it, it gives its own judgment: it checks each finding against the files, agrees or disagrees with reasons, and does not simply repeat the Reviewer or agree with the user. Its view is not an approval and never replaces the Reviewer's.
+
+---
+
 ## Mandatory Review Criteria
 
 The Reviewer returns `APPROVED` only if every applicable item holds.
+
+**Intent**: the change does what the user asked for in the Issue and the agreed plan; any difference is stated.
 
 **Facts**
 1. **Tests**: evidence shows the full suite was run and passed; skipped or missing tests are stated.
