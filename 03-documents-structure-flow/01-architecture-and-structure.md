@@ -70,7 +70,7 @@ An AI that opens private files sends their content to the service it runs on. Te
 
 - Finished pages, and images, tables, or diagrams the project has the right to publish.
 - A root `README.md`: what the subject is, who it is for, where to start, and how far to trust it.
-- `.github/`, and the `LICENSE` the user chose.
+- `.github/`, `.gitignore`, and the `LICENSE` the user chose.
 - Optionally a glossary and a page of sources.
 
 No private material the user has not approved, and no drafts, backups, copied books, comparison notes, or runnable code.

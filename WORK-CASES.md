@@ -49,8 +49,9 @@ If the shape is not clear from the files and settings, ask once.
 | **"Here is a source / some old notes"** (Track 3) | First check whether it holds private material about real people, as the track's `01-` document defines it. If so, put it in `<DEV_DIR>/private/`, update the block list, and publish from it only what the user approves. Otherwise keep the original in `<DEV_DIR>/sources/`, add it to the Source Register, compare it with the current pages, and say what is new or different. | If it may be private, or before changing published pages because of it |
 | **"I want to publish this private note / story"** (Track 3) | Show exactly what would become public, suggest what to leave out, mention once if someone could be recognized, then do what the user decides and record it in the `03-` log. | Until the user has seen the text and decided |
 | **"Compare with / go back to the old version"** (Track 3) | Show what differs from the backup. Back up the current version, then bring back only the parts the user picks. | Before restoring anything |
+| **Someone outside the project opens a PR** | Follow [Pull Requests from Other People](./AGENTS.md#pull-requests-from-other-people): read it before running it, have it reviewed, and bring the merged change back into `<DEV_DIR>`. | Before spending work on it, and at the merge |
 | **"Release"** | Release from the merged `CLEAN` `main`, following the track. | Before publishing, if the user has not asked for it |
-| **"Update the host"** | Back up, update, check that it runs, and be ready to go back. Keep the host's `config/` and `data/`. | Before the first change, with the exact path |
+| **"Update the host"** | Use a release the user picked, never `<DEV_DIR>`. Back up, update, check that it runs, and be ready to go back. Keep the host's `config/` and `data/`. | Before the first change, with the exact path |
 | **"Update ARCH"** | Track 2, Stage 2, from the release the user picked. | At the merge |
 | **The original project has an update** | Compare it, explain what is useful and what conflicts, and take only the parts the user picks. | Before bringing anything in |
 

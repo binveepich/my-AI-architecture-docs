@@ -9,7 +9,7 @@ A **pure-documentation** architecture and workflow blueprint (**zero executable 
 | [`03-documents-structure-flow/`](./03-documents-structure-flow/) | **Track 3: `DOCUMENTS-STRUCTURE` (`DEV → CLEAN`)** | For projects that share knowledge instead of software. Keep drafts, sources, comparisons, and backups in `DEV`, and publish only **checked, readable pages** to GitHub. Private material about real people stays in `DEV` unless the owner decides to publish it. |
 
 ## How to Use It
-Copy `AGENTS.md`, `CLAUDE.md`, `WORK-CASES.md`, `.github/`, and the folder of the track you need into the project's workspace root, the folder that will hold `DEV` and `CLEAN`. Keep the track folder's name and place, because the other files link to it. In the track lists of `AGENTS.md` and `CLAUDE.md`, delete only the bullet of a track you did not copy, and keep every other rule. Do not copy this repository's `README.md` or `LICENSE` over your own. A small documentation-only project needs no track folder and uses its own root folder (see the shapes in `WORK-CASES.md`); make sure its `.gitignore` lists `_tmp/`. Then follow the Bootstrap Procedure in the track's `SKILL.md`, if you copied one, and fill in section 1 of [`WORK-CASES.md`](./WORK-CASES.md). Adjust it as the project grows; the AI reads it instead of asking again.
+Copy `AGENTS.md`, `CLAUDE.md`, `WORK-CASES.md`, `.github/`, `.gitignore`, and the folder of the track you need into the project's workspace root, the folder that will hold `DEV` and `CLEAN`. Keep the track folder's name and place, because the other files link to it. In the track lists of `AGENTS.md` and `CLAUDE.md`, delete only the bullet of a track you did not copy, and keep every other rule. Do not copy this repository's `README.md` or `LICENSE` over your own. If the project already has a `.gitignore`, add the missing lines instead of replacing it. The Bootstrap Procedure says how to place it in each repository; it must not go into an `ARCH` repository unchanged. A small documentation-only project needs no track folder and uses its own root folder (see the shapes in `WORK-CASES.md`); make sure its `.gitignore` lists `_tmp/`. Then follow the Bootstrap Procedure in the track's `SKILL.md`, if you copied one, and fill in section 1 of [`WORK-CASES.md`](./WORK-CASES.md). Adjust it as the project grows; the AI reads it instead of asking again.
 
 The [Issues](https://github.com/binveepich/my-AI-architecture-docs/issues?q=is%3Aissue) tell the other half of the story: how these rules came about, and what changed our minds along the way.
 
@@ -18,7 +18,7 @@ The [Issues](https://github.com/binveepich/my-AI-architecture-docs/issues?q=is%3
 - [`WORK-CASES.md`](./WORK-CASES.md) — Project settings, project shapes, and what to do in common situations.
 - [`CLAUDE.md`](./CLAUDE.md) — Points Claude Code to the same rules.
 - [`.github/`](./.github/) — Standardized Issue and Pull Request templates.
-- [`.gitignore`](./.gitignore) — Excludes secrets, real configurations, and local runtime artifacts.
+- [`.gitignore`](./.gitignore) — Excludes secrets, real configurations, and local runtime artifacts. Meant for `CLEAN`; adjust it for each project.
 
 ## Non-Negotiable Constraints
 1. **Single Workspace Root**: Each project lives in exactly one folder. Subfolders are free to branch inside it; nothing is created, changed, or deleted outside it without explicit approval. See [`AGENTS.md`](./AGENTS.md#single-workspace-root-all-tracks).
