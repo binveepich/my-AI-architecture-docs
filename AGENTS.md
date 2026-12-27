@@ -1,4 +1,4 @@
-# AGENTS.md — Mandatory Two-Track Rules
+# AGENTS.md — Mandatory Rules for All Tracks
 
 Many AI coding tools load this file automatically at the start of a session. **Any AI that does not must read it before acting.**
 
@@ -7,18 +7,19 @@ Read [`WORK-CASES.md`](./WORK-CASES.md) first: it holds the project settings, he
 
 - **Track 1 (`OPEN-SOURCE`)**: read [`01-open-source-flow/SKILL.md`](./01-open-source-flow/SKILL.md) and the `01-`, `02-`, `03-` documents inside `01-open-source-flow/`.
 - **Track 2 (`PURE-ARCHITECTURE`)**: read [`02-pure-architecture-flow/SKILL.md`](./02-pure-architecture-flow/SKILL.md), [`02-pure-architecture-flow/00-allowed-formats-and-guardrails.md`](./02-pure-architecture-flow/00-allowed-formats-and-guardrails.md), and the `01-`, `02-`, `03-` documents inside `02-pure-architecture-flow/`.
+- **Track 3 (`DOCUMENTS-STRUCTURE`)**: read [`03-documents-structure-flow/SKILL.md`](./03-documents-structure-flow/SKILL.md) and the `01-`, `02-`, `03-` documents inside `03-documents-structure-flow/`.
 
 ## Hard Rules
 1. **Single Workspace Root**: Everything belonging to a project stays inside one folder, `<WORKSPACE_ROOT>`. See the section below.
-2. **Zero-Secret**: Never read, print, or commit tokens, API keys, passwords, real IDs, internal IPs, or real domains.
-3. **Zero-Executable-Code (the `ARCH` repository of Track 2, and this repository itself)**: Do not create or push any source code file, script, binary, or operational runbook there. Runnable code in Track 2 belongs in `<DEV_DIR>` and the private `CLEAN` repository.
+2. **Zero-Secret**: Never read, print, or commit tokens, API keys, passwords, real IDs, internal IPs, or real domains. In Track 3, links to public sources and public identifiers such as an ISBN or DOI are allowed; the ban covers private domains, links, and IDs. Private material about real people in a Track 3 project stays in `<DEV_DIR>` unless the user decides to publish it: an AI never publishes it on its own, asks when unsure, and then follows the user's decision.
+3. **Zero-Executable-Code (only the `ARCH` repository of Track 2, the `CLEAN` repository of Track 3, and the original blueprint repository)**: Do not create or push any source code file, script, binary, or operational runbook there. Publishable images and documents are allowed in a Track 3 `CLEAN`. Every other repository may hold code; in Track 2 it belongs in `<DEV_DIR>` and the private `CLEAN` repository.
 4. **No Direct Push to `main`**: All changes to a GitHub repository, public or private, go through a dedicated branch, a GitHub Issue, and a Pull Request. The only exception is the first commit of a new, empty repository, which the user approves and which holds only a placeholder `README.md`, `.github/`, and optionally a `LICENSE`. That commit needs a secret scan and the user's approval, not an independent review.
-5. **English Only**: All repository documents, templates, specifications, commits, Issues, and PRs are written in English. The user may agree another language for one project's `ARCH` repository.
-6. **Issue First, Review Before PR**: Post an Issue as soon as the user asks for it, after a secret check. An independent Reviewer approves the commit before a branch is pushed or a PR is opened, unless the user chose the GitHub review route. Never merge without that approval, or without the user's approval. See [Issue, Review, and Merge](#issue-review-and-merge-both-tracks).
+5. **English Only**: All repository documents, templates, specifications, commits, Issues, and PRs are written in English. The user may agree another language for one project's `ARCH` repository, and chooses the language of the content in Track 3.
+6. **Issue First, Review Before PR**: Post an Issue as soon as the user asks for it, after a secret check. An independent Reviewer approves the commit before a branch is pushed or a PR is opened, unless the user chose the GitHub review route. Never merge without that approval, or without the user's approval. See [Issue, Review, and Merge](#issue-review-and-merge-all-tracks).
 7. **The User Controls Access**: Never create a repository, change its visibility, or invite or remove anyone without the user's explicit approval. In Track 2, `CLEAN` and `ARCH` are separate repositories and both are private by default.
 8. **`ARCH` Comes After `CLEAN` (Track 2)**: Write `ARCH` only from a stable `CLEAN` release that the user picked, never from `<DEV_DIR>`.
 
-## Issue, Review, and Merge (Both Tracks)
+## Issue, Review, and Merge (All Tracks)
 Ideas reach GitHub quickly as Issues. Changes reach GitHub only after someone other than their author has reviewed them. In Track 2 this applies separately to the `CLEAN` and `ARCH` repositories, each with its own Issues and PRs.
 
 | Role | Who and what |
@@ -47,7 +48,7 @@ Ideas reach GitHub quickly as Issues. Changes reach GitHub only after someone ot
      - The Reviewer may not have these files, so the Coordinator puts the review criteria, the result format, the test evidence, and the Reviewer's limits in the PR: post a result only; do not edit, push, or merge.
      - The *Check the Issue before posting* rule in step 2 also applies to the PR text and to review results. A finding that must not be visible there goes to the user instead.
      - Pushed content cannot be fully recalled. Use the local route when confidentiality is in doubt, and for an `ARCH` repository that other people can open.
-5. **Review with fresh eyes**: the Reviewer starts without the Coordinator's conversation. It receives only the Issue, the full branch diff against `main`, the list of commits with their messages (and their separate diffs when there is more than one), the PR draft, the test or validation evidence, and the review criteria in the track's `02-` document. It may read the repository being published, but it does not edit files. It never receives anything from `<DEV_DIR>`. In Track 2, a `CLEAN` review may read the `CLEAN` repository, and an `ARCH` review may also compare the text with the picked `CLEAN` release.
+5. **Review with fresh eyes**: the Reviewer starts without the Coordinator's conversation. It receives only the Issue, the full branch diff against `main`, the list of commits with their messages (and their separate diffs when there is more than one), the PR draft, the test or validation evidence, and the review criteria in the track's `02-` document. It may read the repository being published, but it does not edit files. It never receives anything from `<DEV_DIR>`, except the cited source files that the user allows a local Reviewer to open in Track 3. In Track 2, a `CLEAN` review may read the `CLEAN` repository, and an `ARCH` review may also compare the text with the picked `CLEAN` release.
 6. **Fix and repeat**: the Coordinator resolves every blocking finding and requests a new review. After three rounds without approval, stop and ask the user. Pushing a branch publishes its whole history, so secret and confidentiality checks cover every commit to be pushed and its message, not only the final diff. If a local commit ever held something that must not be published, rebuild the unpushed branch from `main` without it and have the new commit reviewed. If it was already pushed, stop and tell the user: a later commit or a force-push does not hide it, and a leaked secret must be revoked or replaced.
 7. **Open the PR after approval**: only with `APPROVED`, push the branch and open the PR with the review result. On the GitHub route, record the result instead, then mark the draft PR as ready or remove `NOT APPROVED YET` from its title. If several reviews were requested, all must approve.
 8. **Approval covers one commit**: any later commit, including a fix after the PR is open, needs a new approval before it is pushed or, on the GitHub route, before it is merged. On the GitHub route, before pushing a new commit to an approved PR, or as soon as one appears there, return the PR to draft or put `NOT APPROVED YET` back in its title, and set the verdict to `PENDING` until that commit is approved. Recording the review result in the Issue or PR text needs no new approval.
@@ -75,7 +76,7 @@ Files need a review and a PR. **Conversation does not.** The thinking behind a p
 4. **Stay true to the user**: retell the point instead of copying the chat, and do not invent opinions, quotes, or certainty. Mark the AI's own suggestions as such, and say that an AI wrote the note from a conversation with the user.
 5. **Know the audience**: the *Check the Issue before posting* rule above applies to every comment. Leave out secrets, personal details, and other private projects. If the user might not want something public, ask first.
 
-## Single Workspace Root (Both Tracks)
+## Single Workspace Root (All Tracks)
 `<WORKSPACE_ROOT>` is the one folder the user opened or named for the project. It may branch into as many subfolders as the project needs (`DEV`, `CLEAN`, `ARCH`, docs, releases, backups, temporary files).
 
 1. **Never create anything outside it**: no sibling project folder, no folder at the drive root, and nothing on the Desktop, in Downloads, in the user profile, or on another drive. This includes clones, Git worktrees, exports, archives, backups, logs, and temporary files.
@@ -84,4 +85,4 @@ Files need a review and a PR. **Conversation does not.** The thinking behind a p
 4. **Redirect tool output inward**: when a tool writes elsewhere by default, point it to a subfolder such as `_tmp/`.
 5. **Stop and ask when it is impossible**: if a step truly requires an outside path (a global install, a Host Sync target), state the exact path and reason, then wait for explicit approval. Approval covers that one action only.
 6. **Do not guess the root**: if it is unclear, ask. If project folders already exist outside it, report them; do not move or delete them without approval.
-7. **Never publish the root itself**: only the `CLEAN` and `ARCH` subfolders are linked to GitHub, each to its own repository, because the root also holds private source and real configs. The only exception is a documentation-only repository whose root folder holds no private source or real configs, including ignored files, such as the original blueprint repository. A project that follows Track 1 or Track 2 never qualifies, even if it copied this file.
+7. **Never publish the root itself**: only the `CLEAN` and `ARCH` subfolders are linked to GitHub, each to its own repository, because the root also holds private source, real configs, or private working material. The only exception is a documentation-only repository whose root folder holds no private source or real configs, including ignored files, such as the original blueprint repository. A project that follows any track never qualifies, even if it copied this file.
