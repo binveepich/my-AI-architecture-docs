@@ -16,7 +16,7 @@ flowchart LR
 
 Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and temporary files never leave it. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The diagram shows the default local review route.
 
-1. **GitHub Issue**: Create a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`) as soon as the user asks to record an idea, bug, or request. Confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`) before posting; no review is needed. Then [agree the plan](#agreed-plan-and-two-views) with the user and post it to the Issue.
+1. **GitHub Issue**: Create a 3-part Issue (`Description`, `Expected Outcome`, `Verification Checklist`) as soon as the user asks to record an idea, bug, or request. Confirm `0` secret hits and no private details or exploitable vulnerability (see `AGENTS.md`) before posting; no review is needed. Then settle the [agreed plan](#agreed-plan-and-two-views).
 2. **DEV + Test**: Apply all code changes and unit tests inside `<DEV_DIR>/`. Use clear, consistent naming and Conventional Commits.
 3. **Secret Scan (`0 hits`)**: Scan every modified/added file and apply `TRANSFORMS` (replace real domains/IDs with neutral placeholders).
 4. **CLEAN Branch + Test + Review + PR**: Branch off `main`, export clean files from `DEV`, run the full test suite, and commit locally on the work branch (`fix/...` or `feat/...`). Scan the full branch diff and every commit to be pushed, including its message (`0 hits`). Put that commit on the [review branch](#review-branch) and have it reviewed against the criteria below. On the default local route, push the work branch and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). Never push directly to `main`.
@@ -31,17 +31,19 @@ Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and tempor
 `review/<issue>-<slug>` is a local branch in `<CLEAN_DIR>` that marks the commit under review. Work continues on the work branch; the review branch does not move during a review round.
 
 1. **Create it** after the commit passes the tests and the secret scan: `git branch review/<issue>-<slug> <work-branch>`.
-2. **Review it**: the Reviewer reads this branch against `main`. On the GitHub route the Reviewer reads the draft PR, whose head must be the same commit.
+2. **Review it**: the Reviewer reads `git diff main...review/<issue>-<slug>` (three dots, so newer changes on `main` do not appear). To run the code, use a separate copy in `_tmp/` with a detached checkout, because Git cannot move a branch that is checked out in a worktree. On the GitHub route the Reviewer reads the draft PR, whose head must be the same commit.
 3. **Changes requested**: fix in `<DEV_DIR>`, export, test, commit on the work branch, and scan again. Then move the review branch for the next round: `git branch -f review/<issue>-<slug> <work-branch>`.
 4. **Approved**: check that the work branch and the review branch are on the same commit, which is the one in the review result. A newer commit needs a new round.
 
-Never push a review branch. Delete it after the merge.
+Never push a review branch. After the merge, confirm that the PR is merged and its head was the approved commit, then delete the work branch and the review branch. After a squash or rebase merge, `git branch -d` refuses; use `git branch -D` once that is confirmed.
 
 ---
 
 ## Agreed Plan and Two Views
 
-1. **Agreed plan**: after the Issue is posted, discuss it with the user. When they confirm the plan, post it to the Issue, following the *Check the Issue before posting* rule in [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). The Reviewer judges the change against the Issue and this plan.
+1. **Agreed plan**: the Reviewer judges the change against the Issue and this plan.
+   - **Clear request** ("do this", "fix this"): the posted Issue is the plan. Do not stop for another confirmation unless something is unclear.
+   - **Discussed first**: when asking the user to confirm the plan, say that it will be posted to the Issue. Post it once they agree, following the *Check the Issue before posting* rule in [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-both-tracks). If they do not want it posted, keep it local and give it to the Reviewer with the diff.
 2. **The review**: another AI or a person reviews on its own judgment, writes the final result, and that result goes on the PR. What the user tells the Reviewer about their wishes counts too; the result states any new decision.
 3. **The Coordinator reviews too**: while the Reviewer works, the Coordinator re-reads the full diff and forms its own findings. When the user discusses the review with it, it gives its own judgment: it checks each finding against the files, agrees or disagrees with reasons, and does not simply repeat the Reviewer or agree with the user. Its view is not an approval and never replaces the Reviewer's.
 
