@@ -1,6 +1,8 @@
 # CLAUDE.md — Mandatory Rules for All Tracks
 
-This file is automatically loaded by Claude Code when opening the repository.
+This file is automatically loaded by Claude Code when opening the repository. The next line makes it load `AGENTS.md` too; keep it on its own line, outside code formatting.
+
+@AGENTS.md
 
 Follow [`AGENTS.md`](./AGENTS.md), use [`WORK-CASES.md`](./WORK-CASES.md) for the project settings and common situations, and load the track matching the project goal:
 - **Track 1 (`OPEN-SOURCE`)**: [`01-open-source-flow/SKILL.md`](./01-open-source-flow/SKILL.md)

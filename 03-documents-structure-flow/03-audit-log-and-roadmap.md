@@ -20,7 +20,7 @@
 ## 4. Editions (Optional)
 | Tag | Date | What Changed | SHA-256 | Safety Scan |
 |---|---|---|---|---|
-| `b<N>` | `<YYYY-MM-DD>` | `<summary>` | `<sha256>` | `0 hits` |
+| `b<N>` | `<YYYY-MM-DD>` | `<summary>` | `<sha256>` | `<tool or command>: 0 hits` |
 
 ## 5. Publishing Decisions
 What the user allowed or refused to publish from private material. Describe it without names or details.
