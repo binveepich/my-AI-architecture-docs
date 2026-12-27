@@ -7,7 +7,7 @@ Ask for a missing value only when the current task needs it, then record the ans
 
 | Setting | Value |
 |---|---|
-| Project shape (section 2) | `<open source / private / private with ARCH / documentation only / based on another project>` |
+| Project shape (section 2) | `<open source / private / private with ARCH / documents structure / documentation only / based on another project>` |
 | Repositories and visibility | `<name: public or private>` |
 | Coordinator | `<the AI that opens this folder, unless the user says otherwise>` |
 | Tester / Reviewer | `<chosen by the user for each task>` |
@@ -17,7 +17,7 @@ Ask for a missing value only when the current task needs it, then record the ans
 | Language of the repository / of replies to the user | `<English / the language the user writes in>` |
 | Rules changed for this project | `<rule, agreed change, date>` |
 
-Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH`, the independent review, the user's control of access and merges, or the Single Workspace Root. A review waiver covers one change only and is never a setting.
+Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH` and for a Track 3 `CLEAN`, the independent review, the user's control of access and merges, or the Single Workspace Root. A review waiver covers one change only and is never a setting.
 
 ## 2. Which Shape Is This Project?
 
@@ -26,7 +26,8 @@ Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH`, the indepe
 | **Open source** | `DEV → CLEAN → release` | Track 1 |
 | **Private software** | `DEV → CLEAN → release`, with a private `CLEAN` repository | Track 2, Stage 1 only. Do not create `ARCH` or suggest it repeatedly. |
 | **Private software with a readable design** | `DEV → CLEAN → stable release → ARCH` | Track 2, both stages |
-| **Documentation only** | Issue `→` local branch `→` review `→` PR | `AGENTS.md`. The Reviewer checks that the change matches the Issue, is correct, clear, and consistent with the other documents, has working links, and contains no secrets. |
+| **Documents structure** (open knowledge) | `DEV → CLEAN`; `DEV` keeps drafts, sources, comparisons, and backups | Track 3. For a project whose product is documents and that has material to keep and cross-check. |
+| **Documentation only** (a few pages, nothing private to keep) | Issue `→` local branch `→` review `→` PR | `AGENTS.md`. The Reviewer checks that the change matches the Issue, is correct, clear, and consistent with the other documents, has working links, and contains no secrets. |
 | **Based on another project** | One of the shapes above | Also keep the original credits and license terms. Ask the user before sending anything to the original project, and follow its contribution rules. |
 
 If the shape is not clear from the files and settings, ask once.
@@ -45,6 +46,9 @@ If the shape is not clear from the files and settings, ask once.
 | **A review comes back** | Check each finding against the files. Fix what is right, explain with evidence what is not, then ask for a new round. | After three rounds without approval |
 | **Continuing earlier work, or taking over from another AI** | Read section 1, `git status`, recent commits, open Issues and PRs, and the `03-` log or, in a documentation-only project, `_tmp/handover.md` if it exists. Say what is done and what is left, then continue. | If someone else's unfinished changes would be overwritten |
 | **Handing over to another AI** | Update the Issue or PR with what is done, what is left, what was tested, and what is uncertain. Nothing important may exist only in the chat: whatever must not be visible on GitHub goes in the local `03-` log instead. A documentation-only project has no such log: use `_tmp/handover.md`, after making sure that `.gitignore` lists `_tmp/`. Never record secrets in any of them. | If it is unclear where a detail may be written |
+| **"Here is a source / some old notes"** (Track 3) | First check whether it holds private material about real people, as the track's `01-` document defines it. If so, put it in `<DEV_DIR>/private/`, update the block list, and publish from it only what the user approves. Otherwise keep the original in `<DEV_DIR>/sources/`, add it to the Source Register, compare it with the current pages, and say what is new or different. | If it may be private, or before changing published pages because of it |
+| **"I want to publish this private note / story"** (Track 3) | Show exactly what would become public, suggest what to leave out, mention once if someone could be recognized, then do what the user decides and record it in the `03-` log. | Until the user has seen the text and decided |
+| **"Compare with / go back to the old version"** (Track 3) | Show what differs from the backup. Back up the current version, then bring back only the parts the user picks. | Before restoring anything |
 | **"Release"** | Release from the merged `CLEAN` `main`, following the track. | Before publishing, if the user has not asked for it |
 | **"Update the host"** | Back up, update, check that it runs, and be ready to go back. Keep the host's `config/` and `data/`. | Before the first change, with the exact path |
 | **"Update ARCH"** | Track 2, Stage 2, from the release the user picked. | At the merge |
