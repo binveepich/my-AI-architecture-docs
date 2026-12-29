@@ -67,9 +67,11 @@ Run it before **every** post on GitHub: an Issue, comment, commit, branch, PR, r
 | Secrets and access | keys, passwords, tokens, real configs, share links |
 | Infrastructure | internal hosts, IPs, private domains, server layout, computer and user names, local paths |
 | People | real names, email addresses, accounts, customers, and private conversations, unless that person's public credit is intended |
-| Plans and business | unannounced features, prices, deals, internal reasons, disagreements |
-| Other work | names or details of private projects and repositories, `<DEV_DIR>` content, notes from the `03-` log |
+| Plans and business | unannounced features, prices, deals, confidential business reasons, private disagreements |
+| Other work | names or details of private projects and repositories, `<DEV_DIR>` content that is not part of the reviewed layer, notes from the `03-` log |
 | Weaknesses | an exploitable vulnerability that is not fixed yet |
+
+The technical reason for a layer is not internal: it belongs in the post, so that visitors understand the step.
 
 **Where it hides**: code comments, test data, example configs, logs and error messages, screenshots, file metadata, branch and file names, commit messages, the author name and email of a commit, and generated files.
 
@@ -77,11 +79,11 @@ Run it before **every** post on GitHub: an Issue, comment, commit, branch, PR, r
 1. Write the post from what a visitor needs. Do not copy it from the chat, a log, or internal notes and then remove parts.
 2. Read the exact final text, images, and attachments as a stranger would. Ask what someone could learn from it, also in combination with earlier posts.
 3. Keep the message true: leave an internal detail out or describe it in general terms, and never replace it with something false. If the post makes no sense without it, ask the user before posting.
-4. Before the first commit, show the user the author name and email that Git would publish, and suggest GitHub's no-reply address if the email should stay private.
+4. Before the first commit, show the user the author name and email that Git would publish, and suggest GitHub's no-reply address if the email should stay private. Merges made on GitHub use the account's own setting, so also suggest turning on "Keep my email addresses private" there before the first merge.
 5. If anything is in doubt, do not post. Show the user the exact passage in the chat and follow their decision.
 6. Report the result with each layer: what was checked, and the number of open doubts (`0` before pushing). Never describe on GitHub what was left out.
 
-A Reviewer who finds internal information tells the user or the Coordinator directly. A public result says only "one finding needs to be discussed privately", without its location or nature.
+A Reviewer who finds internal information tells the user or the Coordinator directly and posts nothing that hints at it. If the content is already on GitHub, follow [If Something Leaks](#if-something-leaks), hold the public review result, and keep the verdict `PENDING` until the user decides. Later review summaries leave that finding out too.
 
 ## If Something Leaks
 
