@@ -7,11 +7,12 @@ Ask for a missing value only when the current task needs it, then record the ans
 
 | Setting | Value |
 |---|---|
-| Project shape (section 2) | `<open source / private / private with ARCH / documents structure / documentation only / based on another project>` |
+| Project shape (section 2) | `<open source / private / private with ARCH / documents structure / stacked private / stacked public / documentation only / based on another project>` |
 | Repositories and visibility | `<name: public or private>` |
 | Coordinator | `<the AI that opens this folder, unless the user says otherwise>` |
 | Tester / Reviewer | `<chosen by the user for each task>` |
 | Review route, per repository | `<local before the PR (default) / on GitHub, with the Reviewer's account label>` |
+| Open layers at once (Tracks 4 and 5) | `<1 (default) / 2 / 3; only the user raises it>` |
 | Share discussions on GitHub | `<on / off (default); ask once per project>` |
 | How to run and test | `<command names or the document that explains them>` |
 | Secret scan tool | `<tool and version, or the search command without private patterns>` |
@@ -28,6 +29,8 @@ Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH` and for a T
 | **Private software** | `DEV → CLEAN → release`, with a private `CLEAN` repository | Track 2, Stage 1 only. Do not create `ARCH` or suggest it repeatedly. |
 | **Private software with a readable design** | `DEV → CLEAN → stable release → ARCH` | Track 2, both stages |
 | **Documents structure** (open knowledge) | `DEV → CLEAN`; `DEV` keeps drafts, sources, comparisons, and backups | Track 3. For a project whose product is documents and that has material to keep and cross-check. |
+| **Stacked private** (open-source code) | Stack plan `→` one reviewed layer at a time, in a private repository | Track 4. Choose it when the user wants the project built step by step on GitHub instead of exported from `DEV`. |
+| **Stacked public** (open-source code) | Stack plan `→` one reviewed layer at a time, in a public repository | Track 5. The same process, with a check for internal and confidential information before anything is posted. |
 | **Documentation only** (a few pages, nothing private to keep) | Issue `→` local branch `→` review `→` PR | `AGENTS.md`. The Reviewer checks that the change matches the Issue, is correct, clear, and consistent with the other documents, has working links, and contains no secrets. |
 | **Based on another project** | One of the shapes above | Also keep the original credits and license terms. Ask the user before sending anything to the original project, and follow its contribution rules. |
 
@@ -50,7 +53,8 @@ If the shape is not clear from the files and settings, ask once.
 | **"Here is a source / some old notes"** (Track 3) | First check whether it holds private material about real people, as the track's `01-` document defines it. If so, put it in `<DEV_DIR>/private/`, update the block list, and publish from it only what the user approves. Otherwise keep the original in `<DEV_DIR>/sources/`, add it to the Source Register, compare it with the current pages, and say what is new or different. | If it may be private, or before changing published pages because of it |
 | **"I want to publish this private note / story"** (Track 3) | Show exactly what would become public, suggest what to leave out, mention once if someone could be recognized, then do what the user decides and record it in the `03-` log. | Until the user has seen the text and decided |
 | **"Compare with / go back to the old version"** (Track 3) | Show what differs from the backup. Back up the current version, then bring back only the parts the user picks. | Before restoring anything |
-| **Someone outside the project opens a PR** | Follow [Pull Requests from Other People](./AGENTS.md#pull-requests-from-other-people): read it before running it, have it reviewed, and bring the merged change back into `<DEV_DIR>` if the project has one. | Before spending work on it, and at the merge |
+| **Someone outside the project opens a PR** | Follow [Pull Requests from Other People](./AGENTS.md#pull-requests-from-other-people): read it before running it, have it reviewed, and bring the merged change back into `<DEV_DIR>` if the project has one (not in Tracks 4 and 5). | Before spending work on it, and at the merge |
+| **"Build this step by step", "put this finished project on GitHub"** (Tracks 4 and 5) | Propose a stack plan, then bring the project in one working layer at a time. Never upload it at once. | Before creating a repository, before the first commit, and at the merge of each layer |
 | **"Release"** | Release from the merged `CLEAN` `main`, following the track. | Before publishing, if the user has not asked for it |
 | **"Update the host"** | Use a release the user picked, never `<DEV_DIR>`. Back up, update, check that it runs, and be ready to go back. Keep the host's `config/` and `data/`. | Before the first change, with the exact path |
 | **"Update ARCH"** | Track 2, Stage 2, from the release the user picked. | At the merge |

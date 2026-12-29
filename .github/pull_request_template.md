@@ -1,5 +1,5 @@
 ## Summary
-- **Applicable track**: `[ ] Track 1: OPEN-SOURCE` | `[ ] Track 2: CLEAN` | `[ ] Track 2: ARCH` | `[ ] Track 3: DOCUMENTS-STRUCTURE` | `[ ] No track: documentation only`
+- **Applicable track**: `[ ] Track 1: OPEN-SOURCE` | `[ ] Track 2: CLEAN` | `[ ] Track 2: ARCH` | `[ ] Track 3: DOCUMENTS-STRUCTURE` | `[ ] Track 4: STACKED-PRIVATE` | `[ ] Track 5: STACKED-PUBLIC` | `[ ] No track: documentation only`
 - Brief description of what changed and why.
 - Key design notes or boundary considerations for reviewers.
 
@@ -12,6 +12,8 @@
 - [ ] **If Track 2 `ARCH`**: `0` code files, `0` hidden execution surfaces (no `!script`, no dynamic PlantUML preprocessor, no `org-babel`/`Typst`/`MDX`, no `package.json`/emitters), `0` operational launch instructions
 - [ ] **If Track 2 `ARCH`**: Tree mirrors that release with no added number prefixes, each folder `README.md` explains how the folder works, and the Readability Check passes
 - [ ] **If Track 3**: Important statements have a real source or are marked as common belief or the author's view; `0` private material about real people that the user has not approved (block-list scan and full read-through); `0` works copied without the right to publish them, drafts, backups, or code files
+- [ ] **If Track 4 or 5**: Layer `<N>` of the stack plan in `<#issue, or single layer>`, on top of `<main or PR #number>`; it has one purpose, is small enough to review carefully (or the reason is stated above), and `main` works after the merge
+- [ ] **If Track 5**: Understandable without private context, nothing depends on a later cleanup, and the Public Information Check passed on the code, commits, names, images, and this text
 - [ ] **If documentation only**: Correct, clear, consistent with the other documents, and all links work
 - Changed files:
   - `path/to/file`
