@@ -29,6 +29,7 @@
 - **Findings resolved**: `<none | summary>`
 - [ ] The Reviewer is not the Coordinator and started without the Coordinator's conversation
 - [ ] The PR head is the reviewed commit; any later commit was reviewed again before it was pushed or, on the GitHub review route, before the merge
+- [ ] The review result is submitted on this PR as a GitHub review (for example with `gh pr review --comment`), not only written here; tick after submitting, or mark `N/A` if the review was waived
 
 ## Closing Issue
 Closes #<issue_number>
