@@ -38,10 +38,11 @@ One Issue with a short goal and a checklist of layers in order, one line each. S
 - **When to split**: more than about 400 changed lines, not counting generated files, is a sign to split. If a layer stays larger, the PR says why.
 - **When not to split**: pieces that mean nothing alone belong together.
 - **When the plan changes**: update the Issue and say why. Detail the next layers; later ones may stay rough.
+- **When it is finished**: after the last layer is merged, close the stack plan Issue. A later large change gets a new plan.
 
 ## Bringing In an Existing Project
 
-1. Keep the existing code in `<DEV_DIR>` and split it into layers that each work. Copy only the current layer into `<CLEAN_DIR>`, with private values replaced by neutral placeholders.
+1. Keep the existing code in `<DEV_DIR>` and split it into layers that each work. Copy only the current layer into `<CLEAN_DIR>`, with private values replaced by neutral placeholders. For anything already merged, `main` is the source of truth: combine the new layer with the current `CLEAN` files, and never copy an older `DEV` file over them.
 2. Say in the stack plan that the code already existed. Do not present old work as newly written.
 3. If a part cannot be split without breaking, explain why and let the user decide. It still needs its Issue, review, and PR.
 4. If the repository already has a history, leave it as it is and start with the next change.
