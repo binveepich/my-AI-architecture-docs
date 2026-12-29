@@ -1,0 +1,87 @@
+# 02. Stacked Workflow (`STACKED-PRIVATE`)
+
+```mermaid
+flowchart LR
+    A["1. Stack Plan (first Issue)"] --> B["2. Layer Issue + Branch"]
+    B --> C["3. Build + Test"]
+    C --> D["4. Secret Scan + Local Commit"]
+    D --> R{"5. Independent Review"}
+    R -->|Changes requested| C
+    R -->|Approved| P["6. Push + PR"]
+    P --> M["7. User Approval & Merge"]
+    M -->|Next layer| B
+    M --> G["8. Release b(N) (on request)"]
+```
+
+Every step runs inside `<WORKSPACE_ROOT>`. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). The diagram shows the default local review route.
+
+1. **Stack Plan**: post the plan described below as an Issue, after confirming `0` secret hits. A new repository starts with it; a new system or large change in an existing repository gets its own. A change that fits in one layer goes straight to step 2.
+2. **Layer Issue + Branch**: when work on a layer starts, open its 3-part Issue and link the stack plan. Branch off the updated `main` (`feat/...`, `fix/...`).
+3. **Build + Test**: write only this layer in `<CLEAN_DIR>`, with its tests and documentation. Run the full test suite on exactly this state.
+4. **Secret Scan + Local Commit**: use Conventional Commits; a layer may have several commits. Run `git status --ignored` to make sure `.gitignore` hides no file the project needs. Scan the full branch diff and every commit to be pushed, including its message (`0 hits`), and report it as [`AGENTS.md`](../AGENTS.md#secret-scan-all-tracks) requires.
+5. **Independent Review**: the Reviewer judges the commit against the criteria below. Fix findings and repeat.
+6. **Push + PR**: on the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). The PR says which layer it is and what comes next.
+7. **User Approval & Merge**: confirm that the PR head is the approved commit, then merge only when the user approves. Confirm that the layer's Issue is closed, tick the layer in the stack plan, update `main`, and delete the merged branch. Then return to step 2.
+8. **Release `b<N>` (on request)**: release only from a merged `main` that works. Bump `+1/+2/+3` by scope and complexity, archive `CLEAN` `HEAD` into `.zip`, scan inside it (`0 hits`), and record its SHA-256.
+
+An urgent fix does not wait for the stack: it is its own layer, branched from `main`, with the usual Issue, review, and PR.
+
+**Host Sync (Optional)**: run only upon explicit request, and only from a release that the user picked. Confirm the exact host path and the backup location first if either is outside `<WORKSPACE_ROOT>`. Back up the current version with its `config/` and `data/`, and never put that backup in a repository. Copy the release files without overwriting `config/` or `data/`, restart gracefully, and check that it runs. If it does not, put the previous program files back, and ask the user before restoring `config/` or `data/`.
+
+---
+
+## The Stack Plan
+
+One Issue with a short goal and a checklist of layers in order, one line each. Start with the smallest base that works, then the core, then one feature at a time.
+
+- **What one layer is**: one purpose, small enough to read carefully in one sitting, and `main` works after its merge.
+- **When to split**: more than about 400 changed lines, not counting generated files, is a sign to split. If a layer stays larger, the PR says why.
+- **When not to split**: pieces that mean nothing alone belong together.
+- **When the plan changes**: update the Issue and say why. Detail the next layers; later ones may stay rough.
+
+## Bringing In an Existing Project
+
+1. Keep the existing code in `<DEV_DIR>` and split it into layers that each work. Copy only the current layer into `<CLEAN_DIR>`, with private values replaced by neutral placeholders.
+2. Say in the stack plan that the code already existed. Do not present old work as newly written.
+3. If a part cannot be split without breaking, explain why and let the user decide. It still needs its Issue, review, and PR.
+4. If the repository already has a history, leave it as it is and start with the next change.
+
+## Several Open Layers
+
+The default is one. If waiting blocks the work, the user may allow two or at most three; record the limit in `WORK-CASES.md`.
+
+1. **Branch** from the layer below. For this layer, read `main` as "the branch of the layer below" wherever a rule names the base of a branch, diff, or PR.
+2. **Push** (local route) only after this layer and every layer below it are `APPROVED`. The PR text names the PR below it.
+3. **Merge from the bottom up** with a **merge commit**, each with the user's approval. Before deleting the merged branch, set the base of the next PR to `main` and check that its head commit and diff are unchanged; if so, its approval still holds. Never merge a PR into another layer's branch.
+4. **If a lower layer changes**, merge it into each layer above and test again. Those layers have new commits, so each needs a new approval. A squash or rebase merge below has the same effect, because the layers above must be rebuilt.
+
+## Becoming Public
+
+Changing the visibility exposes everything at once: all commits and branches, Issues, PRs, comments, and releases. Never do it as a side effect of another task.
+
+1. Scan the whole history and all of that text for secrets, and read it as a stranger would, looking for internal details, names, and other private projects.
+2. Report what was found and what could not be checked, directly to the user. A later commit does not hide an old one; a leaked secret must be revoked or replaced.
+3. If the history is not fit to publish, recommend keeping this repository private and starting a new public one with Track 5.
+4. Only the user decides and changes the visibility. If the repository becomes public, switch the project to Track 5 and record it in `WORK-CASES.md`.
+
+---
+
+## Mandatory Review Criteria
+
+The Reviewer also receives the stack plan and returns `APPROVED` only if every applicable item holds. A part that the plan leaves for a later layer is not a finding; a broken or misleading state in between is.
+
+**The layer**
+1. **One purpose**: the changes match the layer's Issue and its place in the plan, with no unrelated files.
+2. **Works alone**: `main` runs after this merge without waiting for a later layer.
+3. **Reviewable**: the size allows a careful review, or the reason for a larger one is stated and convincing.
+
+**The code**
+1. **Tests**: evidence shows the full suite was run and passed on this state; skipped or missing tests are stated.
+2. **Zero-Secret**: `0` hits in the full branch diff and in every commit to be pushed, including names, fixtures, and `*.example` files. No real configs or `data/`.
+3. **Correct and safe**: it does what the Issue describes, including failure paths, with no new security weakness, data loss, or undocumented breaking change.
+4. **Quality**: readable, and no more complex than this layer needs.
+5. **Clarity**: the Issue, PR, and documentation describe what actually changed, and say honestly when code already existed.
+
+**The private repository**
+1. **Confidentiality**: internal details stay inside this repository; nothing points a reader to other private projects or systems.
+2. **Handover**: someone who is given access later can understand the layer from its Issue and PR, without the chat.

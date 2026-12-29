@@ -1,17 +1,18 @@
 ---
 name: Task / Spec / Bug
-about: Standard 3-part Issue template for Track 1 (OPEN-SOURCE), Track 2 (PURE-ARCHITECTURE), Track 3 (DOCUMENTS-STRUCTURE), and documentation-only projects
+about: Standard 3-part Issue template for Track 1 (OPEN-SOURCE), Track 2 (PURE-ARCHITECTURE), Track 3 (DOCUMENTS-STRUCTURE), Track 4 (STACKED-PRIVATE), Track 5 (STACKED-PUBLIC), and documentation-only projects
 title: "[docs/fix/feat] "
 labels: []
 assignees: []
 ---
 
 ## Description
-- **Applicable track**: `[ ] Track 1: OPEN-SOURCE (DEV -> CLEAN)` | `[ ] Track 2: CLEAN (DEV -> CLEAN)` | `[ ] Track 2: ARCH (CLEAN release -> ARCH)` | `[ ] Track 3: DOCUMENTS-STRUCTURE (DEV -> CLEAN)` | `[ ] No track: documentation only`
+- **Applicable track**: `[ ] Track 1: OPEN-SOURCE (DEV -> CLEAN)` | `[ ] Track 2: CLEAN (DEV -> CLEAN)` | `[ ] Track 2: ARCH (CLEAN release -> ARCH)` | `[ ] Track 3: DOCUMENTS-STRUCTURE (DEV -> CLEAN)` | `[ ] Track 4: STACKED-PRIVATE` | `[ ] Track 5: STACKED-PUBLIC` | `[ ] No track: documentation only`
 - Observed bug, feature need, or architecture specification change:
 - Root cause / design context:
 - Affected scope (docs / modules / contracts):
 - For Track 2 `ARCH`, the picked `CLEAN` release:
+- For Tracks 4 and 5, the ordered layers (stack plan) or a link to the stack plan (one layer):
 
 ## Expected Outcome
 - Desired behavior or finalized specification after completion:
@@ -25,5 +26,6 @@ assignees: []
 - [ ] **If Track 2 `ARCH`**: Written from the stable `CLEAN` release picked by the user, which the root `README.md` names
 - [ ] **If Track 2 `ARCH`**: Passes the **3-NO** gate (`0` code/script/binary files, `0` hidden execution surfaces, `0` operational runbooks or secrets)
 - [ ] **If Track 3**: Backed up before any large change, cross-checked against real sources, free of copied works and `DEV` material, and `0` private material about real people that the user has not approved
+- [ ] **If Track 4 or 5**: One small layer with one purpose, tested, and `main` works after the merge; a stack plan instead lists layers that each have their own Issue and PR
 - [ ] **If documentation only**: Correct, clear, consistent with the other documents, and all links work
 - [ ] Updated the corresponding `03-audit-log-and-roadmap.md` (if significant, and if the project has one)

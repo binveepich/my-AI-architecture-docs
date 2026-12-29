@@ -8,6 +8,8 @@ Read [`WORK-CASES.md`](./WORK-CASES.md) first: it holds the project settings, he
 - **Track 1 (`OPEN-SOURCE`)**: read [`01-open-source-flow/SKILL.md`](./01-open-source-flow/SKILL.md) and the `01-`, `02-`, `03-` documents inside `01-open-source-flow/`.
 - **Track 2 (`PURE-ARCHITECTURE`)**: read [`02-pure-architecture-flow/SKILL.md`](./02-pure-architecture-flow/SKILL.md), [`02-pure-architecture-flow/00-allowed-formats-and-guardrails.md`](./02-pure-architecture-flow/00-allowed-formats-and-guardrails.md), and the `01-`, `02-`, `03-` documents inside `02-pure-architecture-flow/`.
 - **Track 3 (`DOCUMENTS-STRUCTURE`)**: read [`03-documents-structure-flow/SKILL.md`](./03-documents-structure-flow/SKILL.md) and the `01-`, `02-`, `03-` documents inside `03-documents-structure-flow/`.
+- **Track 4 (`STACKED-PRIVATE`)**: read [`04-stacked-private-flow/SKILL.md`](./04-stacked-private-flow/SKILL.md) and the `01-`, `02-`, `03-` documents inside `04-stacked-private-flow/`.
+- **Track 5 (`STACKED-PUBLIC`)**: read [`05-stacked-public-flow/SKILL.md`](./05-stacked-public-flow/SKILL.md) and the `01-`, `02-`, `03-` documents inside `05-stacked-public-flow/`.
 
 ## Hard Rules
 1. **Single Workspace Root**: Everything belonging to a project stays inside one folder, `<WORKSPACE_ROOT>`. See the section below.

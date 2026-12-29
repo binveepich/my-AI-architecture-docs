@@ -8,6 +8,8 @@ Follow [`AGENTS.md`](./AGENTS.md), use [`WORK-CASES.md`](./WORK-CASES.md) for th
 - **Track 1 (`OPEN-SOURCE`)**: [`01-open-source-flow/SKILL.md`](./01-open-source-flow/SKILL.md)
 - **Track 2 (`PURE-ARCHITECTURE`)**: [`02-pure-architecture-flow/SKILL.md`](./02-pure-architecture-flow/SKILL.md) + [`02-pure-architecture-flow/00-allowed-formats-and-guardrails.md`](./02-pure-architecture-flow/00-allowed-formats-and-guardrails.md). The order is `DEV → CLEAN → stable release → ARCH`; `CLEAN` and `ARCH` are separate repositories, private by default.
 - **Track 3 (`DOCUMENTS-STRUCTURE`)**: [`03-documents-structure-flow/SKILL.md`](./03-documents-structure-flow/SKILL.md). For projects whose product is documents, not software. Drafts, sources, comparisons, and backups stay in `DEV`; only checked pages reach `CLEAN`. Private material about real people stays in `DEV` unless the user decides to publish it.
+- **Track 4 (`STACKED-PRIVATE`)**: [`04-stacked-private-flow/SKILL.md`](./04-stacked-private-flow/SKILL.md). For software built in a private repository, one small reviewed layer at a time. Never upload the whole project at once.
+- **Track 5 (`STACKED-PUBLIC`)**: [`05-stacked-public-flow/SKILL.md`](./05-stacked-public-flow/SKILL.md). For software built in a public repository, one small reviewed layer at a time. Never upload the whole project at once.
 
 **Single Workspace Root (always applies)**: create, modify, and delete files only inside the one project folder the user opened. Never create a project, clone, worktree, backup, or temporary folder beside it, at the drive root, or anywhere else on the machine. If a step needs an outside path, stop and ask first. Full rule: [`AGENTS.md`](./AGENTS.md#single-workspace-root-all-tracks).
 
