@@ -15,10 +15,10 @@ flowchart LR
 
 Every step runs inside `<WORKSPACE_ROOT>`. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). The diagram shows the default local review route.
 
-1. **Stack Plan**: post the plan described below as an Issue, after confirming `0` secret hits. A new repository starts with it; a new system or large change in an existing repository gets its own. A change that fits in one layer goes straight to step 2.
+1. **Stack Plan**: post the plan described below as an Issue, after confirming `0` secret hits and passing the [Public Information Check](#public-information-check). That check comes before every later post too. A new repository starts with it; a new system or large change in an existing repository gets its own. A change that fits in one layer goes straight to step 2.
 2. **Layer Issue + Branch**: when work on a layer starts, open its 3-part Issue and link the stack plan. Branch off the updated `main` (`feat/...`, `fix/...`).
 3. **Build + Test**: write only this layer in `<CLEAN_DIR>`, with its tests and documentation. Run the full test suite on exactly this state.
-4. **Secret Scan + Local Commit**: use Conventional Commits; a layer may have several commits. Run `git status --ignored` to make sure `.gitignore` hides no file the project needs. Scan the full branch diff and every commit to be pushed, including its message (`0 hits`), and report it as [`AGENTS.md`](../AGENTS.md#secret-scan-all-tracks) requires.
+4. **Secret Scan + Local Commit**: use Conventional Commits; a layer may have several commits. Run `git status --ignored` to make sure `.gitignore` hides no file the project needs. Scan the full branch diff and every commit to be pushed, including its message (`0 hits`), and report it as [`AGENTS.md`](../AGENTS.md#secret-scan-all-tracks) requires. Then run the Public Information Check on the same content, the branch name, and the PR text.
 5. **Independent Review**: the Reviewer judges the commit against the criteria below. Fix findings and repeat.
 6. **Push + PR**: on the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). The PR says which layer it is and what comes next.
 7. **User Approval & Merge**: confirm that the PR head is the approved commit, then merge only when the user approves. Confirm that the layer's Issue is closed, tick the layer in the stack plan, update `main`, and delete the merged branch. Then return to step 2.
@@ -56,6 +56,33 @@ The default is one. If waiting blocks the work, the user may allow two or at mos
 3. **Merge from the bottom up** with a **merge commit**, each with the user's approval. Before deleting the merged branch, set the base of the next PR to `main` and check that its head commit and diff are unchanged; if so, its approval still holds. Never merge a PR into another layer's branch.
 4. **If a lower layer changes**, merge it into each layer above and test again. Those layers have new commits, so each needs a new approval. A squash or rebase merge below has the same effect, because the layers above must be rebuilt.
 
+## Public Information Check
+
+Run it before **every** post on GitHub: an Issue, comment, commit, branch, PR, review result, release, or edit of any of them. The secret scan finds keys and passwords; this check protects what a scanner cannot recognize. Open source means that the code in the layer is public, not everything behind it.
+
+**What stays inside**
+
+| Kind | Examples |
+|---|---|
+| Secrets and access | keys, passwords, tokens, real configs, share links |
+| Infrastructure | internal hosts, IPs, private domains, server layout, computer and user names, local paths |
+| People | real names, email addresses, accounts, customers, and private conversations, unless that person's public credit is intended |
+| Plans and business | unannounced features, prices, deals, internal reasons, disagreements |
+| Other work | names or details of private projects and repositories, `<DEV_DIR>` content, notes from the `03-` log |
+| Weaknesses | an exploitable vulnerability that is not fixed yet |
+
+**Where it hides**: code comments, test data, example configs, logs and error messages, screenshots, file metadata, branch and file names, commit messages, the author name and email of a commit, and generated files.
+
+**How to check**
+1. Write the post from what a visitor needs. Do not copy it from the chat, a log, or internal notes and then remove parts.
+2. Read the exact final text, images, and attachments as a stranger would. Ask what someone could learn from it, also in combination with earlier posts.
+3. Keep the message true: leave an internal detail out or describe it in general terms, and never replace it with something false. If the post makes no sense without it, ask the user before posting.
+4. Before the first commit, show the user the author name and email that Git would publish, and suggest GitHub's no-reply address if the email should stay private.
+5. If anything is in doubt, do not post. Show the user the exact passage in the chat and follow their decision.
+6. Report the result with each layer: what was checked, and the number of open doubts (`0` before pushing). Never describe on GitHub what was left out.
+
+A Reviewer who finds internal information tells the user or the Coordinator directly. A public result says only "one finding needs to be discussed privately", without its location or nature.
+
 ## If Something Leaks
 
 A pushed layer is public, even if it is deleted a minute later. If it exposes a secret or a private detail, stop and tell the user immediately. Do not point to it in an Issue or PR. A secret must be revoked or replaced; act on the history only on the user's decision.
@@ -80,5 +107,6 @@ The Reviewer also receives the stack plan and returns `APPROVED` only if every a
 
 **The public repository**
 1. **Readable by a stranger**: the Issue, PR, and `README.md` make sense without private context, and the `README.md` does not promise what is not there yet.
-2. **Safe to publish now**: this layer contains nothing that depends on a later cleanup, and no exploitable weakness is described or left open.
-3. **Rights**: reused code and assets allow publication and are credited.
+2. **No internal information**: the Reviewer applies the [Public Information Check](#public-information-check) to the diff, every commit and its message, names, images, and the PR text. Any doubt blocks approval until the user decides.
+3. **Safe to publish now**: this layer contains nothing that depends on a later cleanup, and no exploitable weakness is described or left open.
+4. **Rights**: reused code and assets allow publication and are credited.

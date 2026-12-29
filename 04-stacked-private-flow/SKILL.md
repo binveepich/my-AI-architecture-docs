@@ -1,11 +1,11 @@
 ---
 name: stacked-private-flow
-description: Track 4 (STACKED-PRIVATE) builds software in a private GitHub repository layer by layer, from stack plan Issue -> one small layer -> independent review -> PR -> user-approved merge -> next layer.
+description: Track 4 (STACKED-PRIVATE) puts open-source code in a private GitHub repository layer by layer, from stack plan Issue -> one small layer -> independent review -> PR -> user-approved merge -> next layer.
 ---
 
 # Skill: Track 4 — `STACKED-PRIVATE` (`PLAN → LAYER → REVIEW → MERGE → NEXT LAYER`)
 
-Use this track for software that is **built in a private repository, one reviewed layer at a time**. Only the people the user invites can see it, but its history is as complete as a public one: every step has an Issue, a review, and a Pull Request. If the repository is public from the start, use Track 5.
+Use this track to put **open-source code on GitHub in a private repository, one reviewed layer at a time**. Its purpose is the right process: Issue, change, review, Pull Request, merge. Only the people the user invites can see it, but its history is as complete as a public one: every step has an Issue, a review, and a Pull Request. If the repository is public, use Track 5.
 
 ## How It Differs from Tracks 1 to 3
 Tracks 1 to 3 develop in `<DEV_DIR>` and export a checked result to `CLEAN`. Here the repository itself is where the project is built, so there is no full export, and a merged outside contribution does not need to be brought back into `<DEV_DIR>`. The project never arrives in one commit or one large PR; it grows as a **stack of layers**, each on top of the ones before it.
@@ -35,4 +35,4 @@ The full steps and review criteria are in [`02-workflow-and-security-runbook.md`
 2. **Internal details are allowed**: Issues and PRs may record internal reasons and design decisions for the people who can open the repository. Secrets, real IDs, and real configs are still forbidden.
 3. **Access**: only the user invites people. Before someone new is invited, remind the user that they will see the whole history, including Issues and PRs.
 4. **`main` may have no technical protection**: some GitHub plans, including Free, cannot protect a branch in a private repository. The ban on direct pushes applies all the same. If protection is available, suggest it; the user decides.
-5. **Going public is a separate decision**: see [Becoming Public](./02-workflow-and-security-runbook.md#becoming-public).
+5. **It stays private**: this track has no step for making the repository public. Do not suggest or prepare one.

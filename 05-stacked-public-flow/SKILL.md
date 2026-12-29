@@ -1,11 +1,11 @@
 ---
 name: stacked-public-flow
-description: Track 5 (STACKED-PUBLIC) builds software in a public GitHub repository layer by layer, from stack plan Issue -> one small layer -> independent review -> PR -> user-approved merge -> next layer.
+description: Track 5 (STACKED-PUBLIC) puts open-source code in a public GitHub repository layer by layer, from stack plan Issue -> one small layer -> independent review -> PR -> user-approved merge -> next layer.
 ---
 
 # Skill: Track 5 — `STACKED-PUBLIC` (`PLAN → LAYER → REVIEW → MERGE → NEXT LAYER`)
 
-Use this track for software that is **built in public, one reviewed layer at a time**. Visitors can follow how the project grew: why each step was taken, what it changed, and how it was reviewed. If only invited people may see the work, use Track 4.
+Use this track to put **open-source code on GitHub in a public repository, one reviewed layer at a time**. Visitors can follow how the project grew: why each step was taken, what it changed, and how it was reviewed. If only invited people may see the work, use Track 4.
 
 ## How It Differs from Tracks 1 to 3
 Tracks 1 to 3 develop in `<DEV_DIR>` and export a checked result to `CLEAN`. Here the repository itself is where the project is built, so there is no full export, and a merged outside contribution does not need to be brought back into `<DEV_DIR>`. The project never arrives in one commit or one large PR; it grows as a **stack of layers**, each on top of the ones before it.
@@ -33,7 +33,7 @@ The full steps and review criteria are in [`02-workflow-and-security-runbook.md`
 ## Rules for a Public Repository
 1. **Public from the first layer**: anyone can read or copy a layer as soon as it is pushed. Never push something that a later layer is meant to clean up.
 2. **Write for a stranger**: the stack plan, Issues, and PRs explain the purpose of each layer without the chat or private context.
-3. **Keep some things out**: a confidential plan or an exploitable vulnerability never goes into a public Issue or PR. Tell the user instead.
+3. **Keep internal information inside**: before posting anything, not only code, pass the [Public Information Check](./02-workflow-and-security-runbook.md#public-information-check). If it is unclear whether something is internal, do not post it; ask the user.
 4. **Protect `main`**: suggest a branch rule that requires a PR; the user decides. Do not require an approving GitHub review when the user has only one account, because an author cannot approve their own PR.
 5. **License and credits early**: agree on the license with the user before the first layer with real content, and credit reused work in the layer that brings it in.
 6. **Outside contributions** may arrive between layers. Follow [Pull Requests from Other People](../AGENTS.md#pull-requests-from-other-people), and update the stack plan if one changes it.

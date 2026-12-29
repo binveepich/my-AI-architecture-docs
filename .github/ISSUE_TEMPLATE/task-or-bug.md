@@ -27,5 +27,6 @@ assignees: []
 - [ ] **If Track 2 `ARCH`**: Passes the **3-NO** gate (`0` code/script/binary files, `0` hidden execution surfaces, `0` operational runbooks or secrets)
 - [ ] **If Track 3**: Backed up before any large change, cross-checked against real sources, free of copied works and `DEV` material, and `0` private material about real people that the user has not approved
 - [ ] **If Track 4 or 5**: One small layer with one purpose, tested, and `main` works after the merge; a stack plan instead lists layers that each have their own Issue and PR
+- [ ] **If Track 5**: This Issue and every later post pass the Public Information Check (no internal or confidential information)
 - [ ] **If documentation only**: Correct, clear, consistent with the other documents, and all links work
 - [ ] Updated the corresponding `03-audit-log-and-roadmap.md` (if significant, and if the project has one)

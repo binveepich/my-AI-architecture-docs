@@ -56,16 +56,6 @@ The default is one. If waiting blocks the work, the user may allow two or at mos
 3. **Merge from the bottom up** with a **merge commit**, each with the user's approval. Before deleting the merged branch, set the base of the next PR to `main` and check that its head commit and diff are unchanged; if so, its approval still holds. Never merge a PR into another layer's branch.
 4. **If a lower layer changes**, merge it into each layer above and test again. Those layers have new commits, so each needs a new approval. A squash or rebase merge below has the same effect, because the layers above must be rebuilt.
 
-## Becoming Public
-
-Changing the visibility exposes everything at once: all commits and branches, Issues, PRs, comments, and releases. Never do it as a side effect of another task.
-
-1. Scan the whole history and all of that text for secrets, and read it as a stranger would, looking for internal details, names, and other private projects.
-2. Report what was found and what could not be checked, directly to the user. A later commit does not hide an old one; a leaked secret must be revoked or replaced.
-3. If the history is not fit to publish, recommend keeping this repository private and starting a new public one with Track 5.
-4. Only the user decides and changes the visibility. If the repository becomes public, switch the project to Track 5 and record it in `WORK-CASES.md`.
-5. If the `05-stacked-public-flow/` folder is not in the workspace, copy it from the original blueprint first, add its bullet back to the track lists of `AGENTS.md` and `CLAUDE.md`, and, when the same project continues, carry over the filled-in `01-` and `03-` documents.
-
 ---
 
 ## Mandatory Review Criteria
