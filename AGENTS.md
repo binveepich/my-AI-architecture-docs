@@ -39,7 +39,7 @@ This applies to every public repository in any track, and to a private one that 
 |---|---|
 | Secrets and access | keys, passwords, tokens, real configs, share links |
 | Infrastructure | internal hosts, IPs, private domains, server layout, computer and user names, local paths |
-| People | real names, email addresses, accounts, customers, and private conversations, unless that person's public credit is intended or, in Track 3, the user approved publishing it |
+| Private people | names, email addresses, accounts, customers, and private conversations, unless that person's public credit is intended or the user approved publishing it. Cited authors and figures known from history are not private; Track 3 defines the rest in its `01-` document |
 | Plans and business | unannounced features, prices, deals, confidential business reasons, private disagreements |
 | Other work | names or details of private projects and repositories, `<DEV_DIR>` content that is not part of the reviewed change, notes from the `03-` log |
 | Weaknesses | an exploitable vulnerability that is not fixed yet |
@@ -56,7 +56,7 @@ The technical reason for a change is not internal: it belongs in the post, so th
 5. If anything is in doubt, do not post. Show the user the exact passage in the chat and follow their decision.
 6. Report the result with each change: what was checked, and the number of open doubts (`0` before pushing). Never describe on GitHub what was left out.
 
-A Reviewer who finds internal information tells the user or the Coordinator directly and posts nothing that hints at it. If the content is already on GitHub, tell the user immediately, hold the public review result, and keep the verdict `PENDING` until the user decides. Later review summaries leave that finding out too.
+A Reviewer who finds internal information tells the user or the Coordinator directly, for example in its own session, and posts nothing that hints at it. If the content is already on GitHub, tell the user immediately, hold the public review result, and keep the verdict `PENDING` until the user decides. Later review summaries leave that finding out too.
 
 ## Issue, Review, and Merge (All Tracks)
 Ideas reach GitHub quickly as Issues. Changes reach GitHub only after someone other than their author has reviewed them. In Track 2 this applies separately to the `CLEAN` and `ARCH` repositories, each with its own Issues and PRs.

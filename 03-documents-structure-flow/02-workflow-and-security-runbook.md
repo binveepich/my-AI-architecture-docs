@@ -66,7 +66,7 @@ For items 1, 2, and 4, never write the location or nature of a finding in an Iss
 
 A public comment that says where a secret or private text is leads readers straight to it. This section covers passwords, tokens, private links, private material about real people, and, in a public repository, internal information. On the GitHub route, the Coordinator copies it into the PR together with the review criteria, because the Reviewer may not have this file.
 
-1. The Reviewer gives the location to the user or the Coordinator directly, without repeating the text, and never writes it in an Issue, a PR, or a commit message. A Reviewer that can write only on GitHub posts `CHANGES REQUESTED` with "one finding needs to be discussed privately" and says nothing more about that finding; the user then asks it for the location outside GitHub. Other findings are reported as usual.
+1. The Reviewer gives the location to the user or the Coordinator directly, without repeating the text, and never writes it in an Issue, a PR, or a commit message. In a private repository, a Reviewer that can write only on GitHub posts `CHANGES REQUESTED` with "one finding needs to be discussed privately" and says nothing more about that finding; the user then asks it for the location outside GitHub. In a public repository even that sentence is a hint: the Reviewer holds the whole result, tells the user in its own session, and the verdict stays `PENDING` until the user decides. Unless the result is held, other findings are reported as usual.
 2. If the branch is already on GitHub, stop and tell the user immediately. A later commit does not hide the text.
 3. The review result posted on GitHub leaves out the location and the nature of such a finding, even after it is fixed.
 
