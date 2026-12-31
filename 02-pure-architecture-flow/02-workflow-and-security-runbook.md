@@ -59,7 +59,7 @@ If writing the specification reveals a bug in the software, open an Issue in `CL
 
 ## Review Criteria for `CLEAN`
 
-The Reviewer may read the `CLEAN` repository but never `<DEV_DIR>`. `APPROVED` requires every applicable item.
+The Reviewer may read the `CLEAN` repository but never `<DEV_DIR>`. `APPROVED` requires every applicable item. For a layer of a stack, the Reviewer also receives the stack plan: a part planned for a later layer is not a finding, but a broken or misleading state in between is.
 
 1. **Tests**: evidence shows the full suite was run and passed; skipped or missing tests are stated.
 2. **Zero-Secret**: `0` hits in the full branch diff and in every commit to be pushed, including names, fixtures, and `*.example` files.
@@ -72,7 +72,7 @@ The Reviewer may read the `CLEAN` repository but never `<DEV_DIR>`. `APPROVED` r
 
 ## Review Criteria for `ARCH`
 
-The Reviewer reads the `ARCH` diff first, as a newcomer would, and only then may compare it with the picked `CLEAN` release. It never reads `<DEV_DIR>`. `APPROVED` requires every applicable item.
+The Reviewer reads the `ARCH` diff first, as a newcomer would, and only then may compare it with the picked `CLEAN` release. It never reads `<DEV_DIR>`. `APPROVED` requires every applicable item. For a layer of a stack, the Reviewer also receives the stack plan: a part planned for a later layer is not a finding, but a broken or misleading state in between is.
 
 **`3-NO` gate**, across the full branch diff and every commit to be pushed, including its message:
 

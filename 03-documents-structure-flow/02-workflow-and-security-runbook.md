@@ -38,7 +38,7 @@ If a published page turns out to be wrong, open an Issue and correct it openly. 
 
 ## Mandatory Review Criteria
 
-The review answers two questions: **does anything get out that should not**, and **is the structure good**? The Reviewer returns `APPROVED` only if every applicable blocking item holds. Suggestions never hold back approval.
+The review answers two questions: **does anything get out that should not**, and **is the structure good**? The Reviewer returns `APPROVED` only if every applicable blocking item holds. Suggestions never hold back approval. For a layer of a stack, the Reviewer also receives the stack plan: a part planned for a later layer is not a finding, but a broken or misleading state in between is.
 
 **Blocking: nothing leaks**
 

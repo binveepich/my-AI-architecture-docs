@@ -20,7 +20,7 @@ Every step runs inside `<WORKSPACE_ROOT>`; clones, exports, archives, and tempor
 2. **DEV + Test**: Apply all code changes and unit tests inside `<DEV_DIR>/`. Use clear, consistent naming and Conventional Commits.
 3. **Secret Scan (`0 hits`)**: Scan every modified/added file and apply `TRANSFORMS` (replace private domains and real IDs with neutral placeholders). Report the result as [`AGENTS.md`](../AGENTS.md#secret-scan-all-tracks) requires.
 4. **CLEAN Branch + Test + Review + PR**: First make sure `<DEV_DIR>` already contains everything merged into the updated `main`, including [pull requests from other people](../AGENTS.md#pull-requests-from-other-people), so the export does not undo it. Branch off `main`, export clean files from `DEV`, run `git status --ignored` to make sure `.gitignore` hides no file the project needs, run the full test suite, and commit locally on the work branch (`fix/...` or `feat/...`). Scan the full branch diff and every commit to be pushed, including its message (`0 hits`). Put that commit on the [review branch](#review-branch) and have it reviewed against the criteria below. On the default local route, push the work branch and open a PR (`Closes #<issue>`) only after `APPROVED`, then [submit the review result as a GitHub review](../AGENTS.md#submit-the-result-as-a-github-review); on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). Never push directly to `main`.
-5. **User Approval & Merge**: Verify `0` secret hits on the PR diff and that the PR head is the approved commit, and that the PR lists the GitHub review of that commit (or records `WAIVED BY USER`), then merge only when the user approves; pull updated `main` and remove the merged work branch and its review branch.
+5. **User Approval & Merge**: Verify `0` secret hits on the PR diff, that the PR head is the approved commit, and that the PR lists the GitHub review of that commit (or records `WAIVED BY USER`), then merge only when the user approves; pull updated `main` and remove the merged work branch and its review branch.
 6. **Release Packaging (`b<N>`)**: Bump `+1/+2/+3` by scope and complexity; archive clean `HEAD` from `CLEAN` into `.zip`, scan inside the `.zip` (`0 hits`), and record SHA-256.
 7. **Host Sync (Optional)**: Run only upon explicit request, and only from a release `b<N>` that the user picked, never from `<DEV_DIR>`. Confirm the exact host path and the backup location first if either is outside `<WORKSPACE_ROOT>`. Back up the current version with its `config/` and `data/`, and never put that backup in a repository. Copy the release files without overwriting `config/` or `data/`, restart gracefully, check that it runs, and if it does not, put the previous program files back. Ask the user before restoring `config/` or `data/`, because that can discard newer data. Real values that the release replaced with placeholders belong in the host's `config/`.
 
@@ -51,7 +51,7 @@ Never push a review branch. After the merge, confirm that the PR is merged and i
 
 ## Mandatory Review Criteria
 
-The Reviewer returns `APPROVED` only if every applicable item holds.
+The Reviewer returns `APPROVED` only if every applicable item holds. For a layer of a stack, the Reviewer also receives the stack plan: a part planned for a later layer is not a finding, but a broken or misleading state in between is.
 
 **Intent**: the change does what the user asked for in the Issue and the agreed plan; any difference is stated.
 
