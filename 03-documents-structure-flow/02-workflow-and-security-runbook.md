@@ -8,12 +8,12 @@ flowchart LR
     D --> E["Step 5: CLEAN Branch + Local Commit"]
     E --> R{"Independent Review"}
     R -->|Changes requested| B
-    R -->|Approved| P["Push + PR"]
+    R -->|Approved| P["Push + PR + GitHub Review"]
     P --> F["Step 6: User Approval & Merge"]
     F --> G["Step 7: Edition b(N) (on request)"]
 ```
 
-Every step runs inside `<WORKSPACE_ROOT>`. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). The diagram shows the default local review route.
+Every step runs inside `<WORKSPACE_ROOT>`. Issues, reviews, and merges follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). Each round of these steps carries one layer: a large change is split as [Stacked Changes](../AGENTS.md#stacked-changes) defines. For documents, a layer is usually one subject or a few connected pages. The diagram shows the default local review route.
 
 1. **GitHub Issue**: post it in the `CLEAN` repository as soon as the user asks to record an idea, mistake, or missing topic, after confirming `0` secret hits and no unapproved private material.
 2. **Backup + Write in `DEV`**: before rewriting, merging, moving, or deleting existing pages, copy the affected ones to `<DEV_DIR>/backup/<YYYY-MM-DD>-<reason>/` (private material: `<DEV_DIR>/private/backup/`). A new page or a small correction needs no backup. Then write in `<DEV_DIR>/drafts/`.
@@ -28,8 +28,8 @@ Every step runs inside `<WORKSPACE_ROOT>`. Issues, reviews, and merges follow [`
    - drafts, backups, and paths from `DEV`.
 
    Record how the scan was done, as [`AGENTS.md`](../AGENTS.md#secret-scan-all-tracks) requires, the number of hits, and where they are, never the private text. If the block list is missing or out of date while private material exists, update it and scan again. For a hit that the user has not decided on, ask as described in [Private Material Stays in `DEV` by Default](./01-architecture-and-structure.md#private-material-stays-in-dev-by-default).
-5. **`CLEAN` Branch + Review + PR**: First make sure `<DEV_DIR>` already contains everything merged into the updated `main`, including [pull requests from other people](../AGENTS.md#pull-requests-from-other-people), so the export does not undo it. Then branch off `main` (`docs/...`), copy only the finished pages, run `git status --ignored` to make sure `.gitignore` hides no file the project needs, check links and images, and commit locally. Repeat the whole step 4 scan on every commit to be pushed, its message, the branch name, and the PR text, and have the diff reviewed against the criteria below. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). Use the GitHub route only when the user chose it and every page in the diff is certain to be publishable, because it uploads the branch before anyone has reviewed it. If in doubt, review locally. Never push directly to `main`.
-6. **User Approval & Merge**: confirm that the PR head is the approved commit, then merge only when the user approves. Update `main` and remove the merged branch.
+5. **`CLEAN` Branch + Review + PR**: First make sure `<DEV_DIR>` already contains everything merged into the updated `main`, including [pull requests from other people](../AGENTS.md#pull-requests-from-other-people), so the export does not undo it. Then branch off `main` (`docs/...`), copy only the finished pages, run `git status --ignored` to make sure `.gitignore` hides no file the project needs, check links and images, and commit locally. Repeat the whole step 4 scan on every commit to be pushed, its message, the branch name, and the PR text, and have the diff reviewed against the criteria below. On the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`, then [submit the review result as a GitHub review](../AGENTS.md#submit-the-result-as-a-github-review); on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). Use the GitHub route only when the user chose it and every page in the diff is certain to be publishable, because it uploads the branch before anyone has reviewed it. If in doubt, review locally. Never push directly to `main`.
+6. **User Approval & Merge**: confirm that the PR head is the approved commit and that the PR lists the GitHub review of that commit (or records `WAIVED BY USER`), then merge only when the user approves. Update `main` and remove the merged branch.
 7. **Edition `b<N>` (Optional)**: when the user wants a fixed version to share or cite, bump `+1/+2/+3` by how much changed, tag it, package `CLEAN` `HEAD`, scan the package (`0 hits`), and record its SHA-256.
 
 If a published page turns out to be wrong, open an Issue and correct it openly. If it exposes a secret, or a real person without the user's approval, stop all other work and tell the user immediately. A later commit does not hide it: propose making the repository private at once, then removing the content from the history, and act only on the user's decision.
@@ -38,7 +38,7 @@ If a published page turns out to be wrong, open an Issue and correct it openly. 
 
 ## Mandatory Review Criteria
 
-The review answers two questions: **does anything get out that should not**, and **is the structure good**? The Reviewer returns `APPROVED` only if every applicable blocking item holds. Suggestions never hold back approval.
+The review answers two questions: **does anything get out that should not**, and **is the structure good**? The Reviewer returns `APPROVED` only if every applicable blocking item holds. Suggestions never hold back approval. For a layer of a stack, the Reviewer also receives the stack plan: a part planned for a later layer is not a finding, but a broken or misleading state in between is.
 
 **Blocking: nothing leaks**
 
@@ -52,7 +52,7 @@ For items 1 and 2, never write the location or nature of a finding in an Issue, 
 1. **Layout**: pages follow "Organize by Subject" in [`01-architecture-and-structure.md`](./01-architecture-and-structure.md#organize-by-subject), and a reader knows where to start and where to go next.
 2. **Links and images** work.
 3. **Consistency**: terms and claims do not contradict the other pages.
-4. **Scope**: the changes match the Issue, and anything removed is stated.
+4. **Scope**: the changes match the Issue and have one purpose, the size allows a careful review or the PR says why it is larger, and anything removed is stated.
 
 **Blocking: safe to publish**
 1. **Sources**: nothing is invented, and important statements have a real source or are marked as common belief or practice or as the author's view. Where sources disagree, the page says so. The Reviewer checks a sample and says which ones. A source it cannot open is reported as not checked, never as confirmed.
