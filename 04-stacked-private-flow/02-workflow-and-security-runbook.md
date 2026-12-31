@@ -22,11 +22,11 @@ Every step runs inside `<WORKSPACE_ROOT>`. Issues, reviews, and merges follow [`
 5. **Independent Review**: the Reviewer judges the commit against the criteria below. Fix findings and repeat.
 6. **Push + PR**: on the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`, then [submit the review result as a GitHub review](../AGENTS.md#submit-the-result-as-a-github-review); on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). The PR says which layer it is and what comes next.
 7. **User Approval & Merge**: confirm that the PR head is the approved commit and that the PR lists the GitHub review of that commit (or records `WAIVED BY USER`), then merge only when the user approves. Confirm that the layer's Issue is closed, tick the layer in the stack plan, update `main`, and delete the merged branch. Then return to step 2.
-8. **Release `b<N>` (on request)**: release only from a merged `main` that works. Bump `+1/+2/+3` by scope and complexity, archive `CLEAN` `HEAD` into `.zip`, scan inside it (`0 hits`), and record its SHA-256.
+8. **Release `b<N>` (on request)**: release only from a merged `main` that works. Bump `+1/+2/+3` by scope and complexity, archive `CLEAN` `HEAD` into `.zip`, scan inside it (`0 hits`), record its SHA-256, and tag the release. Publish it as a GitHub Release when the user asks for it.
 
 An urgent fix does not wait for the stack: it is its own layer, branched from `main`, with the usual Issue, review, and PR.
 
-**Host Sync (Optional)**: run only upon explicit request, and only from a release that the user picked. Confirm the exact host path and the backup location first if either is outside `<WORKSPACE_ROOT>`. Back up the current version with its `config/` and `data/`, and never put that backup in a repository. Copy the release files without overwriting `config/` or `data/`, restart gracefully, and check that it runs. If it does not, put the previous program files back, and ask the user before restoring `config/` or `data/`.
+**Host Sync (Optional)**: run only upon explicit request, and only from a release that the user picked, never from `<DEV_DIR>`. Confirm the exact host path and the backup location first if either is outside `<WORKSPACE_ROOT>`. Back up the current version with its `config/` and `data/`, and never put that backup in a repository. Copy the release files without overwriting `config/` or `data/`, restart gracefully, and check that it runs. If it does not, put the previous program files back, and ask the user before restoring `config/` or `data/`, because that can discard newer data. Real values that the release replaced with placeholders belong in the host's `config/`.
 
 ---
 
