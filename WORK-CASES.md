@@ -19,7 +19,7 @@ Ask for a missing value only when the current task needs it, then record the ans
 | Language of the repository / of replies to the user | `<English / the language the user writes in>` |
 | Rules changed for this project | `<rule, agreed change, date>` |
 
-Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH` and for a Track 3 `CLEAN`, the independent review, [Stacked Changes](./AGENTS.md#stacked-changes), the user's control of access and merges, or the Single Workspace Root. A review waiver covers one change only and is never a setting.
+Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH` and for a Track 3 `CLEAN`, the independent review, [Stacked Changes](./AGENTS.md#stacked-changes), the [Public Information Check](./AGENTS.md#public-information-check-every-public-repository), the user's control of access and merges, or the Single Workspace Root. A review waiver covers one change only and is never a setting.
 
 ## 2. Which Shape Is This Project?
 

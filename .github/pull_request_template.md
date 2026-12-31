@@ -14,7 +14,8 @@
 - [ ] **If Track 2 `ARCH`**: `0` code files, `0` hidden execution surfaces (no `!script`, no dynamic PlantUML preprocessor, no `org-babel`/`Typst`/`MDX`, no `package.json`/emitters), `0` operational launch instructions
 - [ ] **If Track 2 `ARCH`**: Tree mirrors that release (between two layers, the root `README.md` says which parts do not match it yet) with no added number prefixes, each folder `README.md` explains how the folder works, and the Readability Check passes
 - [ ] **If Track 3**: Important statements have a real source or are marked as common belief or the author's view; `0` private material about real people that the user has not approved (block-list scan and full read-through); `0` works copied without the right to publish them, drafts, backups, or code files
-- [ ] **If Track 5**: Understandable without private context, nothing depends on a later cleanup, and the Public Information Check passed on the code, commits, names, images, and this text
+- [ ] **If the repository is public**: The Public Information Check passed on the files, commits, author name and email, branch name, images, and this text
+- [ ] **If Track 5**: Understandable without private context, and nothing depends on a later cleanup
 - [ ] **If documentation only**: Correct, clear, consistent with the other documents, and all links work
 - Changed files:
   - `path/to/file`
