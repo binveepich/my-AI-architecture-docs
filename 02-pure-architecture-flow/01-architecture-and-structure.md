@@ -29,7 +29,7 @@
 
 ## Visibility and Access
 
-1. **Both repositories are private by default.** `ARCH` becomes public only when the user decides it for that project. Once public, assume it has been copied: making it private again does not recall those copies.
+1. **Both repositories are private by default.** `ARCH` becomes public only when the user decides it for that project, after the check in [Before a Repository Becomes Public](../AGENTS.md#before-a-repository-becomes-public), because its whole history, Issues, and PRs become public with it. Once public, assume it has been copied: making it private again does not recall those copies.
 2. **Access is granted per repository.** Access to `ARCH` never implies access to `CLEAN`. Only the user decides who is invited, with which role, and who is removed.
 3. **Choose the account type before inviting readers.** On a personal GitHub account, every collaborator on a private repository can also write. Read-only access needs a repository owned by a GitHub organization. There, set the organization's base permission to `No permission` and invite each reader to the `ARCH` repository only, as an outside collaborator, so that they cannot open `CLEAN`.
 4. **Create both as new repositories, not as forks of a public one.** A fork of a public repository cannot be made private.
