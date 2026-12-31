@@ -13,7 +13,7 @@ Read [`WORK-CASES.md`](./WORK-CASES.md) first: it holds the project settings, he
 
 ## Hard Rules
 1. **Single Workspace Root**: Everything belonging to a project stays inside one folder, `<WORKSPACE_ROOT>`. See the section below.
-2. **Zero-Secret**: Never read, print, or commit tokens, API keys, passwords, real IDs, internal IPs, or private domains and links, such as the user's own servers, internal hosts, customer systems, and share links. Public addresses that anyone can look up, such as official documentation, licenses, packages, public APIs, and cited sources, are allowed in every track, and so are public identifiers such as an ISBN or DOI. An `ARCH` repository still holds no live service endpoint. If it is unclear whether an address is public, ask. A scan result needs evidence: see [Secret Scan](#secret-scan-all-tracks). Private material about real people in a Track 3 project stays in `<DEV_DIR>` unless the user decides to publish it: an AI never publishes it on its own, asks when unsure, and then follows the user's decision.
+2. **Zero-Secret**: Never read, print, or commit tokens, API keys, passwords, real IDs, internal IPs, or private domains and links, such as the user's own servers, internal hosts, customer systems, and share links. Public addresses that anyone can look up, such as official documentation, licenses, packages, public APIs, and cited sources, are allowed in every track, and so are public identifiers such as an ISBN or DOI. An `ARCH` repository still holds no live service endpoint. If it is unclear whether an address is public, ask. A scan result needs evidence: see [Secret Scan](#secret-scan-all-tracks). A public repository also needs the [Public Information Check](#public-information-check-every-public-repository). Private material about real people in a Track 3 project stays in `<DEV_DIR>` unless the user decides to publish it: an AI never publishes it on its own, asks when unsure, and then follows the user's decision.
 3. **Zero-Executable-Code (only the `ARCH` repository of Track 2, the `CLEAN` repository of Track 3, and the original blueprint repository)**: Do not create or push any source code file, script, binary, or operational runbook there. Publishable images and documents are allowed in a Track 3 `CLEAN`. Every other repository may hold code; in Track 2 it belongs in `<DEV_DIR>` and the private `CLEAN` repository.
 4. **No Direct Push to `main`**: All changes to a GitHub repository, public or private, go through a dedicated branch, a GitHub Issue, and a Pull Request. The only exception is the first commit of a new, empty repository, which the user approves and which holds only a placeholder `README.md`, `.github/`, `.gitignore`, and optionally a `LICENSE`. That commit needs a secret scan and the user's approval, not an independent review.
 5. **English Only**: All repository documents, templates, specifications, commits, Issues, and PRs are written in English. The user may agree another language for one project's `ARCH` repository, and chooses the language of the content in Track 3.
@@ -29,6 +29,34 @@ Read [`WORK-CASES.md`](./WORK-CASES.md) first: it holds the project settings, he
 3. **Read the diff as well.** No tool recognizes every private name, domain, or ID.
 4. **Never print a secret that was found.** Turn on the tool's redaction, and report only the file and line, directly to the user or the Coordinator, never in an Issue, PR, or commit message.
 5. **Not run means not run.** If a scan failed or covered only a part, say so, and do not push until it is complete.
+
+## Public Information Check (Every Public Repository)
+This applies to every public repository in any track, and to a private one that is about to become public. Run it before **every** post on GitHub: an Issue, comment, commit, branch, PR, review result, release, or edit of any of them. The secret scan finds keys and passwords; this check protects what a scanner cannot recognize. Open source means that the published code is public, not everything behind it.
+
+**What stays inside**
+
+| Kind | Examples |
+|---|---|
+| Secrets and access | keys, passwords, tokens, real configs, share links |
+| Infrastructure | internal hosts, IPs, private domains, server layout, computer and user names, local paths |
+| Private people | names, email addresses, accounts, customers, and private conversations, unless that person's public credit is intended or the user approved publishing it. Cited authors and figures known from history are not private; Track 3 defines the rest in its `01-` document |
+| Plans and business | unannounced features, prices, deals, confidential business reasons, private disagreements |
+| Other work | names or details of private projects and repositories, `<DEV_DIR>` content that is not part of the reviewed change, notes from the `03-` log |
+| Weaknesses | an exploitable vulnerability that is not fixed yet |
+
+The technical reason for a change is not internal: it belongs in the post, so that visitors understand the step.
+
+**Where it hides**: code comments, test data, example configs, logs and error messages, screenshots, file metadata, branch and file names, commit messages, the author name and email of a commit, and generated files.
+
+**How to check**
+1. Write the post from what a visitor needs. Do not copy it from the chat, a log, or internal notes and then remove parts.
+2. Read the exact final text, images, and attachments as a stranger would. Ask what someone could learn from it, also in combination with earlier posts.
+3. Keep the message true: leave an internal detail out or describe it in general terms, and never replace it with something false. If the post makes no sense without it, ask the user before posting.
+4. Before the first commit that will be published, show the user the author name and email that Git would publish, and suggest GitHub's no-reply address if the email should stay private. Merges made on GitHub use the account's own setting, so also suggest turning on "Keep my email addresses private" there before the first merge.
+5. If anything is in doubt, do not post. Show the user the exact passage in the chat and follow their decision.
+6. Report the result with each change: what was checked, and the number of open doubts (`0` before pushing). Never describe on GitHub what was left out.
+
+A Reviewer who finds internal information tells the user or the Coordinator directly, for example in its own session, and posts nothing that hints at it. If the content is already on GitHub, tell the user immediately, hold the public review result, and keep the verdict `PENDING` until the user decides. Later review summaries leave that finding out too.
 
 ## Issue, Review, and Merge (All Tracks)
 Ideas reach GitHub quickly as Issues. Changes reach GitHub only after someone other than their author has reviewed them. In Track 2 this applies separately to the `CLEAN` and `ARCH` repositories, each with its own Issues and PRs.
@@ -51,7 +79,7 @@ Ideas reach GitHub quickly as Issues. Changes reach GitHub only after someone ot
 - The Tester works on the commit under review, in its own copy of `CLEAN` inside `<WORKSPACE_ROOT>/_tmp/` or in its own environment, and never uses `<DEV_DIR>` or real configs. It reports the commit, what it ran, the result, and the steps to reproduce a failure. A reproducible failure is a blocking finding.
 
 1. **Issue immediately**: when the user asks to record an idea, bug, or request, write it as a 3-part Issue and post it without a review. If it is unclear whether the user wants it on GitHub, ask.
-2. **Check the Issue before posting**: it must have `0` secret hits. Write only what everyone who can open that repository may know. Do not post private details, private source, or an exploitable vulnerability in a public repository or in an `ARCH` repository; tell the user and wait instead.
+2. **Check the Issue before posting**: it must have `0` secret hits. Write only what everyone who can open that repository may know. Do not post private details, private source, or an exploitable vulnerability in a public repository or in an `ARCH` repository; tell the user and wait instead. In a public repository, also pass the [Public Information Check](#public-information-check-every-public-repository).
 3. **Work locally**: decide whether the change is one layer or needs a [stack plan](#stacked-changes). Make the change, one layer at a time, test it, and commit it on a local branch. Do not push yet.
 4. **Choose the review route**: the user's choice for each repository is recorded in [`WORK-CASES.md`](./WORK-CASES.md#1-project-settings-fill-in-once).
    - **Local (default)**: the Reviewer reads the local branch, or a package that the user passes on. Nothing is pushed before `APPROVED`.
