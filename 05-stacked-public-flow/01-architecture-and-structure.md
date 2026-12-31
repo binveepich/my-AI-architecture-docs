@@ -13,7 +13,7 @@
 ```text
 <PROJECT_NAME>-AIO/
 ├── AGENTS.md / CLAUDE.md / WORK-CASES.md
-├── 05-stacked-public-flow/    <- This track's rules and project documents (local)
+├── 05-stacked-public-flow/     <- This track's rules and project documents (local)
 ├── <CLEAN_DIR>/                <- The public repository; the project is built here, layer by layer
 ├── <DEV_DIR>/                  <- Optional: real configs, experiments, existing code (never published)
 ├── releases/                   <- Packaged releases
