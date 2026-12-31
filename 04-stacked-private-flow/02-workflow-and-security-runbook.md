@@ -7,7 +7,7 @@ flowchart LR
     C --> D["4. Secret Scan + Local Commit"]
     D --> R{"5. Independent Review"}
     R -->|Changes requested| C
-    R -->|Approved| P["6. Push + PR"]
+    R -->|Approved| P["6. Push + PR + GitHub Review"]
     P --> M["7. User Approval & Merge"]
     M -->|Next layer| B
     M --> G["8. Release b(N) (on request)"]
@@ -20,8 +20,8 @@ Every step runs inside `<WORKSPACE_ROOT>`. Issues, reviews, and merges follow [`
 3. **Build + Test**: write only this layer in `<CLEAN_DIR>`, with its tests and documentation. Run the full test suite on exactly this state.
 4. **Secret Scan + Local Commit**: use Conventional Commits; a layer may have several commits. Run `git status --ignored` to make sure `.gitignore` hides no file the project needs. Scan the full branch diff and every commit to be pushed, including its message (`0 hits`), and report it as [`AGENTS.md`](../AGENTS.md#secret-scan-all-tracks) requires.
 5. **Independent Review**: the Reviewer judges the commit against the criteria below. Fix findings and repeat.
-6. **Push + PR**: on the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`; on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). The PR says which layer it is and what comes next.
-7. **User Approval & Merge**: confirm that the PR head is the approved commit, then merge only when the user approves. Confirm that the layer's Issue is closed, tick the layer in the stack plan, update `main`, and delete the merged branch. Then return to step 2.
+6. **Push + PR**: on the default local route, push and open a PR (`Closes #<issue>`) only after `APPROVED`, then [submit the review result as a GitHub review](../AGENTS.md#submit-the-result-as-a-github-review); on the GitHub route, follow [`AGENTS.md`](../AGENTS.md#issue-review-and-merge-all-tracks). The PR says which layer it is and what comes next.
+7. **User Approval & Merge**: confirm that the PR head is the approved commit and that the PR lists the GitHub review of that commit (or records `WAIVED BY USER`), then merge only when the user approves. Confirm that the layer's Issue is closed, tick the layer in the stack plan, update `main`, and delete the merged branch. Then return to step 2.
 8. **Release `b<N>` (on request)**: release only from a merged `main` that works. Bump `+1/+2/+3` by scope and complexity, archive `CLEAN` `HEAD` into `.zip`, scan inside it (`0 hits`), and record its SHA-256.
 
 An urgent fix does not wait for the stack: it is its own layer, branched from `main`, with the usual Issue, review, and PR.

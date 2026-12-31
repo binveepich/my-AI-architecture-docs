@@ -1,5 +1,6 @@
 ## Summary
 - **Applicable track**: `[ ] Track 1: OPEN-SOURCE` | `[ ] Track 2: CLEAN` | `[ ] Track 2: ARCH` | `[ ] Track 3: DOCUMENTS-STRUCTURE` | `[ ] Track 4: STACKED-PRIVATE` | `[ ] Track 5: STACKED-PUBLIC` | `[ ] No track: documentation only`
+- **Layer**: `<single layer | layer N of the stack plan in #issue, on top of main or PR #number>`
 - Brief description of what changed and why.
 - Key design notes or boundary considerations for reviewers.
 
@@ -7,12 +8,12 @@
 - [ ] **Single Workspace Root**: nothing created, changed, or deleted outside `<WORKSPACE_ROOT>` without explicit approval
 - [ ] **Zero-Secret**: `0` tokens, API keys, webhooks, passwords, real IDs, internal IPs, or private domains (public links are allowed)
 - **Secret scan**: `<tool and version, or search command without private patterns>` on `<files, diff, commits, messages>`: `<number>` hits
+- [ ] **Stacked Changes**: one purpose, small enough to review carefully (or the reason is stated above), and `main` works after the merge
 - [ ] **If Track 1 or Track 2 `CLEAN`**: Secret scan passed on modified/added files and PR diff (`0 hits`)
 - [ ] **If Track 2 `ARCH`**: Describes stable `CLEAN` release `<b<N>>`, picked by the user, with no `CLEAN` code or private links
 - [ ] **If Track 2 `ARCH`**: `0` code files, `0` hidden execution surfaces (no `!script`, no dynamic PlantUML preprocessor, no `org-babel`/`Typst`/`MDX`, no `package.json`/emitters), `0` operational launch instructions
 - [ ] **If Track 2 `ARCH`**: Tree mirrors that release with no added number prefixes, each folder `README.md` explains how the folder works, and the Readability Check passes
 - [ ] **If Track 3**: Important statements have a real source or are marked as common belief or the author's view; `0` private material about real people that the user has not approved (block-list scan and full read-through); `0` works copied without the right to publish them, drafts, backups, or code files
-- [ ] **If Track 4 or 5**: Layer `<N>` of the stack plan in `<#issue, or single layer>`, on top of `<main or PR #number>`; it has one purpose, is small enough to review carefully (or the reason is stated above), and `main` works after the merge
 - [ ] **If Track 5**: Understandable without private context, nothing depends on a later cleanup, and the Public Information Check passed on the code, commits, names, images, and this text
 - [ ] **If documentation only**: Correct, clear, consistent with the other documents, and all links work
 - Changed files:

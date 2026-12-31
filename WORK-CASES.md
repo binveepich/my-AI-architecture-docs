@@ -19,7 +19,7 @@ Ask for a missing value only when the current task needs it, then record the ans
 | Language of the repository / of replies to the user | `<English / the language the user writes in>` |
 | Rules changed for this project | `<rule, agreed change, date>` |
 
-Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH` and for a Track 3 `CLEAN`, the independent review, the user's control of access and merges, or the Single Workspace Root. A review waiver covers one change only and is never a setting.
+Changes recorded here cannot relax Zero-Secret, zero-code for `ARCH` and for a Track 3 `CLEAN`, the independent review, [Stacked Changes](./AGENTS.md#stacked-changes), the user's control of access and merges, or the Single Workspace Root. A review waiver covers one change only and is never a setting.
 
 ## 2. Which Shape Is This Project?
 
@@ -43,7 +43,7 @@ If the shape is not clear from the files and settings, ask once.
 | **"Let's discuss", "what do you think"** | Read the real files first, then answer with a recommendation. If discussion sharing is on, add the new ideas and decisions to the matching Issue as they come up. | Before changing files, or posting when sharing is off |
 | **"Note this idea / bug"** | Post an Issue. | After the Issue; do not start the work |
 | **A new idea after the work is finished** | Do not wait for the next PR. If discussion sharing is on, or the user asks to record it, open a new Issue, link the finished one, and continue there. Otherwise discuss it in the chat. | Before posting when sharing is off, and before starting the change if the user is still thinking aloud |
-| **"Do this", "fix this"** | Issue, change, run, test, secret scan, local commit, review, PR. | At the merge |
+| **"Do this", "fix this"** | Issue, change, run, test, secret scan, local commit, review, PR with its GitHub review. If the change is large, post a [stack plan](./AGENTS.md#stacked-changes) first and do this for each layer. | At the merge of each layer |
 | **New project** | Pick the shape, fill in section 1, prepare the folders inside `<WORKSPACE_ROOT>`. | Before creating a repository or inviting anyone |
 | **Something is broken right now** | Find the cause. If going back to the last good release is quicker, propose that first. Make the smallest fix; leave improvements for another Issue. | Before touching a live host, or skipping a review |
 | **"Test this" or "review this"** | Act as the Tester or Reviewer, not the Coordinator. Change nothing and return a result. | After the result |
@@ -54,7 +54,7 @@ If the shape is not clear from the files and settings, ask once.
 | **"I want to publish this private note / story"** (Track 3) | Show exactly what would become public, suggest what to leave out, mention once if someone could be recognized, then do what the user decides and record it in the `03-` log. | Until the user has seen the text and decided |
 | **"Compare with / go back to the old version"** (Track 3) | Show what differs from the backup. Back up the current version, then bring back only the parts the user picks. | Before restoring anything |
 | **Someone outside the project opens a PR** | Follow [Pull Requests from Other People](./AGENTS.md#pull-requests-from-other-people): read it before running it, have it reviewed, and bring the merged change back into `<DEV_DIR>` if the project has one (not in Tracks 4 and 5). | Before spending work on it, and at the merge |
-| **"Build this step by step", "put this finished project on GitHub"** (Tracks 4 and 5) | Propose a stack plan, then bring the project in one working layer at a time. Never upload it at once. | Before creating a repository, before the first commit, and at the merge of each layer |
+| **"Build this step by step", "put this finished project on GitHub"** | Propose a [stack plan](./AGENTS.md#stacked-changes), then bring the project in one working layer at a time. Never upload it at once. | Before creating a repository, before the first commit, and at the merge of each layer |
 | **"Release"** | Release from the merged `CLEAN` `main`, following the track. | Before publishing, if the user has not asked for it |
 | **"Update the host"** | Use a release the user picked, never `<DEV_DIR>`. Back up, update, check that it runs, and be ready to go back. Keep the host's `config/` and `data/`. | Before the first change, with the exact path |
 | **"Update ARCH"** | Track 2, Stage 2, from the release the user picked. | At the merge |
