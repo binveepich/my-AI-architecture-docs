@@ -59,14 +59,14 @@ The technical reason for a change is not internal: it belongs in the post, so th
 A Reviewer who finds internal information tells the user or the Coordinator directly, for example in its own session, and posts nothing that hints at it. If the content is already on GitHub, tell the user immediately, hold the public review result, and keep the verdict `PENDING` until the user decides. Later review summaries leave that finding out too.
 
 ### Before a Repository Becomes Public
-Making a repository public shows everything it has ever held, not only its current files. This applies to an `ARCH` repository and to a private `CLEAN` in Tracks 1 and 3. The `CLEAN` of Track 2 and the repository of Track 4 stay private.
+Making a repository public shows everything it has ever held, not only its current files. This applies to every private repository that may become public: `ARCH`, a private `CLEAN` in Tracks 1 and 3, and a documentation-only repository. The `CLEAN` of Track 2 and the repository of Track 4 stay private.
 
 1. **Only the user decides.** Prepare it when the user asks; do not suggest it repeatedly.
-2. **Check everything a visitor could open**: every branch, tag, and commit with its message, author name, and email; every Issue, PR, comment, and review, including earlier versions of edited text; releases and attachments; and workflow logs, wiki, and discussions if they are used. Apply the secret scan and the Public Information Check, for `ARCH` also its review criteria, and in Track 3 also the rules for private material.
+2. **Check everything a visitor could open**: every branch, tag, and commit with its message, author name, and email, including commits that remain only in a PR, from a deleted branch, or from before a force-push; every Issue, PR, comment, and review, including earlier versions of edited text; releases and attachments; and workflow logs and artifacts, wiki, and discussions if they are used. Apply the secret scan and the Public Information Check, for `ARCH` also its review criteria, and in Track 3 also the rules for private material.
 3. **Have it checked again** by an independent Reviewer, who reports privately.
 4. **Report to the user in the chat**: what was checked, what could not be checked, and what was found. Never write a finding into that repository.
 5. **If something must not be seen**, a later commit does not hide it. The safe way is to keep this repository private and publish the checked current content in a new one, through the normal Issue, review, and PR. A leaked secret must be revoked or replaced.
-6. **Change the visibility only after the user approves this report.** If anything was added since the check, check that part first. Then record the decision in the `03-` log.
+6. **Change the visibility only after the user approves this report.** If anything was added since the check, check that part first. Then update the visibility recorded in `WORK-CASES.md` and in the track's `01-` document, and record the decision in the `03-` log, if the project has these track documents.
 
 ## Issue, Review, and Merge (All Tracks)
 Ideas reach GitHub quickly as Issues. Changes reach GitHub only after someone other than their author has reviewed them. In Track 2 this applies separately to the `CLEAN` and `ARCH` repositories, each with its own Issues and PRs.
