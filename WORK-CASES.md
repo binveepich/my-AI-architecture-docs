@@ -57,6 +57,7 @@ If the shape is not clear from the files and settings, ask once.
 | **"Build this step by step", "put this finished project on GitHub"** | Propose a [stack plan](./AGENTS.md#stacked-changes), then bring the project in one working layer at a time. Never upload it at once. | Before creating a repository, before the first commit, and at the merge of each layer |
 | **"Release"** | Release from the merged `CLEAN` `main`, following the track. | Before publishing, if the user has not asked for it |
 | **"Update the host"** | Use a release the user picked, never `<DEV_DIR>`. Back up, update, check that it runs, and be ready to go back. Keep the host's `config/` and `data/`. | Before the first change, with the exact path |
+| **"Make this repository public"** | Check everything it has ever held, as [Before a Repository Becomes Public](./AGENTS.md#before-a-repository-becomes-public) describes, and report the result in the chat. | Before changing the visibility |
 | **"Update ARCH"** | Track 2, Stage 2, from the release the user picked. | At the merge |
 | **The original project has an update** | Compare it, explain what is useful and what conflicts, and take only the parts the user picks. | Before bringing anything in |
 

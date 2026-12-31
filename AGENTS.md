@@ -18,7 +18,7 @@ Read [`WORK-CASES.md`](./WORK-CASES.md) first: it holds the project settings, he
 4. **No Direct Push to `main`**: All changes to a GitHub repository, public or private, go through a dedicated branch, a GitHub Issue, and a Pull Request. The only exception is the first commit of a new, empty repository, which the user approves and which holds only a placeholder `README.md`, `.github/`, `.gitignore`, and optionally a `LICENSE`. That commit needs a secret scan and the user's approval, not an independent review.
 5. **English Only**: All repository documents, templates, specifications, commits, Issues, and PRs are written in English. The user may agree another language for one project's `ARCH` repository, and chooses the language of the content in Track 3.
 6. **Issue First, Review Before PR**: Post an Issue as soon as the user asks for it, after a secret check. An independent Reviewer approves the commit before a branch is pushed or a PR is opened, unless the user chose the GitHub review route. A PR from someone outside the project is reviewed before the merge instead. Never merge without that approval, or without the user's approval. See [Issue, Review, and Merge](#issue-review-and-merge-all-tracks). A large change arrives in small layers, never as one block: see [Stacked Changes](#stacked-changes).
-7. **The User Controls Access**: Never create a repository, change its visibility, or invite or remove anyone without the user's explicit approval. In Track 2, `CLEAN` and `ARCH` are separate repositories and both are private by default.
+7. **The User Controls Access**: Never create a repository, change its visibility, or invite or remove anyone without the user's explicit approval. Before a private repository becomes public, check [everything it has ever held](#before-a-repository-becomes-public). In Track 2, `CLEAN` and `ARCH` are separate repositories and both are private by default.
 8. **`ARCH` Comes After `CLEAN` (Track 2)**: Write `ARCH` only from a stable `CLEAN` release that the user picked, never from `<DEV_DIR>`.
 
 ## Secret Scan (All Tracks)
@@ -57,6 +57,16 @@ The technical reason for a change is not internal: it belongs in the post, so th
 6. Report the result with each change: what was checked, and the number of open doubts (`0` before pushing). Never describe on GitHub what was left out.
 
 A Reviewer who finds internal information tells the user or the Coordinator directly, for example in its own session, and posts nothing that hints at it. If the content is already on GitHub, tell the user immediately, hold the public review result, and keep the verdict `PENDING` until the user decides. Later review summaries leave that finding out too.
+
+### Before a Repository Becomes Public
+Making a repository public shows everything it has ever held, not only its current files. This applies to an `ARCH` repository and to a private `CLEAN` in Tracks 1 and 3. The `CLEAN` of Track 2 and the repository of Track 4 stay private.
+
+1. **Only the user decides.** Prepare it when the user asks; do not suggest it repeatedly.
+2. **Check everything a visitor could open**: every branch, tag, and commit with its message, author name, and email; every Issue, PR, comment, and review, including earlier versions of edited text; releases and attachments; and workflow logs, wiki, and discussions if they are used. Apply the secret scan and the Public Information Check, for `ARCH` also its review criteria, and in Track 3 also the rules for private material.
+3. **Have it checked again** by an independent Reviewer, who reports privately.
+4. **Report to the user in the chat**: what was checked, what could not be checked, and what was found. Never write a finding into that repository.
+5. **If something must not be seen**, a later commit does not hide it. The safe way is to keep this repository private and publish the checked current content in a new one, through the normal Issue, review, and PR. A leaked secret must be revoked or replaced.
+6. **Change the visibility only after the user approves this report.** If anything was added since the check, check that part first. Then record the decision in the `03-` log.
 
 ## Issue, Review, and Merge (All Tracks)
 Ideas reach GitHub quickly as Issues. Changes reach GitHub only after someone other than their author has reviewed them. In Track 2 this applies separately to the `CLEAN` and `ARCH` repositories, each with its own Issues and PRs.
