@@ -6,6 +6,9 @@ tools/project_config.json
 .env.*
 !.env.example
 !.env.*.example
+*.env
+!example.env
+!*.example.env
 *.pem
 *.key
 *.pfx
@@ -19,7 +22,13 @@ id_ecdsa
 id_ed25519
 credentials.json
 client_secret*.json
+!client_secret*.example.json
 service-account*.json
+!service-account*.example.json
+service_account*.json
+!service_account*.example.json
+.netrc
+.git-credentials
 secrets.json
 secrets.toml
 secrets.yaml
