@@ -66,3 +66,4 @@ The Reviewer returns `APPROVED` only if every applicable item holds. For a layer
 2. **Safety**: no new security weakness, data loss, or undocumented breaking change.
 3. **Quality**: the code is readable, no more complex than needed, and covered by meaningful tests.
 4. **Clarity**: the Issue, PR, and documentation describe what actually changed.
+5. **Rights**: reused code and assets allow this use, fit the license of the project, and are credited.

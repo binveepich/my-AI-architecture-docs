@@ -33,6 +33,16 @@ Under the following terms:
 
 ========================================================================
 
+Template Exception:
+As an additional permission, the copyright holder allows anyone to use,
+copy, modify, and distribute the files in the ".github/" folder and the
+".gitignore" file of this repository, for any purpose, including
+commercial purposes, under any license, and without attribution. These
+files are provided "as is", without warranty of any kind. This exception
+covers no other file of this repository.
+
+========================================================================
+
 Commercial Licensing:
 For commercial use, enterprise adoption, paid redistribution, or
 licensing of proprietary source code associated with Track 2

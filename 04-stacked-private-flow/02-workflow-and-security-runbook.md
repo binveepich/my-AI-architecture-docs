@@ -73,6 +73,7 @@ The Reviewer also receives the stack plan and returns `APPROVED` only if every a
 3. **Correct and safe**: it does what the Issue describes, including failure paths, with no new security weakness, data loss, or undocumented breaking change.
 4. **Quality**: readable, and no more complex than this layer needs.
 5. **Clarity**: the Issue, PR, and documentation describe what actually changed, and say honestly when code already existed.
+6. **Rights**: reused code and assets allow this use, fit the license of the project, and are credited.
 
 **The private repository**
 1. **Confidentiality**: internal details stay inside this repository; nothing points a reader to other private projects or systems.
