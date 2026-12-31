@@ -1,20 +1,41 @@
 # Project-specific local tool config (may reference custom rules/paths)
 tools/project_config.json
 
-# Real configs & secrets
+# Secrets (a first barrier only; the secret scan is still required)
 .env
 .env.*
 !.env.example
+!.env.*.example
 *.pem
 *.key
 *.pfx
 *.p12
-config/*.json
-config/*.toml
-config/*.yaml
-config/*.yml
-!config/*.example.*
-!config/*.example
+*.ppk
+*.jks
+*.keystore
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+credentials.json
+client_secret*.json
+service-account*.json
+secrets.json
+secrets.toml
+secrets.yaml
+secrets.yml
+
+# Real configs, in any config/ folder at any depth (not for an ARCH repository)
+**/config/**/*.json
+**/config/**/*.toml
+**/config/**/*.yaml
+**/config/**/*.yml
+**/config/**/*.ini
+**/config/**/*.cfg
+**/config/**/*.conf
+**/config/**/*.properties
+!**/config/**/*.example.*
+!**/config/**/*.example
 
 # Local runtime artifacts
 releases/
