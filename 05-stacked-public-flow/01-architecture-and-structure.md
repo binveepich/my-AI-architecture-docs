@@ -3,6 +3,7 @@
 - **Project Name**: `<PROJECT_NAME>`
 - **Track Mode**: `STACKED-PUBLIC`
 - **GitHub Repository Visibility (`CLEAN`)**: `public`
+- **License**: `<chosen by the user>`
 - **Primary Stack**: `<LANGUAGE / FRAMEWORK / RUNTIME>`
 
 ## Workspace Topology (`<PROJECT_NAME>-AIO/`)

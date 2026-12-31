@@ -69,6 +69,7 @@ The Reviewer may read the `CLEAN` repository but never `<DEV_DIR>`. `APPROVED` r
 6. **Safety**: no new security weakness, data loss, or undocumented breaking change.
 7. **Quality**: the code is readable, no more complex than needed, and covered by meaningful tests.
 8. **Clarity**: the Issue, PR, and documentation describe what actually changed.
+9. **Rights**: reused code and assets allow this use, fit the license of the project, and are credited.
 
 ## Review Criteria for `ARCH`
 

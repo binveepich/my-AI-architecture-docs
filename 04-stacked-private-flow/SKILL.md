@@ -36,3 +36,4 @@ The full steps and review criteria are in [`02-workflow-and-security-runbook.md`
 3. **Access**: only the user invites people. Before someone new is invited, remind the user that they will see the whole history, including Issues and PRs.
 4. **`main` may have no technical protection**: some GitHub plans, including Free, cannot protect a branch in a private repository. The ban on direct pushes applies all the same. If protection is available, suggest it; the user decides.
 5. **It stays private**: this track has no step for making the repository public. Do not suggest or prepare one.
+6. **License and credits early**: agree on the license with the user before the first layer with real content, and credit reused work in the layer that brings it in. The license decides what invited people may do with their copy.

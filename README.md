@@ -37,3 +37,4 @@ This repository is licensed under [**Creative Commons Attribution-NonCommercial-
 - **Free for non-commercial use**: You may read, use, copy, and adapt this blueprint for personal, educational, and non-commercial projects with attribution.
 - **No commercial use or reselling**: Selling, monetizing, or redistributing this material (or modified versions of it) for profit is **strictly prohibited** without a separate written commercial license from the copyright holder.
 - **ShareAlike**: Any shared adaptation must remain under **CC BY-NC-SA 4.0**.
+- **Template exception**: The files in `.github/` and the `.gitignore` file are meant to be published inside your own project. You may use, change, and publish them there under any license, also commercially, without attribution. Everything else in this repository stays under the terms above. The exact text is in [`LICENSE`](./LICENSE).

@@ -3,6 +3,7 @@
 - **Project Name**: `<PROJECT_NAME>`
 - **Track Mode**: `OPEN-SOURCE` (`DEV → CLEAN`)
 - **GitHub Repository Visibility (`CLEAN`)**: `<public | private>`
+- **License**: `<chosen by the user>`
 - **Primary Stack**: `<LANGUAGE / FRAMEWORK / RUNTIME>`
 
 ## Workspace Topology (`<PROJECT_NAME>-AIO/`)
